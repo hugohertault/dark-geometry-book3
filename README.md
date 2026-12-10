@@ -7,7 +7,7 @@ General relativity has no preferred time, and the Wheeler–DeWitt equation has 
 * `†` marks a new result of this book or a conjecture (the text says which);
 * `*` marks a numerical coincidence, kept because it is suggestive, not because it is derived.
 
-The clock turns out to be the time of several programmes (canonical dust, Husain–Pawłowski, CDT, projectable Hořava), the observer whose positive energy gives de Sitter space a state of maximal entropy, and, inside black holes, a slicing with constant interior volume that ends with an area law under a limiting curvature. It fixes no scale: Sorkin's fluctuating Λ, holographic dark energy and the clock's own time as a cutoff fail against DESI DR2, Pantheon+ and the CMB. Claims of the previous version of this volume (the axiom, the "Hertault network", the dimensional selection theorem) are withdrawn.
+The clock turns out to be the time of several programmes (canonical dust, Husain–Pawłowski, CDT, projectable Hořava), the observer whose positive energy gives de Sitter space a state of maximal entropy, and, inside black holes, a slicing with constant interior volume that ends with an area law under a limiting curvature. At every Kerr–Newman or de Sitter horizon the clock carries a volume equal to the area per unit time, which reduces the factor 1/4 of horizon entropy to one clock time quantum. It fixes no scale: Sorkin's fluctuating Λ, holographic dark energy and the clock's own time as a cutoff fail against DESI DR2, Pantheon+ and the CMB. Claims of the previous version of this volume (the axiom, the "Hertault network", the dimensional selection theorem) are withdrawn.
 
 ## Contents
 
