@@ -18,7 +18,7 @@ The clock turns out to be the time of several programmes (canonical dust, Husain
 | `book/*.tex` | Front matter, thirteen chapters in six parts, the epilogue, one appendix and the bibliography |
 | `book/derivations/` | Python scripts that check the algebra (SymPy) and redo the numbers quoted in the text; the appendix of the book lists them chapter by chapter; `.json` files store the results of the longer runs |
 | `book/derivations/likelihood/` | The DESI DR2 + Pantheon+ + CMB distance-prior likelihood used by the fits of Chapters 4 and 8 |
-| `article/` | Stand-alone paper *A clock-flux identity for null hypersurfaces and a single time quantum for horizon entropy* (LaTeX, PDF) and its check script `chronon_checks.py` |
+| `article/` | Stand-alone paper *A clock-flux identity for null hypersurfaces and a single time quantum for horizon entropy* (LaTeX, PDF) and its check script `clock_flux_checks.py` |
 | `cover/` | KDP paperback full cover (LaTeX and PDF), Kindle front cover (JPEG), back-cover text and Zenodo description |
 
 ## Building the book

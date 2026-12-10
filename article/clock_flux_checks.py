@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-# Checks for "Horizon entropy as a flux of quanta of geometry" (H. Hertault, 2026).
+# Checks for "A clock-flux identity for null hypersurfaces and a single time quantum for horizon entropy" (H. Hertault, 2026).
 # Every number quoted in the paper is printed here; each check prints PASS or FAIL.
-# Needs: sympy, numpy.  Run: python3 chronon_checks.py
+# Needs: sympy, numpy.  Run: python3 clock_flux_checks.py
 import math, sympy as sp, numpy as np
 FAILS = []
 def ok(c, m):

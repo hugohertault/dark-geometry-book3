@@ -344,15 +344,11 @@ interval in which the quanta that cross a horizon equal its entropy, $\tau_*=(\p
 construction's own time quantum falls short of it by exactly $\zeta(2)$, and the question of the $1/4$ becomes a question about the
 construction: what fixes the scale of its quanta, and are multiply wound pairs of degrees new quanta or copies?
 
-\paragraph{Acknowledgements.} The derivations and checks were carried out with the help of an AI assistant (Claude, Anthropic); the
-author takes responsibility for the content. This work is part of the \emph{Dark Geometry} series, Book Three, \emph{Quantum Geometry},
-where the clock is developed at length.
-
 % =====================================================================================================
 \appendix
 \section{Checks}\label{app:checks}
 
-The script \texttt{chronon\_checks.py} (Python 3, SymPy, NumPy), distributed with this paper, verifies:
+The script \texttt{clock\_flux\_checks.py} (Python 3, SymPy, NumPy), available at \url{https://github.com/hugohertault/clock-flux-horizon-entropy}, verifies:
 \begin{enumerate}
 \item the lemma in a local null frame, with random boosts of the slices, random null directions and random gradient norms $N$: the
   volume per unit $X$ and unit area is $1/N$ to $6\times10^{-15}$ over $2000$ frames;
