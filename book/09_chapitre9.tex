@@ -242,7 +242,31 @@ Astrophysical black holes carry charges far below $M^{-1/3}$ (about $10^{-13}$ f
 result stands. But a principle that fails for a charged hole cannot be the origin of the $1/4$. Either the clock must stop
 differently where its congruence turns (at the caustic rather than at a limiting expansion), or the quanta are not the carriers of
 black hole entropy. We record the principle as a conjecture that survives for neutral black holes and fails as a general law.
-Checks: \texttt{derivations/b3\_ch9\_charged\_test.py}. Counted in quanta, the rule of one event per four-quantum also
+Checks: \texttt{derivations/b3\_ch9\_charged\_test.py}.
+
+\paragraph{Counting at the horizon instead of at the caustic$^\dag$.} The failure comes from where the quanta are counted: at the
+point where the clock stops, which depends on the interior (a singularity in one case, a caustic in the other). The horizon is the
+same kind of place in both. For any metric $ds^2=-f\,dt^2+dr^2/f+r^2d\Omega^2$ the clock is a Painlevé--Gullstrand time with flat
+slices and radial velocity $u^r=\mp\sqrt{1-f}$. In the ``river'' picture of Hamilton and Lisle~\cite{HamiltonLisle2008}, space flows
+inward at the escape velocity and reaches the speed of light at the horizon. For the clock this gives an exact identity: at any
+horizon, $f=0$ and $|u^r|=1$, so
+\begin{equation}
+\frac{dV}{dT}\Big|_{\rm horizon} = 4\pi r_h^2 = A,
+\end{equation}
+the flat-slice volume of the clock crossing a horizon per unit clock time equals its area. This holds for Schwarzschild,
+Reissner--Nordström, Schwarzschild--de Sitter, and for the cosmological horizon of de Sitter space, where the flow is outward.
+
+\begin{proposition}[horizon flux$^\dag$]\label{prop:bh-flux}
+For every static spherically symmetric horizon, the number of quanta of geometry that the clock carries across the horizon in a clock
+time $\tau$ is $A\tau/v_q$. The Bekenstein--Hawking entropy is therefore the flux of quanta in a universal clock time
+$\tau_*=v_q/4=\pi^2/3\simeq3.29$ Planck times, the same for black holes of any charge and for de Sitter space. With the natural time
+quantum of the construction, one four-quantum per three-quantum, $\tau_q=v_4/v_q=2$, the flux is $(6/\pi^2)S_{\rm BH}$ for all of them.
+\end{proposition}
+
+Counted at the horizon, the coefficient is universal: what failed for charged holes was the counting at the caustic, not the clock. The
+price is that the $1/4$ is now equivalent to a time quantum, $\tau_*=\pi^2/3$, which the construction does not supply; its own natural
+quantum gives $6/\pi^2$, the coefficient already found with one event per four-quantum. Whether the $\pi^2/6$ between them has a reason
+is the sharpest form this book can give to the question of the $1/4$. Checks: \texttt{derivations/b3\_ch9\_horizon\_flux.py}. Counted in quanta, the rule of one event per four-quantum also
 gives a core too small to purify even correlated radiation ($0.61\,S_0<S_0$), so that Chapter~\ref{ch:info}'s remnant would
 need more than one unit of information per quantum. Checks: \texttt{derivations/b3\_ch9\_thetamax\_quanta.py} and \texttt{derivations/b3\_ch9\_no\_bit\_without\_quantum.py}.
 
@@ -285,6 +309,7 @@ Rovelli; complexity\,=\,volume; mimetic non-singular black holes; caustics; accr
 the maximal volume for Sgr~A*; with a limiting expansion, the clock ball ends with volume $A/\theta_{\max}$,
 an area law; the clock dust accretes, its potential does not.\\
 \textbf{Conjecture$^\dag$} & ``no bit without a quantum'' fixes $\theta_{\max}=3/\pi^2$ and gives exactly $S_{\rm BH}$ quanta in
-a Schwarzschild core; it fails for charged holes ($1/3$ to $2/3$ of $S_{\rm BH}$), so it is not the origin of the $1/4$.\\
+a Schwarzschild core; it fails for charged holes ($1/3$ to $2/3$ of $S_{\rm BH}$). Counted at the horizon (clock flux $=A$ per unit
+time, exact) the coefficient is universal, and the $1/4$ becomes a clock time quantum $\pi^2/3$, not supplied by the construction.\\
 \bottomrule
 \end{tabular}}
