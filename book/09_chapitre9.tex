@@ -221,7 +221,28 @@ fixed, $\theta_{\max}=3/\pi^2$ in the units of the construction. Three consequen
 \item a solar-mass black hole stops its clock at $r_{\min}=2.7\times10^{-22}$~m.
 \end{itemize}
 The normalisation of the CCM units relative to $\ell_P$ is a convention of the spectral action (Chapter~\ref{ch:quanta}); a different
-one would rescale $\theta_{\max}$ but not the equality $N=S_{\rm BH}$, which uses the same units on both sides. Counted in quanta, the rule of one event per four-quantum also
+one would rescale $\theta_{\max}$ but not the equality $N=S_{\rm BH}$, which uses the same units on both sides.
+
+\paragraph{The test of charged black holes.} A principle that carries the $1/4$ to black holes must do so for all of them. In a
+Reissner--Nordström black hole the clock is again a Painlevé--Gullstrand time with flat slices, but its geodesics no longer reach
+$r=0$: they turn at $r_t=Q^2/2M$, where the congruence forms a caustic and $|\theta|$ diverges, so every shell reaches
+$\theta_{\max}$ just outside $r_t$. Repeating the computation (exactly, and analytically near $r_t$) gives
+\begin{equation}
+\frac{N_{\rm quanta}}{S_{\rm BH}} = \frac{\tfrac23 r_+^2+2Q^2}{4Mr_+}\qquad (r_t\gg r_{\min}),
+\end{equation}
+which runs from $1/3$ for a small charge to $0.65$ near extremality, instead of $1$. The Schwarzschild value is recovered only when
+$r_t$ is smaller than the Schwarzschild stopping radius, that is for $Q/M\lesssim M^{-1/3}$ in Planck units.
+
+\begin{proposition}[the transfer is not universal$^\dag$]\label{prop:bh-rn}
+Under ``no bit without a quantum'', the core of a charged black hole holds between $1/3$ and $2/3$ of $S_{\rm BH}$ quanta. The
+equality $N=S_{\rm BH}$ of Proposition~\ref{prop:bh-nobit} is a property of the Schwarzschild flow, not a law.
+\end{proposition}
+
+Astrophysical black holes carry charges far below $M^{-1/3}$ (about $10^{-13}$ for a solar mass), so for them the Schwarzschild
+result stands. But a principle that fails for a charged hole cannot be the origin of the $1/4$. Either the clock must stop
+differently where its congruence turns (at the caustic rather than at a limiting expansion), or the quanta are not the carriers of
+black hole entropy. We record the principle as a conjecture that survives for neutral black holes and fails as a general law.
+Checks: \texttt{derivations/b3\_ch9\_charged\_test.py}. Counted in quanta, the rule of one event per four-quantum also
 gives a core too small to purify even correlated radiation ($0.61\,S_0<S_0$), so that Chapter~\ref{ch:info}'s remnant would
 need more than one unit of information per quantum. Checks: \texttt{derivations/b3\_ch9\_thetamax\_quanta.py} and \texttt{derivations/b3\_ch9\_no\_bit\_without\_quantum.py}.
 
@@ -264,6 +285,6 @@ Rovelli; complexity\,=\,volume; mimetic non-singular black holes; caustics; accr
 the maximal volume for Sgr~A*; with a limiting expansion, the clock ball ends with volume $A/\theta_{\max}$,
 an area law; the clock dust accretes, its potential does not.\\
 \textbf{Conjecture$^\dag$} & ``no bit without a quantum'' fixes $\theta_{\max}=3/\pi^2$ and gives exactly $S_{\rm BH}$ quanta in
-the core; the $1/4$ is carried over from cosmological horizons, not derived from nothing.\\
+a Schwarzschild core; it fails for charged holes ($1/3$ to $2/3$ of $S_{\rm BH}$), so it is not the origin of the $1/4$.\\
 \bottomrule
 \end{tabular}}
