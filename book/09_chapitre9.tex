@@ -291,7 +291,44 @@ $\tau=(v_4/v_q)(\pi^2/6)=\pi^2/3=\tau_*$, and the flux of created quanta through
 This is a conjecture, and a fragile one: it assumes uniform pairs, it borrows the bound-state rule from a different theory, and the
 step from events to horizon flux is the accounting of Proposition~\ref{prop:bh-flux}, not a dynamics. But it turns the question of the
 $1/4$ into a question that can be posed inside the construction: are multiply wound pairs of degrees new quanta or copies of old ones?
-If they are copies, the $1/4$ follows for every static horizon. Checks: \texttt{derivations/b3\_ch9\_primitive\_pairs.py}. Counted in quanta, the rule of one event per four-quantum also
+If they are copies, the $1/4$ follows for every static horizon. Checks: \texttt{derivations/b3\_ch9\_primitive\_pairs.py}.
+
+\paragraph{Rotating and charged black holes.} The flux identity was shown for static horizons. For Kerr, the natural clock is the
+free-fall time of Doran~\cite{Doran2000}, the proper time of observers falling from rest at infinity with zero angular momentum, in which
+\begin{multline}
+ds^2=-dt^2+\Big(\frac{\rho\,dr}{\sqrt{r^2+a^2}}+\frac{\sqrt{2Mr}}{\rho}\,(dt-a\sin^2\theta\,d\phi)\Big)^2\\
++\rho^2d\theta^2+(r^2+a^2)\sin^2\theta\,d\phi^2,
+\end{multline}
+with $\rho^2=r^2+a^2\cos^2\theta$; for Kerr--Newman, $2Mr\to2Mr-Q^2$. The slices are not flat (Kerr admits no conformally flat
+slicing), so the volume must be computed exactly. One finds $g^{tt}=-1$, $u^r=-\sqrt{(2Mr-Q^2)(r^2+a^2)}/\rho^2$, and a slice volume element
+$\sqrt h=\rho^2\sin\theta$, so that the volume crossing $r=$ const per unit clock time is $4\pi\sqrt{(2Mr-Q^2)(r^2+a^2)}$. At the outer
+horizon $r_+^2+a^2=2Mr_+-Q^2$, and the flux is $4\pi(r_+^2+a^2)$, the area of the Kerr--Newman horizon.
+
+\begin{proposition}[universal horizon flux$^\dag$]\label{prop:bh-kerr}
+For every Kerr--Newman black hole, of any spin and charge, the volume carried by the clock across the horizon per unit clock time equals
+the area of the horizon. The angular dependence cancels exactly: $\sqrt h\,|u^r|$ is independent of $\rho$.
+\end{proposition}
+
+The flux identity therefore holds for the whole family of stationary black holes of general relativity and for de Sitter space.
+Project~2 of Chapter~\ref{ch:open} succeeds: whatever fixes the clock time quantum $\tau_*$ fixes the entropy of every black hole with
+one number. Checks: \texttt{derivations/b3\_ch9\_kerr\_flux.py}.
+
+\paragraph{At which scale can pairs be primitive?} The conjecture of Proposition~\ref{prop:bh-primitive} has a sharper form than it
+first appears. Two facts constrain it. First, by Hopf's degree theorem, a pair of maps whose degrees share a factor $d$ is homotopic to a
+pair that factors through one common $d$-fold self-map of the sphere: non-primitive pairs are exactly the common covers, which makes the
+distinction ``copy or new quantum'' mathematically natural. Second, the rule cannot act at the scale of one quantum: a cell of a single
+four-quantum carries $(1,0)$ or $(0,1)$, always primitive, which gives the coefficient $6/\pi^2$, not $1/4$. For a cell of $w$ quanta split
+uniformly between the two maps, the primitive fraction is $\varphi(w)/(w+1)$; averaged over cells of $1$ to $W$ quanta it is $0.556$ for
+$W=2$, $0.503$ for $W=10$, $0.591$ for $W=100$, and reaches $6/\pi^2$ only for $W\gtrsim10^3$.
+
+\begin{proposition}[the primitive rule is a coarse-grained rule$^\dag$]\label{prop:bh-coarse}
+The primitive-pair rule yields $S_{\rm BH}$ only if the pairs of degrees are counted on cells of thousands of quanta, with splittings
+uniformly distributed. At the scale of one quantum it gives $(6/\pi^2)S_{\rm BH}$.
+\end{proposition}
+
+Project~1 is thus not decided, but it is reduced to a definite question about the construction: is there a scale, of order ten Planck
+lengths, at which the two degrees of a region become statistically independent? If so, the $1/4$ follows for every stationary black hole;
+if the degrees are correlated at all scales, it does not. Checks: \texttt{derivations/b3\_ch9\_primitive\_scale.py}. Counted in quanta, the rule of one event per four-quantum also
 gives a core too small to purify even correlated radiation ($0.61\,S_0<S_0$), so that Chapter~\ref{ch:info}'s remnant would
 need more than one unit of information per quantum. Checks: \texttt{derivations/b3\_ch9\_thetamax\_quanta.py} and \texttt{derivations/b3\_ch9\_no\_bit\_without\_quantum.py}.
 
