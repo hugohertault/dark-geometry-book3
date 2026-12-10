@@ -180,10 +180,50 @@ $0.023\,S_{\rm BH}$, one event per three-quantum per Planck time $0.30\,S_{\rm B
 per $\pi^2/6$ four-quanta$^\ast$.
 \end{proposition}
 
-The area law is robust; its coefficient is not derived. A derivation would need the dynamics of the events themselves,
-which the construction of Chamseddine, Connes and Mukhanov does not yet contain. Counted in quanta, the natural rule also
+The area law is robust; with a local counting rule its coefficient is not derived. A derivation needs a law for the events
+themselves, which the construction of Chamseddine, Connes and Mukhanov does not yet contain, and Section~\ref{sec:q-events} shows
+that such a law must be holographic.
+
+\paragraph{No bit without a quantum$^\dag$.} Here is a holographic law with no free parameter. Around every point, the clock
+congruence defines a local Hubble ball of radius $R=3/|\theta|$, whose apparent horizon carries $A/4=\pi R^2$ bits. Postulate
+that \emph{every bit of a horizon is carried by a quantum of geometry}: the ball contains at least as many quanta as its horizon
+has bits,
+\begin{equation}
+\frac{\tfrac{4\pi}{3}R^3}{v_q}\;\ge\;\pi R^2
+\quad\Longleftrightarrow\quad |\theta|\le\theta_{\max}=\frac{3}{\pi^2}.
+\end{equation}
+Today the Hubble ball holds $10^{60}$ times more quanta than bits, and the inequality is far from saturated; it saturates at a
+radius $R_*=\pi^2$ Planck lengths. The comparison of a bulk count with a horizon count recalls Padmanabhan's holographic
+equipartition~\cite{Padmanabhan2012}, which drives the expansion by the difference between them; the principle here is an
+inequality between quanta and bits, and only fixes where the clock must stop.
+
+\begin{proposition}[the $1/4$ is transferred from cosmological to black hole horizons$^\dag$]\label{prop:bh-nobit}
+Under the principle above, the clock ball of any black hole, compressed to $\theta_{\max}=3/\pi^2$, contains exactly
+\begin{equation}
+N_{\rm quanta} = \frac{A}{\theta_{\max}v_q} = \frac A4 = S_{\rm BH}
+\end{equation}
+quanta of geometry. The reason is geometric: a Hubble ball and a compressed core both have volume per unit area $1/\theta$, so
+the ratio of quanta to area at the limit is the same, $1/\theta_{\max}v_q = 1/4$. At the limit the density of events is
+$6/\pi^2$ per four-volume quantum, which is the rule that Proposition~\ref{prop:bh-quanta} found necessary for $S_{\rm BH}$: the
+$\pi^2/6$ is no longer a coincidence.
+\end{proposition}
+
+What this does and does not do must be said plainly. The factor $1/4$ is not derived from nothing: it enters through the entropy
+of the apparent horizon of the local Hubble ball, as in all thermodynamics of cosmological horizons. What is derived is that the
+same factor then appears for black holes, through the clock, with no adjustable parameter, and that the limiting curvature is
+fixed, $\theta_{\max}=3/\pi^2$ in the units of the construction. Three consequences can be checked:
+\begin{itemize}
+\item the core can purify the Hawking radiation only if it carries the correlations of Parikh and Wilczek ($\beta=1$,
+  Chapter~\ref{ch:info}); thermal radiation ($\beta=1.48$) would leave it short;
+\item with the effective Friedmann equation of mimetic limiting curvature, $H^2=\tfrac{8\pi}{3}\rho(1-\rho/\rho_m)$, the maximal
+  expansion $H_{\max}=\theta_{\max}/3=1/\pi^2$ gives a bounce density $\rho_m=3/2\pi^5\simeq4.9\times10^{-3}\rho_P$, about $80$ times
+  below the critical density of loop quantum cosmology ($0.41\,\rho_P$ for the usual Barbero--Immirzi parameter);
+\item a solar-mass black hole stops its clock at $r_{\min}=2.7\times10^{-22}$~m.
+\end{itemize}
+The normalisation of the CCM units relative to $\ell_P$ is a convention of the spectral action (Chapter~\ref{ch:quanta}); a different
+one would rescale $\theta_{\max}$ but not the equality $N=S_{\rm BH}$, which uses the same units on both sides. Counted in quanta, the rule of one event per four-quantum also
 gives a core too small to purify even correlated radiation ($0.61\,S_0<S_0$), so that Chapter~\ref{ch:info}'s remnant would
-need more than one unit of information per quantum. Checks: \texttt{derivations/b3\_ch9\_thetamax\_quanta.py}.
+need more than one unit of information per quantum. Checks: \texttt{derivations/b3\_ch9\_thetamax\_quanta.py} and \texttt{derivations/b3\_ch9\_no\_bit\_without\_quantum.py}.
 
 % -----------------------------------------------------------------------------
 \section{The clock dust does not feed black holes}\label{sec:bh-accretion}
@@ -223,6 +263,7 @@ Rovelli; complexity\,=\,volume; mimetic non-singular black holes; caustics; accr
 \textbf{New$^\dag$} & the clock's interior volume is constant, $\tfrac{4\pi}{3}r_s^3$, $10^{16}$ times smaller than
 the maximal volume for Sgr~A*; with a limiting expansion, the clock ball ends with volume $A/\theta_{\max}$,
 an area law; the clock dust accretes, its potential does not.\\
-\textbf{Not claimed} & the factor $1/4$ of the Bekenstein--Hawking entropy.\\
+\textbf{Conjecture$^\dag$} & ``no bit without a quantum'' fixes $\theta_{\max}=3/\pi^2$ and gives exactly $S_{\rm BH}$ quanta in
+the core; the $1/4$ is carried over from cosmological horizons, not derived from nothing.\\
 \bottomrule
 \end{tabular}}
