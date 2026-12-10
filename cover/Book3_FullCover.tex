@@ -1,0 +1,158 @@
+\documentclass[12pt]{article}
+% ============================================================
+%  FULL COVER — Dark Geometry, Book Three: Quantum Geometry
+%  125 pages, KDP colour interior (0.002347 in/page) => spine 0.2934"
+%  Total width = 0.125 + 6 + 0.2934 + 6 + 0.125 = 12.5434"
+%  Total height = 9 + 2*0.125 = 9.25"
+% ============================================================
+\usepackage[paperwidth=12.5434in, paperheight=9.25in, margin=0pt]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{amsmath, amssymb}
+\usepackage{xcolor}
+
+% Colours: deep emerald background, gold and silver text
+\definecolor{deepblue}{RGB}{12,40,32}  % deep emerald green, as in the original Book 3
+\definecolor{gold}{RGB}{198,170,100}
+\definecolor{lightgold}{RGB}{218,195,140}
+\definecolor{dimgold}{RGB}{150,135,88}
+\definecolor{silvergray}{RGB}{178,183,193}
+\definecolor{faintline}{RGB}{35,85,68}
+
+\pagestyle{empty}
+
+\begin{document}
+\noindent%
+\begin{tikzpicture}[x=1cm, y=1cm]
+
+\pgfmathsetmacro{\PW}{12.5434*2.54}
+\pgfmathsetmacro{\PH}{9.25*2.54}
+\pgfmathsetmacro{\spW}{0.2934*2.54}
+\pgfmathsetmacro{\pgW}{6*2.54}
+\pgfmathsetmacro{\bl}{0.125*2.54}
+
+\fill[deepblue] (0,0) rectangle (\PW,\PH);
+
+\pgfmathsetmacro{\BCX}{\bl + \pgW/2}
+\pgfmathsetmacro{\SCX}{\bl + \pgW + \spW/2}
+\pgfmathsetmacro{\FCX}{\bl + \pgW + \spW + \pgW/2}
+\pgfmathsetmacro{\BL}{\bl + 1.2}
+\pgfmathsetmacro{\BR}{\bl + \pgW - 1.2}
+\pgfmathsetmacro{\FL}{\bl + \pgW + \spW + 1.2}
+\pgfmathsetmacro{\FR}{\bl + \pgW + \spW + \pgW - 1.2}
+
+% ==========================================================================
+% FRONT COVER
+% ==========================================================================
+\draw[gold, line width=0.4pt] (\FL,{0.90*\PH}) -- (\FR,{0.90*\PH});
+
+\node[text=gold, font=\fontsize{34}{40}\selectfont\bfseries, text width=13cm, align=center]
+  at (\FCX, {0.80*\PH}) {\textsc{Quantum}\\[4pt]\textsc{Geometry}};
+
+\node[text=lightgold, font=\fontsize{15}{18}\selectfont\itshape]
+  at (\FCX, {0.70*\PH}) {Dark Geometry};
+\node[text=silvergray, font=\fontsize{10}{13}\selectfont\itshape]
+  at (\FCX, {0.665*\PH}) {Book Three $\cdot$ The Clock and Quantum Gravity};
+
+\draw[gold, line width=0.3pt] ({\FCX-4},{0.62*\PH}) -- ({\FCX+4},{0.62*\PH});
+
+\node[text=lightgold, font=\fontsize{17}{21}\selectfont]
+  at (\FCX, {0.52*\PH})
+  {$\displaystyle g^{\mu\nu}\,\partial_\mu\varphi\,\partial_\nu\varphi \,=\, -1$};
+
+\node[text=silvergray, font=\fontsize{11}{14}\selectfont]
+  at (\FCX, {0.42*\PH})
+  {the time that quantum gravity was missing};
+
+\draw[gold, line width=0.3pt] ({\FCX-4},{0.35*\PH}) -- ({\FCX+4},{0.35*\PH});
+
+\node[text=dimgold, font=\fontsize{9}{12}\selectfont\itshape, text width=11.5cm, align=center]
+  at (\FCX, {0.27*\PH})
+  {A dark clock in de Sitter space, in black holes,\\[2pt]
+   and in the programmes that quantise gravity};
+
+\node[text=gold, font=\fontsize{16}{19}\selectfont\bfseries]
+  at (\FCX, {0.14*\PH}) {Hugo Hertault};
+
+\draw[gold, line width=0.4pt] (\FL,{0.07*\PH}) -- (\FR,{0.07*\PH});
+
+% ==========================================================================
+% SPINE
+% ==========================================================================
+\pgfmathsetmacro{\SL}{\bl + \pgW}
+\pgfmathsetmacro{\SR}{\bl + \pgW + \spW}
+
+\draw[gold, line width=0.4pt] ({\SL+0.12}, {0.05*\PH}) -- ({\SL+0.12}, {0.95*\PH});
+\draw[gold, line width=0.4pt] ({\SR-0.12}, {0.05*\PH}) -- ({\SR-0.12}, {0.95*\PH});
+
+\node[text=gold, font=\fontsize{9}{11}\selectfont\bfseries, rotate=90]
+  at (\SCX, {0.55*\PH}) {\textsc{Quantum Geometry}};
+
+\node[text=lightgold, font=\fontsize{7.5}{9}\selectfont, rotate=90]
+  at (\SCX, {0.13*\PH}) {Hugo Hertault};
+
+\node[text=gold, font=\fontsize{8}{10}\selectfont\bfseries, rotate=90]
+  at (\SCX, {0.90*\PH}) {III};
+
+% ==========================================================================
+% BACK COVER
+% ==========================================================================
+\draw[gold, line width=0.4pt] (\BL, {0.90*\PH}) -- (\BR, {0.90*\PH});
+
+\node[text=gold, font=\fontsize{14}{17}\selectfont\bfseries, text width=11cm, align=center]
+  at (\BCX, {0.855*\PH}) {\textsc{Quantum Geometry}};
+
+\node[text=dimgold, font=\fontsize{8}{10}\selectfont\itshape]
+  at (\BCX, {0.82*\PH}) {Book Three of the Dark Geometry series};
+
+\node[text=silvergray, font=\fontsize{9}{13}\selectfont, text width=12cm, align=justify]
+  at (\BCX, {0.725*\PH}) {%
+General relativity has no time; quantum mechanics cannot do without one.
+Every programme that quantises gravity puts a time back, often a field of
+dust, often a preferred foliation. \textcolor{lightgold}{\textbf{The dark clock}}
+of this series is such a field: its gradient has unit norm, its dust behaves
+as cold dark matter, its potential as dark energy. This book asks whether it
+can be the time that quantum gravity is missing.
+};
+
+\node[text=silvergray, font=\fontsize{9}{13}\selectfont, text width=12cm, align=justify]
+  at (\BCX, {0.570*\PH}) {%
+It follows the clock through the conformal factor problem, unimodular gravity,
+the quanta of geometry, causal sets, measures on $\Lambda$, tensor networks,
+the algebra of de Sitter space, holographic bounds, black hole interiors, the
+information problem, the times of canonical gravity and dimensional reduction,
+and finds it already at work, under other names, in several of them.
+};
+
+\node[text=silvergray, font=\fontsize{9}{13}\selectfont, text width=12cm, align=justify]
+  at (\BCX, {0.405*\PH}) {%
+In de Sitter space the clock is the observer whose positive energy gives the
+static patch a state of maximal entropy$^\dagger$. Inside a black hole its
+slices keep a constant volume, and with a limiting curvature the interior ends
+with a volume proportional to the area of the horizon$^\dagger$. It fixes no
+scale: Sorkin's fluctuating $\Lambda$, holographic dark energy and the clock's
+own time as a cutoff all fail against the data of 2025. Every new result is
+checked by open code.
+};
+
+\node[text=lightgold, font=\fontsize{9.5}{13}\selectfont]
+  at (\BCX, {0.262*\PH}) {$\displaystyle
+  \varepsilon\ge0 \Rightarrow \mathrm{II}_1\,,\quad
+  V_{\rm final} = \frac{A}{\theta_{\max}}\,,\quad
+  \theta_{\max}\le 2.7\,\frac{c}{\ell_P}$};
+
+\node[text=dimgold, font=\fontsize{8.5}{12}\selectfont\itshape, text width=12cm, align=center]
+  at (\BCX, {0.185*\PH}) {%
+``The clock was already there. We only asked it what time it was.''
+};
+
+% Separator (left half only: right half clear for the KDP barcode)
+\draw[faintline, line width=0.3pt] ({\BL+0.5},{0.10*\PH}) -- ({\BCX-1.5},{0.10*\PH});
+
+\node[text=dimgold, font=\fontsize{7.5}{9}\selectfont\itshape, anchor=west]
+  at ({\BL+0.5}, {0.07*\PH}) {Hugo Hertault --- Tahiti, French Polynesia --- 2026};
+
+\draw[gold, line width=0.4pt] (\BL, {0.04*\PH}) -- ({\BCX-1.5},{0.04*\PH});
+
+\end{tikzpicture}
+\end{document}

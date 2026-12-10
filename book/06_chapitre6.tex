@@ -1,0 +1,155 @@
+% =============================================================================
+% Dark Geometry — Book III — Quantum Geometry
+% Chapter 6: Tensor Networks and Holography
+% Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
+% Checks: derivations/b3_ch6_networks.py (all pass).
+% =============================================================================
+
+\part{Spacetime and Entanglement}
+\partintro{The trace law is a statement about the entanglement of a diamond. This part asks what the
+programme of building spacetime from entanglement says about it: tensor networks, the de Sitter horizon
+and the observers who measure it, and the bounds that tie the energy of the vacuum to the size of the
+region.}
+
+\chapter{Tensor Networks and Holography}\label{ch:tn}
+
+\begin{flushright}\itshape
+``A network is a picture of entanglement.\\
+It becomes a picture of space only under conditions.''
+\end{flushright}
+
+\bigskip
+
+\noindent
+Tensor networks are the most concrete realisation of the idea that space is made of entanglement.
+The previous version of this volume built its whole programme on one of them, a ``Hertault network''
+of bond dimension three, from which the axiom, the dimension of space and the constants were to
+emerge. None of that survives: the axiom is false (Book~I), and the claims about the network rest on a
+coefficient of the area law that networks do not have. What does survive is the subject itself, which
+has become one of the main lines of research in quantum gravity, and two of its recent developments, the
+de Sitter network and the isometric growth of the cosmological Hilbert space, connect directly to the
+counting of Chapter~\ref{ch:quanta}.
+
+\begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
+  title={\bfseries Status of this chapter}]
+Sections~\ref{sec:tn-review} and~\ref{sec:tn-ds} review published work. The corrections of
+Section~\ref{sec:tn-correct} are elementary checks. The correspondence of Section~\ref{sec:tn-clock}
+between the slices of the clock, the layers of a de Sitter network and the creation events of
+Chapter~\ref{ch:quanta}, and the reading of random networks as Book~II's reading~B, are new$^\dag$ as
+statements, though each ingredient is known. Checks: \texttt{derivations/b3\_ch6\_networks.py}.
+\end{tcolorbox}
+
+% -----------------------------------------------------------------------------
+\section{What networks have shown}\label{sec:tn-review}
+
+A tensor network writes the amplitudes of a many-body state as a contraction of small tensors joined by
+bonds of dimension $\chi$. The entanglement of a region is then bounded by the bonds that a cut must sever,
+$S(A)\le|\gamma_A|\ln\chi$, the network analogue of the Ryu--Takayanagi formula
+$S(A) = \mathrm{Area}(\gamma_A)/4G$~\cite{RyuTakayanagi2006}. The multiscale entanglement renormalisation
+ansatz (MERA) adds a direction of scale: layers of disentanglers and isometries coarse-grain the state,
+reproduce the logarithmic entanglement of critical systems, and form a discretised hyperbolic
+geometry~\cite{Vidal2007}. Swingle proposed reading this geometry as the bulk of AdS/CFT~\cite{Swingle2012}.
+
+Three results made the reading precise. Bulk reconstruction in AdS/CFT is a quantum error-correcting
+code~\cite{ADH2015}. Holographic codes built from perfect tensors realise it exactly, with the
+Ryu--Takayanagi formula as a property of the code~\cite{HaPPY2015}. Random tensor networks of large bond
+dimension satisfy the Ryu--Takayanagi formula with its quantum corrections~\cite{Hayden2016}. The slogan
+ER\,=\,EPR, that entangled black holes are connected by a wormhole, belongs to the same
+circle of ideas~\cite{MaldacenaSusskind2013}.
+
+The limits are equally clear. A MERA has the right large-scale geometry, but its structure below the
+curvature scale does not match a local bulk, so the analogy is not a derivation~\cite{Bao2015}. The networks
+describe the entanglement of a given state; the Einstein equations come from the first law of entanglement
+(Book~I), not from the network.
+
+% -----------------------------------------------------------------------------
+\section{Two corrections}\label{sec:tn-correct}
+
+\paragraph{The area-law coefficient is not $(d-1)/d$.} The earlier version of this volume asserted that the
+ground state of a MERA has $S = \tfrac{d-1}{d}|\partial A|\ln\chi$, and deduced a saturation $I = 2/3$. For a
+binary MERA of a critical chain, $S = (c/3)\ln L$ while a cut severs about $2\log_2L$ bonds, so that
+\begin{equation}
+  I_{\rm MERA} = \frac{S}{|\gamma|\ln\chi} = \frac{c\,\ln2}{6\ln\chi},
+\end{equation}
+which depends on the central charge and the bond dimension: $0.08$ for the Ising chain with $\chi = 2$,
+$0.04$ for a free boson with $\chi = 16$. There is no universal $2/3$.
+
+\paragraph{Random networks saturate.} At the other extreme, a random tensor network of large bond dimension
+saturates its bound. For a region of Hilbert-space dimension $d_A$ inside a larger complement $d_B$, Page's
+formula~\cite{Page1993} gives $I = 1 - d_A/(2d_B\ln d_A) + \ldots$; the script checks it on random states
+($I = 0.97$--$0.99$ for small systems) and finds $1-I\sim10^{-5}$--$10^{-7}$ for cuts of ten bonds.
+
+% -----------------------------------------------------------------------------
+\section{De Sitter as a network, and the growing Hilbert space}\label{sec:tn-ds}
+
+Bao, Cao, Carroll, Chatwin-Davies, Hunter-Jones, Pollack and Remmen read a MERA the other way up: the layers
+are slices of de Sitter space, later slices are deeper layers, and each layer roughly doubles the spatial
+volume~\cite{BaoDS2017}. The descending map is a quantum channel that drives a static patch to a fixed point,
+a network version of cosmic no-hair, and consistency with the de Sitter entropy requires each site to carry a
+Hilbert space of dimension $\sim e^{S_{\rm dS}}$ in the strong form of complementarity.
+
+Cotler and Strominger drew the general lesson: in an expanding universe the Hilbert space grows, so time
+evolution can be isometric without being unitary~\cite{CotlerStrominger2022}. Inner products are preserved
+while new degrees of freedom, redshifted below the cutoff by the expansion, are added. In their de Sitter
+example the evolution is a quantum error-correcting code, the counterpart of the code of AdS bulk
+reconstruction.
+
+% -----------------------------------------------------------------------------
+\section{The clock as the layer label\texorpdfstring{$^\dag$}{}}\label{sec:tn-clock}
+
+Put these results next to Chapter~\ref{ch:quanta}. There, the quantisation of volume made the slices of the
+clock carry a whole number of quanta, and expansion was the creation of quanta at point events. In a de Sitter
+network the same counting is done by the isometries: a $k$-ary network in $d$ dimensions multiplies the sites
+by $k^d$ per layer, with layers a time $\ln k/H$ apart, so that the rate of new sites per site is $dH$, which
+is $3H$ in three dimensions, independently of $k$. It is the rate $3H$ per quantum found in
+Chapter~\ref{ch:quanta}.
+
+\begin{keyresult}
+\textbf{One picture in three languages$^\dag$.} The creation events of the quantisation of volume, the
+isometries of a de Sitter network and the non-unitary but isometric growth of the cosmological Hilbert space
+describe the same process, at the same rate $dH$ per degree of freedom. In each, something must label the
+step. In the dark clock it is the clock: its slices are the layers, and its time is the time at which new
+quanta are encoded.
+\end{keyresult}
+
+\noindent
+The statement is structural, not a derivation; but it tells us what a network for the clock should look
+like. It is not a MERA of a critical state, whose saturation is small and depends on $c$ and $\chi$; nor a
+random network, which saturates. A random network is in fact the network version of the reading~B of
+Book~II, in which induced gravity fixes the saturation of the ultraviolet at $I_{\rm UV} = 1$. The trace
+law asks for something in between: a diamond of Hubble size whose saturation $I = (1-3w_{\rm tot})/10$
+varies between $0$ in the radiation era and $0.4$ in de Sitter. A network that encodes the content of the
+universe in its departure from saturation is the object to look for; none is known.
+
+% -----------------------------------------------------------------------------
+\section{What this does not do}\label{sec:tn-limits}
+
+\begin{itemize}
+\item No network of the clock is constructed. The rate $dH$ is a consequence of the growth of volume in any
+  network that tracks it, so its agreement with Chapter~\ref{ch:quanta} is a consistency, not a test.
+\item The de Sitter network of Bao et al.\ is very coarse: a layer per Hubble time, two or three sites per
+  static patch. Finer versions are an open problem of that programme.
+\item Nothing here derives the Einstein equations or the trace law from a network.
+\end{itemize}
+
+% -----------------------------------------------------------------------------
+\section{Where this leads}\label{sec:tn-next}
+
+The de Sitter network needs one more ingredient that the clock supplies naturally: an observer. Recent work on
+the algebra of observables of de Sitter space finds that the entropy of the static patch is well defined only
+once an observer with a clock is included. Chapter~7 asks whether that clock can be the dark clock.
+
+\headedtable{\section*{Summary}}{%
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lp{0.62\textwidth}@{}}
+\toprule
+\textbf{Established} & tensor networks and the Ryu--Takayanagi bound; MERA; holographic codes; random
+networks; ER\,=\,EPR; the limits of MERA as a bulk; de Sitter as a network; isometric cosmological
+evolution.\\
+\textbf{Corrected} & no universal area-law coefficient $(d-1)/d$: $I_{\rm MERA} = c\ln2/6\ln\chi$; random
+networks saturate, $I\to1$.\\
+\textbf{New$^\dag$} & creation events, de Sitter isometries and isometric encoding share the rate $dH$, with the
+clock as the layer label; random networks realise Book~II's reading~B; the trace law needs a network between the
+two.\\
+\bottomrule
+\end{tabular}}

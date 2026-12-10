@@ -1,0 +1,42 @@
+% =============================================================================
+% Dark Geometry — Book III — Quantum Geometry
+% Appendix: Checks and reproducibility
+% =============================================================================
+
+\chapter{Checks and Reproducibility}\label{app:checks}
+
+\noindent
+Every result of the book that is new, and several that are not, has been checked by computer algebra (\textsc{SymPy}) or
+numerically (\textsc{NumPy}, \textsc{SciPy}). The scripts accompany the book in the folder \texttt{derivations/}. Each prints the
+quantities quoted in the corresponding chapter and marks each check \texttt{PASS} or \texttt{FAIL}; all pass. Run them with
+\texttt{python3 -I} from any directory.
+
+{\renewcommand{\arraystretch}{1.25}
+\small\setlength{\LTpre}{6pt}\setlength{\LTpost}{6pt}%
+\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{0.36\linewidth}>{\raggedright\arraybackslash}p{0.45\linewidth}@{}}
+\toprule
+\textbf{Chapter} & \textbf{Script} & \textbf{What it checks} \\
+\midrule
+\ref{ch:cfp} & \texttt{b3\_\allowbreak{}ch1\_\allowbreak{}noboundary\_\allowbreak{}dust.py} & no-boundary action with dust, price $-\pi\ell C/2$, static barrier, loitering line, exponent $10^{121.5}$ \\
+\ref{ch:unimod} & \texttt{b3\_\allowbreak{}ch2\_\allowbreak{}unimodular\_\allowbreak{}clock.py} & identities of non-conservative unimodular gravity, $J\parallel\nabla\varphi$, DESI read as a clock, second law, Henneaux--Teitelboim uncertainty \\
+\ref{ch:quanta} & \texttt{b3\_\allowbreak{}ch3\_\allowbreak{}quanta.py} & degree of the CCM maps, winding constant, jump at singular events, number and rate of quanta, $a_{\min}$ \\
+\ref{ch:sorkin} & \texttt{b3\_\allowbreak{}ch4\_\allowbreak{}sorkin\_\allowbreak{}checks.py}\newline\texttt{b3\_\allowbreak{}ch4\_\allowbreak{}trace\_\allowbreak{}diffusion.py} & $\Lambda\sqrt{V_4}$, counting estimate, re-reading of the project fits; diffusion weighted by the trace on DESI DR2, Pantheon+, CMB \\
+\ref{ch:measures} & \texttt{b3\_\allowbreak{}ch5\_\allowbreak{}diamond\_\allowbreak{}measure.py}\newline\texttt{b3\_\allowbreak{}ch5\_\allowbreak{}negative\_\allowbreak{}lambda.py} & Weinberg in the clock time, comoving, diamond and Hubble measures; both signs of $\Lambda$ \\
+\ref{ch:tn} & \texttt{b3\_\allowbreak{}ch6\_\allowbreak{}networks.py} & Page curve of random states, MERA coefficients, rate $dH$ \\
+\ref{ch:ds} & \texttt{b3\_\allowbreak{}ch7\_\allowbreak{}desitter\_\allowbreak{}clock.py} & de Sitter numbers, equilibrium clock energy, two Euclidean times, entropy deficit identity \\
+\ref{ch:holo} & \texttt{b3\_\allowbreak{}ch8\_\allowbreak{}holographic.py}\newline\texttt{b3\_\allowbreak{}ch8\_\allowbreak{}clock\_\allowbreak{}cutoff.py} & CKN numbers, Li HDE fit and its clock reading; profile likelihood of the clock cutoff \\
+\ref{ch:bh} & \texttt{b3\_\allowbreak{}ch9\_\allowbreak{}bh\_\allowbreak{}clock.py} & PG time solves the clock, expansion, flat slices, interior volumes, $V_{\rm final}=A/\theta_{\max}$, accretion \\
+\ref{ch:info} & \texttt{b3\_\allowbreak{}ch10\_\allowbreak{}information.py} & evaporation and Page times, capacity bound on $\theta_{\max}$, nice-slice curvature, Parikh--Wilczek sum \\
+\ref{ch:times} & \texttt{b3\_\allowbreak{}ch11\_\allowbreak{}times.py} & Lagrange-multiplier dust, projectable Hořava dust term, York versus clock time, top-hat collapse \\
+\ref{ch:dim} & \texttt{b3\_\allowbreak{}ch12\_\allowbreak{}dimension.py} & $d_s=1+D/z$ by heat kernel, crossover, area exponent of the clock ball, Ehrenfest \\
+\ref{ch:open} & \texttt{b3\_\allowbreak{}ch13\_\allowbreak{}tests.py} & echo delays, tensor speed, recap of fits \\
+\bottomrule
+\end{longtable}}
+
+\noindent
+The fits of Chapters~\ref{ch:sorkin} and~\ref{ch:holo} use a likelihood with DESI DR2 BAO (the Cobaya \texttt{bao\_data} files),
+Pantheon+ without SH0ES calibrators ($z>0.01$, full covariance, magnitude marginalised) and the CMB distance priors of Chen, Huang
+and Wang; the likelihood module (\texttt{like.py}, \texttt{model.py}) comes from the companion repository of the Sorkin tests and is
+expected in \texttt{/tmp/ev}, with the data in \texttt{/tmp/dl}. With these, $\Lambda$CDM gives $\chi^2=1422.03$. The script of
+Chapter~\ref{ch:sorkin} that re-reads the earlier fits of the project needs those result files; without them it reports which are
+missing. Results of the longer runs are stored as \texttt{.json} files next to the scripts.

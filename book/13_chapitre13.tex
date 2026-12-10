@@ -1,0 +1,131 @@
+% =============================================================================
+% Dark Geometry — Book III — Quantum Geometry
+% Chapter 13: Tests, Comparisons and Open Questions
+% Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
+% Checks: derivations/b3_ch13_tests.py (all pass).
+% =============================================================================
+
+\part{Perspectives}
+\partintro{What has been learned, what could test it, and what remains to be done.}
+
+\chapter{Tests, Comparisons and Open Questions}\label{ch:open}
+
+\begin{flushright}\itshape
+``A clock that cannot be read is not yet physics.''
+\end{flushright}
+
+\bigskip
+
+\noindent
+This volume set out to ask whether the dark clock of Books~I and~II, a constrained conformal mode whose dust is the cold
+dark matter and whose potential is the dark energy, has a place in quantum gravity. The answer, chapter by chapter, has been
+more precise than expected: the clock is already the time of several programmes, it supplies the observer that de Sitter
+space needs, and it turns some qualitative scenarios into numbers. It also failed every test in which it was asked to fix a
+scale. This chapter collects the verdicts, the handles by which observation could reach them, and the open questions.
+
+% -----------------------------------------------------------------------------
+\section{What the book established}\label{sec:open-verdicts}
+
+\headedtable{}{%
+\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.07\textwidth}p{0.42\textwidth}p{0.41\textwidth}@{}}
+\toprule
+\textbf{Ch.} & \textbf{Positive result} & \textbf{Negative result or limit}\\
+\midrule
+1 & the clock's dust has a no-boundary price $\pi\ell C/2$; no barrier for the real universe & $C=0$ to $10^{-121.5}$: dust must be primordial or created\\
+2 & the clock with a potential is non-conservative unimodular gravity; DESI read as a clock respects the second law & --\\
+3 & CCM quanta contain the two constants of Ch.~2; expansion creates quanta at rate $3H/v_q$ & --\\
+4 & -- & Sorkin's fluctuating $\Lambda$ in seven forms: excluded or unpredictive\\
+5 & Weinberg's argument in the clock's time & the diamond measure fails with both signs of $\Lambda$\\
+6 & creation events, de Sitter layers and isometric growth share the rate $dH$ & the trace law needs a network between MERA and random\\
+7 & the clock is the CLPW observer; $\varepsilon\ge0$ gives type II$_1$; $\Delta S/S_{\rm dS}=\rho_{\rm dust}/\rho_\Lambda$ & favours reading B over A\\
+8 & -- & HDE excluded ($+57.7$); the clock cutoff becomes $\Lambda$CDM\\
+9 & interior volume constant; limiting curvature gives $V=A/\theta_{\max}$ & factor $1/4$ not obtained\\
+10 & remnant core; purity needs $\theta_{\max}\le2.7\,c/\ell_P$ & islands vs remnant undecided\\
+11 & the clock is the time of four programmes & caustics at shell crossing\\
+12 & the clock's foliation is Hořava's & $3+1$ not explained\\
+\bottomrule
+\end{tabular}}
+
+% -----------------------------------------------------------------------------
+\section{Observational handles}\label{sec:open-tests}
+
+\paragraph{The expansion history.}
+The only direct contact with data is through the potential of the clock. Chapter~\ref{ch:unimod} read DESI's $w_0w_a$ as a
+potential that rises until $z\approx0.76$ and then falls, feeding the dust by $43\%$ today. Chapter~\ref{ch:holo} showed that a
+potential decreasing monotonically in clock time is quintessence-like and cannot produce the phantom crossing. If the crossing is
+confirmed by DESI's final data and Euclid, the clock requires a potential that is not monotonic in $\varphi$, and the restricted
+second law of Book~I must be checked along it; Chapter~\ref{ch:unimod} found it respected for the present best fit.
+
+\paragraph{Gravitational waves.}
+The minimal clock, $-\lambda(g^{\mu\nu}\partial_\mu\varphi\partial_\nu\varphi+1)-V(\varphi)$, does not couple to curvature, so
+gravitational waves travel at exactly the speed of light and the bound from GW170817~\cite{GW170817},
+$-3\times10^{-15}<c_T/c-1<7\times10^{-16}$, is satisfied identically. Extensions with higher derivatives of $\varphi$, such as the
+limiting-curvature term of Chamseddine and Mukhanov, must be checked separately.
+
+\paragraph{Echoes.}
+Structure at a Planckian proper distance outside a horizon would produce echoes in the ringdown after a delay
+$\Delta t\simeq(4GM/c^3)\ln(M/M_P)$: $0.11$~s for the remnant of GW150914~\cite{ADA2017}. The limiting-curvature core of the clock
+lies at $r_{\min}\sim10^{-27}r_s$, deep inside the horizon and causally disconnected from it.
+
+\begin{proposition}[no echoes$^\dag$]\label{prop:open-echo}
+The dark clock, with or without a limiting curvature, predicts no gravitational-wave echoes from astrophysical black holes. A
+detection of echoes would exclude the limiting-curvature completion of Chapter~\ref{ch:bh} as the only modification of the black
+hole interior.
+\end{proposition}
+
+\paragraph{Lorentz violation.}
+If the clock is the infrared limit of projectable Hořava gravity, the frame of the clock is a preferred frame. Its effects on
+matter are suppressed if matter does not couple to it directly, as in Books~I and~II, where the clock couples only through gravity.
+The constraints on Einstein--aether and khronometric theories, which are severe for the aether's kinetic terms, do not apply to a
+clock without them.
+
+% -----------------------------------------------------------------------------
+\section{Comparison with the programmes}\label{sec:open-compare}
+
+The clock borrows from every programme it meets and contradicts none of their established results. It differs from them in one
+respect: it claims that the time they use is a physical field, visible in cosmology as the dark sector. For canonical dust and
+CDT this is a reinterpretation; for Hořava gravity it is Mukohyama's observation, taken seriously; for unimodular gravity it is the
+non-conservative version with a definite source; for the algebraic approach to de Sitter space it supplies the observer with the
+correct spectrum. The programmes that the clock does not touch are those without a time: Euclidean asymptotic safety, holography in
+anti-de Sitter space, string theory. In these the clock enters, if at all, as an infrared modification.
+
+% -----------------------------------------------------------------------------
+\section{Open questions}\label{sec:open-questions}
+
+\begin{enumerate}
+\item \emph{Recontraction.} Does the restricted second law of the clock hold in a recontracting universe? If not, the diamond
+  measure of Chapter~\ref{ch:measures} excludes $\Lambda<0$ and may survive.
+\item \emph{Gluing patches.} Do the type~II$_1$ algebras of overlapping static patches with a common clock glue into an algebra of
+  the whole spacetime (Chapter~\ref{ch:ds})?
+\item \emph{The factor of two.} Does the no-boundary state reduced to a static patch reproduce the thermal state, with the factor of
+  two between $\pi\ell$ and $2\pi\ell$ accounted for (Chapter~\ref{ch:ds})?
+\item \emph{What is $I$?} If the trace ratio of Book~I is an entropy ratio, the CLPW framework imposes reading~B. If it is not, what
+  is it (Chapter~\ref{ch:ds})?
+\item \emph{The limiting curvature.} What fixes $\theta_{\max}$, and is it related to the minimal radius $a_{\min}=0.87\ell_P$ of
+  Chapter~\ref{ch:quanta}? Proposition~\ref{prop:info-cap} requires $\theta_{\max}\le2.7\,c/\ell_P$ for information to be kept.
+\item \emph{Caustics.} Which completion of the clock survives shell crossing in halos and inside black holes
+  (Chapter~\ref{ch:times})?
+\item \emph{Quantum clock.} How is the energy of the clock, conjugate to $\varphi$, quantised without giving the clock quanta of its
+  own (Chapters~\ref{ch:unimod} and~\ref{ch:ds})?
+\item \emph{Strong coupling.} Is the strong-coupling problem of Hořava's scalar mode the caustic problem of the clock's dust
+  (Chapter~\ref{ch:dim})?
+\item \emph{The scale.} Nothing in this volume fixes $\rho_\Lambda$. Is there any construction in which the clock does?
+\end{enumerate}
+
+\begin{keyresult}
+\textbf{The clock and quantum gravity.} The dark clock is not a theory of quantum gravity. It is a candidate for the time that such a
+theory needs, already used under other names by several programmes, with three distinctive claims: that this time has a positive
+energy, which gives de Sitter space a state of maximal entropy; that it is visible as the dark sector; and that its slicing, inside
+black holes, turns volume into area when stopped by a limiting curvature. Each claim is now stated precisely enough to be wrong.
+\end{keyresult}
+
+\headedtable{\section*{Summary}}{%
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lp{0.62\textwidth}@{}}
+\toprule
+\textbf{Tests} & expansion history (non-monotonic potential if DESI's crossing is confirmed); $c_T=c$ exactly; no echoes$^\dag$.\\
+\textbf{Open} & recontraction; gluing; factor two; meaning of $I$; $\theta_{\max}$; caustics; quantum clock; strong coupling; the
+scale.\\
+\bottomrule
+\end{tabular}}

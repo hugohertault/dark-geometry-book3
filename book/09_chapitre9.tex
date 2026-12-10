@@ -1,0 +1,203 @@
+% =============================================================================
+% Dark Geometry — Book III — Quantum Geometry
+% Chapter 9: Black Hole Interiors with a Clock
+% Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
+% Checks: derivations/b3_ch9_bh_clock.py (all pass).
+% =============================================================================
+
+\part{Black Holes}
+\partintro{A black hole is the place where a clock falls into a horizon and comes out nowhere. This part
+follows the dark clock inside: what its slices look like, how much volume they contain, what a limiting
+curvature does to them, and whether the slicing it defines helps with the information problem.}
+
+\chapter{Black Hole Interiors with a Clock}\label{ch:bh}
+
+\begin{flushright}\itshape
+``Inside the horizon, $r$ is a time.\\
+The clock says which one.''
+\end{flushright}
+
+\bigskip
+
+\noindent
+Inside a black hole the radial coordinate becomes timelike, and the question ``how big is the interior''
+depends on how one slices it. Christodoulou and Rovelli showed that the largest spacelike volume inside the
+horizon grows linearly with time; Susskind proposed that this growth measures the computational complexity
+of the black hole's quantum state. The dark clock defines its own slicing, everywhere and without choice.
+This chapter computes what the clock sees inside a Schwarzschild black hole, and what happens to the
+interior if the expansion of the clock is bounded, as in the non-singular black holes of Chamseddine and
+Mukhanov.
+
+\begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
+  title={\bfseries Status of this chapter}]
+Section~\ref{sec:bh-review} reviews published work. That the clock of Schwarzschild is the Painlev\'e--Gullstrand
+time is known in mimetic gravity; its consequences for the interior volume (Section~\ref{sec:bh-volume}) and the
+final volume of the clock ball under a limiting curvature (Section~\ref{sec:bh-limit}) are new$^\dag$. Checks:
+\texttt{derivations/b3\_ch9\_bh\_clock.py}.
+\end{tcolorbox}
+
+% -----------------------------------------------------------------------------
+\section{Slicing the interior}\label{sec:bh-review}
+
+\paragraph{Free-fall coordinates.}
+Painlev\'e~\cite{Painleve1921} and Gullstrand~\cite{Gullstrand1922} found coordinates in which the Schwarzschild
+metric reads
+\begin{equation}
+ds^2 = -c^2dT^2 + \left(dr + \sqrt{\tfrac{r_s}{r}}\,c\,dT\right)^2 + r^2d\Omega^2.
+\end{equation}
+$T$ is the proper time of observers falling radially from rest at infinity; the slices $T=$ const are flat and
+cross the horizon smoothly. Lemaître~\cite{Lemaitre1933} used the same observers as comoving coordinates.
+
+\paragraph{The volume of the interior.}
+A Schwarzschild black hole has no preferred interior volume. Christodoulou and Rovelli~\cite{ChristodoulouRovelli2015}
+defined it as the largest volume of a spherically symmetric spacelike surface bounded by the horizon at a given
+advanced time $v$; at late times it grows as $V_{\rm CR}\simeq3\sqrt3\,\pi M^2v$ (with $G=c=1$). Stanford and
+Susskind~\cite{StanfordSusskind2014} identified the growth of a similar maximal volume with the growth of
+complexity of the dual state (``complexity\,=\,volume'').
+
+\paragraph{Mimetic black holes.}
+In mimetic gravity Schwarzschild is a solution with zero dust energy, and the clock field is the free-fall
+time. Chamseddine and Mukhanov~\cite{ChamseddineMukhanov2017BH} added to the action a function of
+$\Box\varphi$, which is the expansion $\theta$ of the clock congruence, so as to bound it, $|\theta|\le\theta_{\max}$.
+The same mechanism resolves cosmological singularities~\cite{ChamseddineMukhanov2017cosmo}. In the black
+hole the singularity is replaced by a region of limiting curvature. A difficulty of mimetic gravity is that the
+geodesics of the clock can cross and form caustics~\cite{BabichevRamazanov2017}; inside a black hole they meet at
+$r=0$ unless something stops them.
+
+% -----------------------------------------------------------------------------
+\section{The clock is free-fall time}\label{sec:bh-pg}
+
+\begin{proposition}\label{prop:bh-pg}
+On the Schwarzschild metric the Painlev\'e--Gullstrand time $T$ satisfies $g^{\mu\nu}\partial_\mu T\partial_\nu T
+= -1$. With zero dust energy, $\varphi = T$ is an exact solution of the clock. Its slices are flat, its
+congruence is that of Lemaître, and its expansion is
+\begin{equation}
+\theta = \nabla_\mu u^\mu = -\frac32\sqrt{\frac{r_s}{r^3}}\,c .
+\end{equation}
+\end{proposition}
+
+The clock reaches $r=0$ a proper time $\tau = \tfrac23 r_s/c$ after crossing the horizon: $6.6\times10^{-5}$~s
+for ten solar masses, $28$~s for Sgr~A*, $12$~hours for M87*. Every clock slice extends from infinity to $r=0$:
+the slicing of the clock touches the singularity at all times, because at any clock time some worldlines are
+arriving there. This is the caustic of mimetic gravity in its most extreme form.
+
+% -----------------------------------------------------------------------------
+\section{The clock does not see the interior grow}\label{sec:bh-volume}
+
+On a clock slice the spatial metric is flat, $dV = 4\pi r^2dr$. The volume inside the horizon is therefore
+\begin{equation}
+V_{\rm clock} = \frac{4\pi}{3}r_s^3,
+\end{equation}
+the same at every clock time.
+
+\begin{proposition}[constant interior$^\dag$]\label{prop:bh-const}
+In the slicing of the dark clock the interior volume of a Schwarzschild black hole is constant, equal to the
+flat value $\tfrac{4\pi}{3}r_s^3$. Its ratio to the Christodoulou--Rovelli volume is
+$V_{\rm CR}/V_{\rm clock} = \tfrac{9\sqrt3}{16}\,ct/r_s$, which reaches $7\times10^{15}$ for Sgr~A* after ten
+billion years.
+\end{proposition}
+
+The growth of the interior is therefore not a property of the black hole alone; it is a property of the
+maximal slicing. If the clock defines the physical slicing, as Chapter~\ref{ch:unimod} suggested for cosmology,
+the interior volume does not grow, and the volume version of the complexity conjecture refers to a different
+slicing. The proposition does not refute that conjecture, which is formulated on the maximal surface in
+asymptotically anti-de Sitter space; it shows that the two natural notions of time inside a black hole give
+results that differ by sixteen orders of magnitude.
+
+Volume does flow, however. The clock congruence contracts: matter that falls in is carried by the
+worldlines, whose comoving volume shrinks as $r^{3/2}$. The constant volume of the clock slice is a balance
+between worldlines entering at the horizon and worldlines ending at $r=0$.
+
+% -----------------------------------------------------------------------------
+\section{A limiting curvature turns volume into area}\label{sec:bh-limit}
+
+Bound the expansion as Chamseddine and Mukhanov do, $|\theta|\le\theta_{\max}$. Each worldline then stops
+contracting at
+\begin{equation}
+r_{\min} = \left(\frac{9\,r_s}{4\,\theta_{\max}^2}\right)^{1/3},
+\end{equation}
+which is $1.2\times10^{-22}$~m for a solar mass and $\theta_{\max} = c/\ell_P$, as they found.
+Follow every worldline that is inside the horizon on one clock slice, a flat ball of volume
+$\tfrac{4\pi}{3}r_s^3$, until it reaches its limiting curvature. A shell at radius $r$ has volume
+$4\pi r^2dr$ on the slice and $4\pi r^2dr\,(r_{\min}/r)^{3/2}$ at the limit.
+
+\begin{proposition}[the clock ball ends as an area$^\dag$]\label{prop:bh-area}
+The total volume of the clock ball of a Schwarzschild black hole, each worldline taken at its limiting
+curvature, is
+\begin{equation}
+V_{\rm final} = \frac{A}{\theta_{\max}}\left[1 - \frac12\left(\frac{r_{\min}}{r_s}\right)^{3/2}\right]
+\;\longrightarrow\; \frac{A}{\theta_{\max}}, \qquad A = 4\pi r_s^2 .
+\end{equation}
+With $\theta_{\max} = c/\ell_P$, the final volume contains $A/\ell_P^2 = 4S_{\rm BH}$ Planck volumes:
+$10^{77.6}$ for a solar mass, $10^{90.9}$ for Sgr~A*.
+\end{proposition}
+
+\begin{keyresult}
+\textbf{An area law from a clock$^\dag$.} A three-dimensional ball, compressed along the worldlines of the
+dark clock until their expansion reaches a fixed limit, ends with a volume proportional to the area of the
+horizon, not to its volume. The scaling is exact and independent of the details: each shell contributes
+$r^{1/2}dr$ at its limit, and $\int_0^{r_s}r^{1/2}dr\propto r_s^{3/2}$ combines with $r_{\min}^{3/2}\propto
+r_s^{1/2}$ to give $r_s^2$. If the limiting curvature is Planckian and each Planck volume carries one unit of
+information, the information content of the interior scales as the Bekenstein--Hawking entropy.
+\end{keyresult}
+
+Four reservations are necessary.
+\begin{enumerate}
+\item \emph{The coefficient is conventional.} $V_{\rm final}=A/\theta_{\max}$ is exact, but the number of Planck
+  volumes it contains is $4S_{\rm BH}$ only for $\theta_{\max}=c/\ell_P$. Choosing $\theta_{\max} = 4c/\ell_P$
+  would give $S_{\rm BH}$ exactly; nothing here fixes this factor, and we do not claim the factor $1/4$.
+\item \emph{It is not a slice.} The worldlines reach the limit at different clock times; $V_{\rm final}$ is the
+  volume of the ``last surface'' of the congruence, not of a slice $\varphi=$ const.
+\item \emph{The flow is that of general relativity until the limit.} In the model of Chamseddine and Mukhanov
+  the modification acts before $\theta_{\max}$ is reached; the power $r^{3/2}$ holds only far from it.
+\item \emph{Why the horizon ball.} The ball is chosen at one clock time. Matter that falls in later adds its
+  own volume to the limiting region, which grows; but it grows by the volume of what falls in, at the rate
+  $A/\theta_{\max}$ per unit of the ball's flat volume $\tfrac{4\pi}{3}r_s^3$, not linearly in time.
+\end{enumerate}
+
+The result complements Chapter~\ref{ch:quanta}. There the volume of space was counted in quanta that are
+created as the universe expands. Here a black hole compresses the clock's volume until each worldline is
+stopped, and the quanta left in the stopped region scale as the area. A count of quanta of geometry that
+is extensive in the volume becomes holographic once the clock is stopped by a limiting curvature.
+
+% -----------------------------------------------------------------------------
+\section{The clock dust does not feed black holes}\label{sec:bh-accretion}
+
+If the dust density is not zero, the clock dust falls in. For a fluid of density $\rho$ and pressure $p$
+at infinity, Babichev, Dokuchaev and Eroshenko~\cite{Babichev2004} found an accretion rate proportional to
+$M^2(\rho+p)$. For the clock, $\rho+p = \varepsilon$: the dust accretes, the potential $V$ does not, as a
+cosmological constant should not. The growth time of a ten-solar-mass black hole by accretion of clock dust is
+$3\times10^{26}$~years at the dark matter density of the solar neighbourhood and $10^{32}$~years at the cosmic
+mean. Black holes are not a probe of the clock through its accretion.
+
+% -----------------------------------------------------------------------------
+\section{What is not done}\label{sec:bh-notdone}
+
+\begin{itemize}
+\item The limiting-curvature solution is not solved; Proposition~\ref{prop:bh-area} uses the flow of general
+  relativity up to the limit.
+\item Rotating and charged black holes are not considered; the clock is not the free-fall time of Kerr in
+  general.
+\item The relation to the counting of interior modes of Christodoulou and Rovelli, which also yields an entropy
+  of order $S_{\rm BH}$, is not studied.
+\end{itemize}
+
+% -----------------------------------------------------------------------------
+\section{Where this leads}\label{sec:bh-next}
+
+The clock slicing of a black hole is flat, constant in volume, and reaches the singularity. Chapter~10 asks what
+this slicing implies for the information problem: whether evaporation, described in the time of the clock,
+follows the Page curve, and where the information goes when the clock is stopped.
+
+\headedtable{\section*{Summary}}{%
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lp{0.62\textwidth}@{}}
+\toprule
+\textbf{Established} & Painlev\'e--Gullstrand and Lemaître coordinates; the maximal volume of Christodoulou and
+Rovelli; complexity\,=\,volume; mimetic non-singular black holes; caustics; accretion of fluids.\\
+\textbf{New$^\dag$} & the clock's interior volume is constant, $\tfrac{4\pi}{3}r_s^3$, $10^{16}$ times smaller than
+the maximal volume for Sgr~A*; with a limiting expansion, the clock ball ends with volume $A/\theta_{\max}$,
+an area law; the clock dust accretes, its potential does not.\\
+\textbf{Not claimed} & the factor $1/4$ of the Bekenstein--Hawking entropy.\\
+\bottomrule
+\end{tabular}}

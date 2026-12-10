@@ -1,0 +1,84 @@
+% =============================================================================
+% Dark Geometry — Book III — Quantum Geometry — master file
+% Compile: pdflatex book3 (x3)
+% =============================================================================
+\documentclass[11pt,openany]{book}
+\usepackage[paperwidth=6in,paperheight=9in,inner=0.95in,outer=0.6in,top=0.75in,bottom=0.75in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,float}
+\usepackage{graphicx}
+\usepackage{adjustbox}
+\usepackage[most]{tcolorbox}
+\tcbset{breakable,enhanced jigsaw}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xurl}
+\sloppy
+\usepackage{needspace}
+\usepackage{longtable}
+\raggedbottom
+% a heading and the table that follows it stay on the same page
+\newsavebox{\htbox}
+\newcommand{\headedtable}[2]{\par\setbox\htbox\vbox{\hsize=\linewidth #2}%
+\Needspace{\dimexpr\ht\htbox+\dp\htbox+5\baselineskip\relax}#1\par\nobreak\noindent\box\htbox\par}
+
+\newcommand{\Mpl}{M_{\text{Pl}}}
+\newcommand{\Sent}{S_{\text{ent}}}
+\newcommand{\Sbek}{S_{\text{Bek}}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtcolorbox{keyresult}{colback=blue!3,colframe=blue!40!black,boxrule=0.6pt,arc=2pt}
+
+% the book has a single bibliography at the end
+\renewcommand{\bibname}{References}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[RE]{\small\itshape\nouppercase{\leftmark}}
+\fancyhead[LO]{\small\itshape\nouppercase{\rightmark}}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\makeatletter\renewcommand{\chaptermark}[1]{\markboth{\MakeUppercase{\if@mainmatter\thechapter.\ \fi #1}}{}}\makeatother
+
+
+\newcommand{\partintro}[1]{\thispagestyle{empty}\vspace*{0.18\textheight}%
+\begin{quote}\itshape #1\end{quote}\cleardoublepage}
+
+\begin{document}
+\title{\Huge Dark Geometry\\[0.6em]\LARGE Book III\\[0.4em]\large Quantum Geometry\\[0.2em]The Clock and Quantum Gravity}
+\author{Hugo Hertault}
+\date{2026}
+\frontmatter
+\maketitle
+\input{00_frontmatter}
+\tableofcontents
+\mainmatter
+\part{The Conformal Mode in Quantum Gravity}
+\partintro{The conformal mode is the one part of the metric that quantum gravity has never known
+what to do with. This part asks what changes when it carries a clock: in the path integral, in
+unimodular gravity, and in the quantisation of volume.}
+\input{01_chapitre1}
+\input{02_chapitre2}
+\input{03_chapitre3}
+\input{04_chapitre4}
+\input{05_chapitre5}
+\input{06_chapitre6}
+\input{07_chapitre7}
+\input{08_chapitre8}
+\input{09_chapitre9}
+\input{10_chapitre10}
+\input{11_chapitre11}
+\input{12_chapitre12}
+\input{13_chapitre13}
+\input{92_epilogue}
+\appendix
+\input{90_appendix}
+\backmatter
+\input{99_bibliography}
+\end{document}

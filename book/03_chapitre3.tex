@@ -1,0 +1,197 @@
+% =============================================================================
+% Dark Geometry — Book III — Quantum Geometry
+% Chapter 3: Quanta of Geometry
+% Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
+% Checks: derivations/b3_ch3_quanta.py (all pass).
+% =============================================================================
+
+\chapter{Quanta of Geometry}\label{ch:quanta}
+
+\begin{flushright}\itshape
+``If space comes in pieces,\\
+something has to count them.''
+\end{flushright}
+
+\bigskip
+
+\noindent
+The two previous chapters treated the clock as given: a constraint on the conformal mode,
+imposed by hand through a Lagrange multiplier. This chapter looks at the one construction we
+know in which the constraint is not imposed but derived from a quantum structure of space. In
+2014 Chamseddine, Connes and Mukhanov wrote a Heisenberg-type relation for geometry itself, and
+found that it quantises the volume and, in Lorentzian signature, forces a field whose gradient
+has unit norm: the mimetic constraint~\cite{CCMprl,CCMjhep}. If this is right, the dark clock is
+not an addition to gravity; it is what the quantisation of volume leaves behind in the continuum.
+
+\begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
+  title={\bfseries Status of this chapter}]
+Sections~\ref{sec:q-spectral} to~\ref{sec:q-lorentz} review published results. The
+observation of Section~\ref{sec:q-expansion}, that in the Lorentzian construction an expanding
+universe requires the creation of quanta through singular events, with its numbers, is to our
+knowledge new$^\dag$; so is the quantisation of $\Lambda$ that the Euclidean construction implies
+for the de Sitter instanton. Checks: \texttt{derivations/b3\_ch3\_quanta.py}.
+\end{tcolorbox}
+
+% -----------------------------------------------------------------------------
+\section{Geometry from a spectrum}\label{sec:q-spectral}
+
+Noncommutative geometry describes a space by a \emph{spectral triple}: an algebra $\mathcal A$
+of coordinates acting on a Hilbert space $\mathcal H$, and a Dirac operator $D$. For a compact
+spin manifold, $\mathcal A$ is the algebra of smooth functions, $\mathcal H$ the spinors and $D$
+the Dirac operator; distances are recovered from $D$, and Connes proved that a commutative
+spectral triple satisfying a short list of axioms is the triple of a manifold~\cite{Connes2013}.
+The dynamics is the spectral action, a function of the spectrum of $D$ alone, whose expansion
+gives the Einstein--Hilbert action, a cosmological term and, with a finite noncommutative factor,
+the Standard Model coupled to gravity~\cite{ChamseddineConnes1997}. Book~II discussed what this
+says about the gauge group and about the induced gravity that the trace law needs.
+
+% -----------------------------------------------------------------------------
+\section{A Heisenberg relation for geometry}\label{sec:q-heisenberg}
+
+Chamseddine, Connes and Mukhanov added to this framework a quantisation condition. Let
+$Y = Y^A\Gamma_A$, with five real fields $Y^A$ and the Clifford generators $\Gamma_A$ of five
+dimensions, and impose $Y^2 = 1$, which makes $Y^A$ a map from spacetime to the sphere $S^4$. The
+condition is
+\begin{equation}
+  \big\langle\, Y\,[D,Y]\,[D,Y]\,[D,Y]\,[D,Y]\,\big\rangle = \gamma ,
+  \label{eq:q-heis}
+\end{equation}
+where $\langle\cdot\rangle$ is a normalised trace and $\gamma$ the chirality, a relation in which
+the commutator $[D,Y]$ plays the role of a momentum~\cite{CCMprl}. Through the index theorem the
+left-hand side computes the degree of the map $Y$, and the relation equates it to the volume.
+With a refined, two-sided version built from two maps $Y_\pm$ they found:
+\begin{itemize}
+\item the volume of a compact four-manifold is quantised,
+  $V = \tfrac{8\pi^2}{3}\,w$ in Planck units, with $w = \deg Y_+ + \deg Y_-$ an integer;
+\item every compact spin four-manifold admits such a pair of maps, so the condition is no
+  restriction on the topology~\cite{CCMjhep};
+\item the manifold is assembled from $w$ unit four-spheres, the ``quanta of geometry'';
+\item imposed by a Lagrange multiplier, the condition turns the cosmological constant into an
+  integration constant, exactly as in unimodular gravity (Chapter~\ref{ch:unimod}).
+\end{itemize}
+
+% -----------------------------------------------------------------------------
+\section{The Lorentzian version and the clock}\label{sec:q-lorentz}
+
+In Lorentzian signature the four-volume is not compact, and the construction is adapted by
+splitting the five fields into one field $X$ along the real line and four fields $Y^a$ on the
+three-sphere, with $Y^aY^a = 1$. The volume element is required to be the pull-back
+\begin{equation}
+  \sqrt{-g} = \frac{1}{3!}\,\epsilon^{\mu\nu\kappa\lambda}\epsilon_{abcd}\,
+  \partial_\mu X\;Y^a\,\partial_\nu Y^b\,\partial_\kappa Y^c\,\partial_\lambda Y^d ,
+\end{equation}
+and the quantisation of the volume of each slice of constant $X$ requires
+\begin{equation}
+  g^{\mu\nu}\,\partial_\mu X\,\partial_\nu X = 1
+  \label{eq:q-mimetic}
+\end{equation}
+in their signature convention. On these slices the three-volume is
+$\int_\Sigma\sqrt h\,d^3x = \tfrac{4\pi^2}{3}\,w$, with $w$ the winding number of $Y$ on the
+slice~\cite{CCMprl}. Equation~\eqref{eq:q-mimetic} is the mimetic constraint: $X$ is the clock.
+Its consequence in the field equations is the mimetic dust, which the authors note as the origin
+of mimetic dark matter~\cite{ChamseddineMukhanov2013,Chamseddine2016}.
+
+\begin{keyresult}
+\textbf{The quantisation of volume produces the combined theory of Chapter~\ref{ch:unimod}.}
+The Lagrange multiplier of the volume condition makes $\Lambda$ a global integration constant;
+the unit-gradient field $X$ makes the dust energy $\mathcal C(\vec x)$ a local one, with $X$ its
+conjugate time. Unimodular gravity and the dark clock are the two halves of one quantisation
+condition.
+\end{keyresult}
+
+% -----------------------------------------------------------------------------
+\section{Expansion is the creation of quanta$^\dag$}\label{sec:q-expansion}
+
+The Lorentzian construction contains a consequence that, to our knowledge, has not been drawn.
+
+\paragraph{The volume of a slice cannot change smoothly.} The winding number of a map from a
+compact three-manifold to $S^3$ is a homotopy invariant. If $Y$ is smooth on spacetime, its
+restriction to the slice $X = $ const varies continuously with $X$, and its winding number cannot
+change. Since $\sqrt{-g}>0$ requires the Jacobian of $Y$ on each slice to be positive, $Y$ is a
+local diffeomorphism of the slice onto $S^3$, hence a covering, and the volume of every region is
+a whole number of quanta. A smooth $Y$ therefore gives every slice of the clock the same volume. A
+closed universe that expands cannot be described by a smooth $Y$.
+
+\paragraph{Quanta are created at points.} The winding number changes only where $Y$ fails to be
+defined. The script shows the mechanism on the circle: the family $Y = \arg(e^{ix} - r)$ has
+winding $1$ for $r<1$ and $0$ for $r>1$, and the change happens at $r = 1$, where the map is
+undefined at one point. In three dimensions the same event is familiar from cosmology: it is the
+unwinding of a global texture, a point in spacetime where the field leaves the target sphere for an
+instant~\cite{Davis1987,Turok1989}. In the construction of Chamseddine, Connes and Mukhanov, the
+expansion of space is a sequence of such events, each adding one quantum of three-volume.
+
+\paragraph{The rate.} A comoving region of volume $V_3$ gains $dV_3 = 3H V_3\,dt$ in clock time.
+The density of creation events per unit four-volume is therefore $3H/v_q$, with
+$v_q = 4\pi^2/3$ the quantum of three-volume in Planck units. The script gives:
+\begin{itemize}
+\item a Hubble volume today contains $w\sim10^{182}$ quanta, and gains as many per Hubble time;
+\item today there is one event per $3\times10^{60}$ Planck four-volumes;
+\item the rate reaches one event per Planck four-volume only when $H\sim1/(3t_P)$, at the Planck
+  epoch;
+\item a closed universe cannot be smaller than one quantum, $2\pi^2a^3\ge v_q$, that is
+  $a\ge(2/3)^{1/3}\ell_P = 0.87\,\ell_P$ (in the units of the construction).
+\end{itemize}
+
+\begin{proposition}[Counting space$^\dag$]\label{prop:q-count}
+In the Lorentzian quantisation of volume, the slices of constant clock time have a volume that is a
+whole number of quanta, constant wherever the fields are smooth. Cosmic expansion is the creation of
+quanta at isolated events, with density $3H/v_q$ per unit four-volume on the slices of the clock;
+contraction is their annihilation.
+\end{proposition}
+
+\noindent
+Two features of this picture tie it to the rest of the book. The events are located on the slices
+of the clock, so the clock is not only the time of the dust but the time at which space is counted.
+And their density is that of a random sprinkling of points, as in causal set theory, with the
+difference that here only the \emph{creation} of three-volume is discrete and the four-volume
+between events is continuous. Chapter~4 takes up the comparison.
+
+\paragraph{The Euclidean de Sitter instanton.} In the Euclidean construction the total
+four-volume is quantised. For the four-sphere of radius $\ell = \sqrt{3/\Lambda}$, the no-boundary
+geometry of Chapter~\ref{ch:cfp}, this gives $\tfrac{8\pi^2}{3}\ell^4 = \tfrac{8\pi^2}{3}w$, so that
+$\ell^4 = w$ and $\Lambda = 3/\sqrt w$ in the units of the construction. The cosmological constant of
+a Euclidean de Sitter instanton is quantised, with relative spacing $1/(2w)$, of order $10^{-244}$
+for the observed value: an elementary consequence, of no observable effect, but it shows that in this
+framework the inverse square-root dependence of $\Lambda$ on a number of Planck volumes is built into
+the geometry of the instanton. It is not Sorkin's relation, which concerns fluctuations, not the mean.
+
+% -----------------------------------------------------------------------------
+\section{What this does not do}\label{sec:q-limits}
+
+\begin{itemize}
+\item \textbf{No dynamics for the events.} The continuum action of the construction has no term that
+  says when $Y$ unwinds. The rate $3H/v_q$ is what the expansion requires, not something the
+  construction predicts. A law for the events is the missing piece.
+\item \textbf{Conventions.} The size of the quantum depends on the normalisation of the Planck
+  length in the spectral action; the numbers above are good to factors of order one.
+\item \textbf{The dust is not counted.} The dust energy $\mathcal C(\vec x)$ of the clock is an
+  integration function of the construction, unrelated to the number of quanta. Nothing here fixes
+  the amount of dark matter.
+\item \textbf{Open universes.} For a non-compact slice the winding number is defined only for maps
+  that are constant at infinity; the statements apply to compact regions bounded in this way.
+\end{itemize}
+
+% -----------------------------------------------------------------------------
+\section{Where this leads}\label{sec:q-next}
+
+The quantisation of volume replaces the continuum of space by a count, and the clock is the time on
+which the count is made. Causal set theory starts from the same idea, a spacetime made of discrete
+elements whose number is the four-volume, and derives from it a fluctuating cosmological constant.
+Chapter~4 confronts it with the data and with the clock.
+
+\headedtable{\section*{Summary}}{%
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lp{0.62\textwidth}@{}}
+\toprule
+\textbf{Established} & spectral triples and the spectral action; the higher Heisenberg relation
+and the quantisation of volume; in Lorentzian signature, the unit-gradient field $X$, that is the
+mimetic constraint, and $\Lambda$ as an integration constant.\\
+\textbf{Clarified} & the construction contains both integration constants of
+Chapter~\ref{ch:unimod}: $\Lambda$ (global) and the dust $\mathcal C(\vec x)$ (local).\\
+\textbf{New$^\dag$} & a smooth $Y$ keeps the volume of every slice of the clock fixed; expansion
+requires the creation of quanta at point events, like texture unwinding, at density $3H/v_q$; one
+event per $3\times10^{60}$ Planck four-volumes today; minimal closed slice $a = 0.87\,\ell_P$;
+$\Lambda = 3/\sqrt w$ for the Euclidean instanton.\\
+\textbf{Open} & a dynamical law for the creation events.\\
+\bottomrule
+\end{tabular}}

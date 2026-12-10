@@ -1,0 +1,212 @@
+% =============================================================================
+% Dark Geometry — Book III — Quantum Geometry
+% Front matter: Author's Note, reading conventions, What Is New, Opening Essay
+% =============================================================================
+
+\chapter*{Author's Note}
+\addcontentsline{toc}{chapter}{Author's Note}
+\markboth{Author's Note}{Author's Note}
+
+\noindent
+\emph{Book Zero} of this series described the dark sector by one degree of freedom of the metric, its conformal mode,
+made into a clock. \emph{Book One} asked what fixes that mode and proposed the trace law. \emph{Book Two} asked what
+matter puts into it. This volume asks the question that the first three postponed: what becomes of the clock in quantum
+gravity?
+
+\medskip
+\noindent
+The previous version of this volume answered with a programme of its own: a tensor network of bond dimension three, a
+theorem selecting the dimension of spacetime, knots for particles, and constants derived from an axiom. None of it
+survives. The axiom is false (Book~I), the network coefficients do not exist, the theorem rested on coincidences. What
+replaces it is less ambitious and, I think, more useful. Each chapter takes a line of research that the great authors of
+the field have opened, the conformal factor problem of Gibbons, Hawking and Perry, unimodular gravity, the quanta of
+geometry of Chamseddine, Connes and Mukhanov, causal sets, the measures on $\Lambda$, tensor networks, the algebra of de
+Sitter space of Chandrasekaran, Longo, Penington and Witten, holographic bounds, black hole interiors, the information
+problem, the times of canonical gravity, dimensional reduction, and asks what the clock changes in it.
+
+\medskip
+\noindent
+Most of what is here belongs to them, and I have tried to say so in each chapter. What is mine is a set of calculations, a
+few connections, and a number of failures. The failures are in the main text: Sorkin's fluctuating $\Lambda$ does not work in
+seven forms, the measure of the trace law fails with both signs of $\Lambda$, holographic dark energy is excluded, and the
+clock fixes no scale. The successes are of a different kind than the old version promised. The clock does not derive
+quantum gravity. It turns out to be the time that several programmes already use, the observer that de Sitter space needs,
+and, inside a black hole, a slicing that turns volume into area when stopped.
+
+\vspace{1.5em}
+\begin{flushright}
+\itshape Hugo Hertault\\
+Papeete, Tahiti, 2026
+\end{flushright}
+
+\cleardoublepage
+
+% ---------- READING CONVENTIONS ----------
+\chapter*{How to Read the Claims in This Book}
+\addcontentsline{toc}{chapter}{How to Read the Claims in This Book}
+\markboth{Reading Conventions}{Reading Conventions}
+
+\noindent
+The conventions are those of the previous books. Every statement of substance carries, explicitly or by default, one of
+three statuses.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}cp{0.78\textwidth}@{}}
+\toprule
+\textbf{Mark} & \textbf{Meaning}\\
+\midrule
+(none) & \textbf{Established.} Derived in the text from stated assumptions, or quoted from the literature with its
+reference.\\
+$^{\dag}$ & \textbf{New or conjectural.} A result of this book that we have not found in the literature, or a conjecture.
+Which of the two is said each time.\\
+$^{\ast}$ & \textbf{Numerical coincidence.} An agreement that no equation in this book forces. It carries no evidential
+weight.\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\noindent
+Each chapter opens with a box stating the status of its content and closes with a table that sorts its statements in the
+same way. New results are checked by computer algebra or numerically; the scripts are listed in Appendix~\ref{app:checks}.
+Where data are used, they are DESI DR2 baryon acoustic oscillations, Pantheon+ supernovae and CMB distance priors, the
+combination for which $\Lambda$CDM has $\chi^2 = 1422.03$.
+
+\medskip
+\noindent
+Units are $c=\hbar=k_B=1$ unless a formula displays them. The signature is $(-,+,+,+)$. The dark clock is a scalar $\varphi$
+with $g^{\mu\nu}\partial_\mu\varphi\,\partial_\nu\varphi=-1$, carrying a dust of density $\varepsilon$ ($\varepsilon a^3 = C$ without
+potential) and a potential $V(\varphi)$ with $p=-V$; the exchange is $\dot\varepsilon+3H\varepsilon=-\dot V$. The trace law gives
+$I=(1-3w_{\rm tot})/10$ on the Hubble diamond (reading~A); reading~B has $I_{\rm UV}=1$ (Book~II).
+
+\cleardoublepage
+
+% ---------- WHAT IS NEW ----------
+\chapter*{What Is New in This Book}
+\addcontentsline{toc}{chapter}{What Is New in This Book}
+\markboth{What Is New}{What Is New}
+
+\noindent
+This page lists what is, to our knowledge, new, with the chapter where it is derived. ``To our knowledge'' means after a
+targeted, not exhaustive, search of the literature.
+
+\subsection*{Results}
+
+\begin{enumerate}
+\item \textbf{The no-boundary price of the clock's dust} is $B(C)=12\pi^2/\kappa\Lambda-\pi\ell C/2+o(C)$, the slope being the
+Euclidean time from pole to equator; the real universe lies far beyond the static barrier, and the weight sets $C=0$ to
+$10^{-121.5}$ (Chapter~\ref{ch:cfp}).
+\item \textbf{The clock with a potential is non-conservative unimodular gravity} with source $Q=V(\varphi)$, no transverse force
+and no baryon diffusion; DESI's $w_0w_a$ read this way respects the restricted second law at all redshifts (Chapter~\ref{ch:unimod}).
+\item \textbf{The quantisation of volume contains the two constants of unimodular gravity}; expansion is the creation of quanta by
+point events at a rate $3H/v_q$ (Chapter~\ref{ch:quanta}).
+\item \textbf{Sorkin's fluctuating $\Lambda$ fails in seven forms}, including diffusion weighted by the trace, on DESI DR2,
+Pantheon+ and the CMB (Chapter~\ref{ch:sorkin}).
+\item \textbf{The diamond measure of the trace law} predicts $\Omega_\Lambda$ acceptably for $\Lambda>0$, but $95$--$98\%$ of observers
+see $\Lambda<0$ unless recontraction is excluded (Chapter~\ref{ch:measures}).
+\item \textbf{Creation events, de Sitter layers and isometric growth share the rate $dH$}; random networks realise reading~B
+(Chapter~\ref{ch:tn}).
+\item \textbf{The dark clock is the observer of Chandrasekaran, Longo, Penington and Witten}: positivity of the dust is the spectrum
+condition that makes the algebra of the static patch type~II$_1$; the equilibrium dust is $10^{-122.5}\rho_\Lambda$; the no-boundary
+weight is thermal at $2T_{\rm dS}$; $\Delta S/S_{\rm dS}=\rho_{\rm dust}/\rho_\Lambda$ (Chapter~\ref{ch:ds}).
+\item \textbf{The clock's own time as holographic cutoff}, $V=3n^2M_P^2/(\varphi+\varphi_0)^2$, is excluded for $n\sim1$ and tends to
+$\Lambda$CDM ($\varphi_0\gtrsim6t_0$); Li's holographic dark energy is excluded at $\Delta\chi^2=+57.7$ (Chapter~\ref{ch:holo}).
+\item \textbf{Inside a black hole the clock sees a constant interior volume}, $\tfrac{4\pi}{3}r_s^3$, and with a limiting expansion the
+clock ball ends with volume $A/\theta_{\max}$, an area law (Chapter~\ref{ch:bh}).
+\item \textbf{The clock core is a remnant} whose capacity purifies the Hawking radiation only if $\theta_{\max}\le4c/\beta\ell_P$, that is
+$2.7\,c/\ell_P$ for thermal radiation (Chapter~\ref{ch:info}).
+\item \textbf{York time and clock time} differ by $\delta/3$ of the age in linear theory and separate at shell crossing
+(Chapter~\ref{ch:times}).
+\item \textbf{No gravitational-wave echoes}: the clock's core lies $10^{-27}r_s$ from the centre (Chapter~\ref{ch:open}).
+\end{enumerate}
+
+\subsection*{Connections and conjectures$^\dag$}
+
+\begin{enumerate}
+\item The clock is the time of canonical dust, of Husain and Pawłowski, of CDT and of projectable Hořava gravity, where its dust is
+Mukohyama's dark matter (Chapter~\ref{ch:times}).
+\item The algebra of de Sitter space favours reading~B of the trace law (Chapter~\ref{ch:ds}).
+\item The clock's foliation is the one Hořava's mechanism of dimensional reduction requires; the area scaling of black holes is a
+different reduction (Chapter~\ref{ch:dim}).
+\end{enumerate}
+
+\subsection*{Withdrawn from the previous version}
+
+The axiom $e^{4\sigma}=S_{\rm ent}/S_{\rm Bek}$, the ``Hertault network'' and its constants, the dimensional selection theorem, the
+knot--particle correspondence, the dilaton as the dark boson, and every numerical identity built on the golden angle.
+
+\cleardoublepage
+
+% ---------- OPENING ESSAY ----------
+\chapter*{Opening Essay: The Missing Time}
+\addcontentsline{toc}{chapter}{Opening Essay: The Missing Time}
+\markboth{Opening Essay}{Opening Essay}
+
+\begin{flushright}\itshape
+``General relativity has no time.\\
+Quantum mechanics cannot do without one.''
+\end{flushright}
+
+\bigskip
+
+\section*{The observation}
+
+Quantum mechanics evolves states in a time that is given from outside. General relativity has no such time: any slicing of
+spacetime is as good as any other, and in the canonical theory the Hamiltonian vanishes. The Wheeler--DeWitt equation, the
+attempt to marry them, has no time in it. Every programme that has produced concrete results in quantum gravity has put a time
+back, often a field of dust, often a preferred foliation, sometimes a volume.
+
+The dark clock of this series is such a field. Its gradient has unit norm, so its value is proper time along its worldlines.
+Its dust behaves like cold dark matter and its potential like dark energy. Books~I and~II used it as a description of the dark
+sector. This book asks whether it can also be the missing time.
+
+\section*{The questions}
+
+What does the clock change in the oldest problem of Euclidean quantum gravity, the unbounded action of the conformal mode? Is it
+unimodular time? Does it count the quanta of volume? Can it be the observer that the algebra of de Sitter space requires? What does it
+see inside a black hole, and does its slicing help with the information problem? Which programmes already use it, and does it say
+anything about the dimension of spacetime?
+
+\section*{What the book achieves}
+
+\begin{itemize}
+\item It identifies the clock with the time of several programmes: canonical dust, CDT, projectable Hořava gravity, non-conservative
+  unimodular gravity.
+\item It supplies de Sitter space with an observer whose positive energy gives a state of maximal entropy, and finds that this favours
+  one of the two readings of the trace law.
+\item Inside black holes, it gives a slicing with constant interior volume and, with a limiting curvature, an area law and a numerical
+  condition for information to be kept.
+\item It tests, against the data of 2025, every proposal in which the clock or a related idea fixes the scale of dark energy, and finds
+  that none does.
+\end{itemize}
+
+\section*{What it does not do}
+
+It does not construct a theory of quantum gravity. It does not derive the value of $\Lambda$, the factor $1/4$ of black hole entropy,
+or the dimension of spacetime. It does not solve the caustic problem of the clock in halos.
+
+\section*{How to read this book}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\adjustbox{max width=\linewidth}{%
+\begin{tabular}{@{}lp{0.66\textwidth}@{}}
+\toprule
+\textbf{Part I} (Chapters~\ref{ch:cfp}--\ref{ch:quanta}) & The conformal mode in quantum gravity: the conformal factor problem,
+unimodular gravity, quanta of geometry.\\
+\textbf{Part II} (Chapters~\ref{ch:sorkin}--\ref{ch:measures}) & Counting volume: causal sets and measures on $\Lambda$.\\
+\textbf{Part III} (Chapters~\ref{ch:tn}--\ref{ch:holo}) & Spacetime and entanglement: tensor networks, de Sitter observers,
+holographic bounds.\\
+\textbf{Part IV} (Chapters~\ref{ch:bh}--\ref{ch:info}) & Black holes.\\
+\textbf{Part V} (Chapters~\ref{ch:times}--\ref{ch:dim}) & The time of quantum gravity.\\
+\textbf{Part VI} (Chapter~\ref{ch:open}) & Perspectives.\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\noindent
+\emph{The short route.} This essay, Chapters~\ref{ch:cfp}, \ref{ch:ds}, \ref{ch:bh}, \ref{ch:times} and~\ref{ch:open}.
+\emph{The route of the sceptic.} Chapters~\ref{ch:sorkin}, \ref{ch:measures}, \ref{ch:holo} and~\ref{ch:dim}, where the clock fails.
+
+\cleardoublepage
