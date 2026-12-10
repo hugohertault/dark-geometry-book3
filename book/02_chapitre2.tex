@@ -207,6 +207,33 @@ same conjugate pair with a discrete four-volume and gives $\rho_\Lambda\sim\hbar
 Planck units, is the subject of Chapter~4.
 
 % -----------------------------------------------------------------------------
+\section{The time equation and $\Lambda$ as an eigenvalue$^\dag$}\label{sec:um-timeeq}
+
+With the clock as time, the Hamiltonian constraint of the minisuperspace is linear in the clock's momentum,
+$p_T=\mathcal C$, and the Wheeler--DeWitt equation becomes a Schr\"odinger equation (Book~II):
+\begin{equation}
+i\hbar\,\frac{\partial\Psi}{\partial T} = \hat H_{\rm grav}(a,p_a;\Lambda)\,\Psi .
+\end{equation}
+The cosmological constant also enters $\hat H_{\rm grav}$ linearly, multiplied by the three-volume, which makes it the momentum of
+unimodular time. With a potential, $\Lambda_{\rm eff}=\kappa V(T)$ and the Hamiltonian depends on the time. This is the equation
+of time of the dark clock. Three statements follow from it.
+\begin{enumerate}
+\item \emph{$\Lambda$ is an eigenvalue, not a prediction.} Like the energy of any Schr\"odinger equation, its value is fixed by
+  the state, not by the equation.
+\item \emph{The states this book has met do not select the observed value.} The no-boundary weight $e^{+24\pi^2/\hbar\kappa\Lambda}$
+  and the maximal-entropy weight $e^{S_{\rm dS}}$ of Chapter~\ref{ch:ds} increase monotonically as $\Lambda\to0^+$; the tunnelling
+  weight favours large $\Lambda$. Only a measure over observers (Chapter~\ref{ch:measures}) brings the observed order of
+  magnitude.
+\item \emph{The dark energy has a holographic quantum spread.} Since $T$ and $\mathcal C$ are conjugate, a potential that changes in
+  clock time cannot be sharper than $\Delta V\ge|dV/dT|\,\hbar/2\Delta\mathcal C$. With $\Delta\mathcal C$ at most the dust energy
+  of a Hubble volume, $2\times10^{69}$~J, and $|d\ln V/dT|\sim H_0/2$ as in the DESI reading above,
+  $\Delta V/V\gtrsim10^{-121.6}$, of the order of $1/S_{\rm dS}=10^{-122.5}$.
+\end{enumerate}
+The third point gives the same order as the Henneaux--Teitelboim spread below, by a different conjugate pair: in both cases the
+cosmological constant is classical to one part in the entropy of the horizon. A quantum derivation of its value would need a
+condition on the state of the universe that this book has not found. Checks: \texttt{derivations/b3\_ch2\_time\_equation.py}.
+
+% -----------------------------------------------------------------------------
 \section{What this does not do}\label{sec:um-limits}
 
 \begin{itemize}

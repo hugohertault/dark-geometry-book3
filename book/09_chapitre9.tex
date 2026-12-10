@@ -161,6 +161,31 @@ stopped, and the quanta left in the stopped region scale as the area. A count of
 is extensive in the volume becomes holographic once the clock is stopped by a limiting curvature.
 
 % -----------------------------------------------------------------------------
+\section{Can the quanta fix the limit?}\label{sec:bh-quanta}
+
+Proposition~\ref{prop:bh-area} leaves $\theta_{\max}$ free. Chapter~\ref{ch:quanta} supplies a candidate. There, a
+congruence whose expansion is $\theta$ creates (or, when $\theta<0$, annihilates) quanta of three-volume
+$v_q = 4\pi^2/3$ at point events, with density $|\theta|/v_q$ per unit four-volume, in the units of the construction of
+Chamseddine, Connes and Mukhanov, where the four-volume quantum is $v_4 = 8\pi^2/3$. A limiting expansion follows from
+any rule that bounds the density of events. The most natural rule, at most one event per four-volume quantum, gives
+\begin{gather}
+\theta_{\max} = \frac{v_q}{v_4} = \frac12, \qquad V_{\rm final} = 2A,\\
+N_{\rm quanta} = \frac{V_{\rm final}}{v_q} = \frac{3A}{2\pi^2} = \frac{6}{\pi^2}\,S_{\rm BH}.
+\end{gather}
+
+\begin{proposition}[the quanta give an order-one coefficient, not $1/4$$^\dag$]\label{prop:bh-quanta}
+With one event per four-volume quantum, the compressed clock ball of a black hole contains $(6/\pi^2)S_{\rm BH}
+\simeq 0.61\,S_{\rm BH}$ quanta of geometry. The coefficient depends on the rule: one event per Planck four-volume gives
+$0.023\,S_{\rm BH}$, one event per three-quantum per Planck time $0.30\,S_{\rm BH}$. Exactly $S_{\rm BH}$ requires one event
+per $\pi^2/6$ four-quanta$^\ast$.
+\end{proposition}
+
+The area law is robust; its coefficient is not derived. A derivation would need the dynamics of the events themselves,
+which the construction of Chamseddine, Connes and Mukhanov does not yet contain. Counted in quanta, the natural rule also
+gives a core too small to purify even correlated radiation ($0.61\,S_0<S_0$), so that Chapter~\ref{ch:info}'s remnant would
+need more than one unit of information per quantum. Checks: \texttt{derivations/b3\_ch9\_thetamax\_quanta.py}.
+
+% -----------------------------------------------------------------------------
 \section{The clock dust does not feed black holes}\label{sec:bh-accretion}
 
 If the dust density is not zero, the clock dust falls in. For a fluid of density $\rho$ and pressure $p$

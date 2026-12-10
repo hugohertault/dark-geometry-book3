@@ -156,15 +156,25 @@ The no-boundary weight of the clock dust is a Boltzmann factor at temperature $1
 The thermal state of the static patch weights the same energy at $T_{\rm dS}$.
 \end{proposition}
 
-The factor of two is the ratio of Euclidean times: half a period (pole to equator, squared) against a
-full period. The two states are different. The no-boundary state is a global state of the whole
-spacetime, prepared by half of the four-sphere; the CLPW state is the reduced state of one patch, and
-the trace over the complementary patch supplies the other half of the period. The dust constant $C$ is
-the energy of the whole congruence per comoving volume, while $q$ is the energy inside one horizon.
-The proposition does not identify the two, but it shows that the two exponents, which this book reached
-by independent routes, are the same kind of object: an energy multiplied by a Euclidean time of the
-four-sphere. A computation of the no-boundary state reduced to a patch, which is not done here, would
-decide whether the factor of two is the expected effect of the reduction.
+The factor of two has a simple origin. At the waist of global de Sitter space, $a=\ell$, the static patches of two
+antipodal observers are the two hemispheres of the three-sphere: each holds half of the clock's dust. The no-boundary
+state, prepared by half of the Euclidean four-sphere, is the thermofield double of the two patches,
+\begin{equation}
+|\Psi\rangle = \sum_E e^{-\beta E/2}\,|E\rangle_L|E\rangle_R, \qquad \beta = 2\pi\ell,
+\end{equation}
+in which the left and right energies are equal. The total dust energy is $\mathcal C = E_L+E_R = 2E$, and the probability
+of a given energy is $e^{-\beta E} = e^{-\beta\mathcal C/2} = e^{-\pi\ell\mathcal C}$.
+
+\begin{proposition}[the factor of two is the second patch$^\dag$]\label{prop:ds-tfd}
+The no-boundary weight $e^{-\pi\ell\mathcal C}$ of Chapter~\ref{ch:cfp} is exactly the thermofield-double weight of the two
+static patches at $T_{\rm dS}$, with energy $\mathcal C/2$ in each. Reduced to one patch it is the thermal state of CLPW. The
+identification is exact for dust carried by the observers' worldlines; for homogeneous dust the Killing energy of a patch is
+$4/3\pi = 0.42$ of its proper energy, and the minisuperspace dust is not an energy eigenstate of the patch.
+\end{proposition}
+
+The two exponents, reached in this book by independent routes, are therefore the same statement: the global state of the
+clock in de Sitter space is the purification of the thermal state of its observer. Checks:
+\texttt{derivations/b3\_ch7\_factor\_two.py}.
 
 % -----------------------------------------------------------------------------
 \section{The entropy deficit of the clock dust}\label{sec:ds-deficit}
@@ -220,8 +230,8 @@ from quantum gravity proper that discriminates between the two readings of Book~
   spectrum condition of CLPW.
 \item The positivity of the dust is assumed (Book~I), not derived.
 \item The gluing of algebras of different patches with a common clock is not studied.
-\item The reduction of the no-boundary state to a patch, which would test
-  Proposition~\ref{prop:ds-twotemp}, is not computed.
+\item Proposition~\ref{prop:ds-tfd} is exact only for dust carried by the observers; the reduction of homogeneous
+  dust to a patch is not computed.
 \item The first-order entropy deficit is not reliable when $\rho_{\rm dust}\sim\rho_\Lambda$.
 \end{itemize}
 

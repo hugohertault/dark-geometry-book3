@@ -156,12 +156,40 @@ framework the inverse square-root dependence of $\Lambda$ on a number of Planck 
 the geometry of the instanton. It is not Sorkin's relation, which concerns fluctuations, not the mean.
 
 % -----------------------------------------------------------------------------
+\section{What could fix the events?$^\dag$}\label{sec:q-events}
+
+The construction says how many quanta must appear, not when. Two candidate laws can be tested against the holographic bounds.
+
+\paragraph{Every four-quantum an event.} In the spirit of causal sets, suppose that each four-volume quantum $v_4=8\pi^2/3$
+hosts one event, which creates or annihilates a three-quantum with probabilities $p_\pm$. The net rate is then
+$(p_+-p_-)/v_4 = \theta/v_q$, so that the expansion is bounded, $|\theta|\le v_q/v_4 = 1/2$: this is the rule used in
+Proposition~\ref{prop:bh-quanta}. But if the choices are independent, the record of events carries an entropy of order one
+per four-quantum. Inside a solar-mass black hole the clock ball sweeps a four-volume $\tfrac{8\pi}{27}r_s^4$, which holds
+$10^{151.4}$ such bits against $S_{\rm BH}=10^{77}$; in one Hubble four-volume of de Sitter space, $10^{242}$ bits against
+$S_{\rm dS}=10^{122.5}$.
+
+\paragraph{Minimal events.} Suppose instead that events occur only where the expansion requires them, all of one sign. The
+record is then deterministic and carries no entropy, but nothing bounds the rate, and the limiting expansion is not fixed.
+
+\begin{proposition}[the events must be holographic$^\dag$]\label{prop:q-events}
+A law of independent events, one per four-volume quantum, fixes $\theta_{\max}=1/2$ but violates the Bekenstein bound by
+$10^{74}$ in a solar-mass black hole and the de Sitter bound by $10^{120}$ per Hubble four-volume. A deterministic law respects
+the bounds but does not fix $\theta_{\max}$. A law that does both must correlate the events so that their record scales as an
+area, not as a four-volume: in a black hole, at most a fraction $27v_4/8r_s^2\sim10^{-75}$ of them can be independent.
+\end{proposition}
+
+The same remark applies to the quanta themselves: the $10^{182}$ quanta of a Hubble volume (Section~\ref{sec:q-expansion}) are
+far more than $S_{\rm dS}$, so they count volume, not states. The missing law of the events is therefore not a local stochastic
+rule; it has to be a holographic one. Checks: \texttt{derivations/b3\_ch3\_event\_dynamics.py}.
+
+% -----------------------------------------------------------------------------
 \section{What this does not do}\label{sec:q-limits}
 
 \begin{itemize}
 \item \textbf{No dynamics for the events.} The continuum action of the construction has no term that
   says when $Y$ unwinds. The rate $3H/v_q$ is what the expansion requires, not something the
-  construction predicts. A law for the events is the missing piece.
+  construction predicts. A law for the events is the missing piece; Section~\ref{sec:q-events} shows that it must
+  be holographic.
 \item \textbf{Conventions.} The size of the quantum depends on the normalisation of the Planck
   length in the spectral action; the numbers above are good to factors of order one.
 \item \textbf{The dust is not counted.} The dust energy $\mathcal C(\vec x)$ of the clock is an

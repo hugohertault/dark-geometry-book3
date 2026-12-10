@@ -13,7 +13,7 @@ The clock turns out to be the time of several programmes (canonical dust, Husain
 
 | Path | What it is |
 |---|---|
-| `Dark_Geometry_Book3.pdf` | The compiled book (6 × 9 in, colour, 125 pages) |
+| `Dark_Geometry_Book3.pdf` | The compiled book (6 × 9 in, colour, 131 pages) |
 | `book/main.tex` | LaTeX master file |
 | `book/*.tex` | Front matter, thirteen chapters in six parts, the epilogue, one appendix and the bibliography |
 | `book/derivations/` | Python scripts that check the algebra (SymPy) and redo the numbers quoted in the text; the appendix of the book lists them chapter by chapter; `.json` files store the results of the longer runs |
