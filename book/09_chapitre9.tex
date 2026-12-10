@@ -266,7 +266,32 @@ quantum of the construction, one four-quantum per three-quantum, $\tau_q=v_4/v_q
 Counted at the horizon, the coefficient is universal: what failed for charged holes was the counting at the caustic, not the clock. The
 price is that the $1/4$ is now equivalent to a time quantum, $\tau_*=\pi^2/3$, which the construction does not supply; its own natural
 quantum gives $6/\pi^2$, the coefficient already found with one event per four-quantum. Whether the $\pi^2/6$ between them has a reason
-is the sharpest form this book can give to the question of the $1/4$. Checks: \texttt{derivations/b3\_ch9\_horizon\_flux.py}. Counted in quanta, the rule of one event per four-quantum also
+is the sharpest form this book can give to the question of the $1/4$. Checks: \texttt{derivations/b3\_ch9\_horizon\_flux.py}.
+
+\paragraph{What is $\pi^2/6$?} The number is $\zeta(2)=\sum 1/n^2$. In physics it appears in the thermodynamics of one-dimensional
+channels: the integral $\int_0^\infty-\ln(1-e^{-x})\,dx=\pi^2/6$ gives the free energy of a bosonic mode, hence Pendry's bound on the
+entropy flow of a channel, $\dot S=(\pi P/3\hbar)^{1/2}$~\cite{Pendry1983}, the quantum of thermal conductance $\pi^2k_B^2T/3h$, and the
+observation of Bekenstein and Mayo that black holes radiate like one-dimensional channels~\cite{BekensteinMayo2001}; it also appears in
+the Sommerfeld expansion and, through $c/6$, in the entropy of two-dimensional conformal field theories. Each of these involves a
+temperature, which the horizon flux of Proposition~\ref{prop:bh-flux} does not, so none of them supplies $\tau_*$ directly.
+
+A second meaning is arithmetic: $6/\pi^2$ is the probability that two random integers are coprime. The construction of Chamseddine,
+Connes and Mukhanov quantises the volume by the \emph{sum of two degrees}, $w=\deg Y_++\deg Y_-$~\cite{CCMprl,CCMjhep}. A four-cell therefore
+carries a pair of integers, and a pair is either primitive, $\gcd=1$, or a multiple cover of a primitive one. In string theory the same
+distinction decides which charges form single bound states: a $(p,q)$ string exists as one object only if $p$ and $q$ are
+coprime~\cite{Schwarz1995,Witten1996}.
+
+\begin{proposition}[primitive pairs$^\dag$]\label{prop:bh-primitive}
+If a four-cell creates a quantum of geometry if and only if its pair of local degrees is primitive, and the pairs are uniformly
+distributed over a large range, the density of events is $6/\pi^2$ per four-volume quantum (checked: $0.6080$ over $[-2000,2000]^2$; the
+mean fraction of coprime splittings of $w$, $\varphi(w)/w$, is also $0.6079$). The effective clock time per created quantum is then
+$\tau=(v_4/v_q)(\pi^2/6)=\pi^2/3=\tau_*$, and the flux of created quanta through every static horizon is exactly $A/4$.
+\end{proposition}
+
+This is a conjecture, and a fragile one: it assumes uniform pairs, it borrows the bound-state rule from a different theory, and the
+step from events to horizon flux is the accounting of Proposition~\ref{prop:bh-flux}, not a dynamics. But it turns the question of the
+$1/4$ into a question that can be posed inside the construction: are multiply wound pairs of degrees new quanta or copies of old ones?
+If they are copies, the $1/4$ follows for every static horizon. Checks: \texttt{derivations/b3\_ch9\_primitive\_pairs.py}. Counted in quanta, the rule of one event per four-quantum also
 gives a core too small to purify even correlated radiation ($0.61\,S_0<S_0$), so that Chapter~\ref{ch:info}'s remnant would
 need more than one unit of information per quantum. Checks: \texttt{derivations/b3\_ch9\_thetamax\_quanta.py} and \texttt{derivations/b3\_ch9\_no\_bit\_without\_quantum.py}.
 
