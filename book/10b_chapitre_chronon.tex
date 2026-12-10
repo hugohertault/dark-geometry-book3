@@ -34,7 +34,7 @@ and~\ref{sec:chr-scale}) is a conjecture$^\dag$. Checks: the four
 % -----------------------------------------------------------------------------
 \section{Quanta of time before this book}\label{sec:chr-history}
 
-The idea of a smallest interval of time is old. Robert Lévi proposed in 1927 a ``chronon'' as the unit of a discrete time. Piero
+The idea of a smallest interval of time is old. Robert Lévi proposed in 1927, in the \emph{Journal de Physique et le Radium}, a ``chronon'' as the unit of a discrete time. Piero
 Caldirola introduced in the 1950s a chronon of order $10^{-23}$~s, the time light takes to cross the classical electron radius, to
 regularise the equation of motion of the electron; Farias and Recami reviewed and extended it to quantum mechanics~\cite{FariasRecami1997}.
 These chronons concern the electron, are tied to its size, and have no relation to gravity, horizons or entropy. In quantum gravity, a
@@ -105,7 +105,14 @@ geometry, $v_q=4\pi^2/3$ in Planck units, the Bekenstein--Hawking entropy is the
 We call $\tau_*$ the \emph{chronon of the clock}. Its definition carries the $1/4$, so it does not derive it; what it does is replace a
 factor that must be explained separately for every kind of horizon by one number that would explain all of them at once. The construction
 of Chamseddine, Connes and Mukhanov has its own natural time quantum, one four-quantum per three-quantum, $\tau_q=v_4/v_q=2\,t_P$, which
-gives $(6/\pi^2)S_{\rm BH}$ for every horizon. The chronon and the natural quantum differ by $\pi^2/6$.
+gives $(6/\pi^2)S_{\rm BH}$ for every horizon. The chronon and the natural quantum differ by $\pi^2/6$, provided the length unit of the
+quanta is the Planck length; for a unit $\ell$ the ratio is $(\pi^2/6)(\ell/\ell_P)^2$ (Section~\ref{sec:chr-notdone}).
+
+The flux identity is more general than the horizons of this chapter. For any field with unit timelike gradient and any null
+hypersurface, the slice volume crossing per unit clock time equals the area of the cross-section, pointwise: in the rest frame of each
+clock observer a null surface moves at the speed of light, and the unit norm makes clock time equal proper time. It therefore holds for
+dynamical and local Rindler horizons too, and in Jacobson's derivation of the Einstein equation the chronon becomes an expression of
+Newton's constant, $\ell_P^2=v_q\ell^3/(4c\,\tau_*)$.
 
 % -----------------------------------------------------------------------------
 \section{What is $\pi^2/6$?}\label{sec:chr-pi}
@@ -116,6 +123,11 @@ entropy flow of a channel, $\dot S=(\pi P/3\hbar)^{1/2}$~\cite{Pendry1983}, the 
 observation of Bekenstein and Mayo that black holes radiate like one-dimensional channels~\cite{BekensteinMayo2001}; it also appears in
 the Sommerfeld expansion and, through $c/6$, in the entropy of two-dimensional conformal field theories. Each of these involves a
 temperature, which the horizon flux of Proposition~\ref{prop:bh-flux} does not, so none of them supplies $\tau_*$ directly.
+
+The closest appearance is in causal set theory. Dou and Sorkin counted the causal links that cross a black hole horizon, between
+elements outside it in the past of a null hypersurface and elements inside in its future, and found in the two-dimensional reduction an
+expected number $\pi^2/6$, the same for a black hole in equilibrium and for one formed by a collapsing shell~\cite{DouSorkin2003}. There
+the number comes from Poisson integrals of a random sprinkling, not from arithmetic; whether the two are related is not known.
 
 A second meaning is arithmetic: $6/\pi^2$ is the probability that two random integers are coprime. The construction of Chamseddine,
 Connes and Mukhanov quantises the volume by the \emph{sum of two degrees}, $w=\deg Y_++\deg Y_-$~\cite{CCMprl,CCMjhep}. A four-cell therefore
@@ -181,8 +193,10 @@ Test & is there a scale of about $10\,\ell_P$ where the two degrees decorrelate?
 \item The chronon is defined by the $1/4$; only its conjectured origin would derive it.
 \item The decorrelation of the two degrees is assumed, not shown, and no dynamics of the construction is solved.
 \item Dynamical horizons (evaporating or accreting black holes) are not treated; the identity is shown for stationary ones.
-\item The CCM units are identified with Planck units; a different normalisation rescales $\tau_*$ and $\tau_q$ together, leaving their
-  ratio $\pi^2/6$ unchanged.
+\item The length unit $\ell$ of the quanta is identified with the Planck length. The construction does not fix it (its authors work
+  with $8\pi G=1$), and the ratio is not protected: $\tau_*/\tau_q=(\pi^2/6)(\ell/\ell_P)^2$, which is $41.3$ for the reduced Planck
+  length. With the natural quantum $\tau_q$, the $1/4$ requires $\ell=(\sqrt6/\pi)\,\ell_P\simeq0.78\,\ell_P$; with $\ell=\ell_P$, it
+  requires the primitive rule.
 \end{itemize}
 
 % -----------------------------------------------------------------------------
