@@ -1,0 +1,204 @@
+% =============================================================================
+% Dark Geometry — Book III — Quantum Geometry
+% Chapter 10: The Chronon of the Clock
+% Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
+% Checks: b3_ch9_horizon_flux.py, b3_ch9_kerr_flux.py, b3_ch9_primitive_pairs.py, b3_ch9_primitive_scale.py (all pass).
+% =============================================================================
+
+\chapter{The Chronon of the Clock}\label{ch:chronon}
+
+\begin{flushright}\itshape
+``Every horizon swallows the same volume of clock\\
+in each instant: its own area.''
+\end{flushright}
+
+\bigskip
+
+\noindent
+Chapter~\ref{ch:bh} tried to obtain the entropy of black holes from the quanta of geometry left in their interior, and found an area
+law whose coefficient depended on what happens deep inside: a singularity for a neutral hole, a caustic for a charged one. This chapter
+counts the quanta where all horizons are alike, at the horizon itself. The result is an exact identity, valid for every stationary black
+hole of general relativity and for de Sitter space, which reduces the factor $1/4$ of horizon entropy to a single number: a quantum of the
+clock's time. We call it the chronon of the clock, and we state plainly which of its properties are established and which are
+conjectured.
+
+\begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
+  title={\bfseries Status of this chapter}]
+The flux identity (Sections~\ref{sec:chr-static} and~\ref{sec:chr-kerr}) is exact and new$^\dag$ as a statement about the clock, though
+its ingredient, space flowing at the speed of light at the horizon, is known. The reduction of the $1/4$ to a time quantum
+(Section~\ref{sec:chr-def}) follows from it. The origin of that quantum in primitive pairs of degrees (Sections~\ref{sec:chr-pi}
+and~\ref{sec:chr-scale}) is a conjecture$^\dag$. Checks: the four
+\texttt{b3\_ch9} scripts on the horizon flux, the Kerr flux, primitive pairs and their scale, listed in Appendix~\ref{app:checks}.
+\end{tcolorbox}
+
+% -----------------------------------------------------------------------------
+\section{Quanta of time before this book}\label{sec:chr-history}
+
+The idea of a smallest interval of time is old. Robert Lévi proposed in 1927 a ``chronon'' as the unit of a discrete time. Piero
+Caldirola introduced in the 1950s a chronon of order $10^{-23}$~s, the time light takes to cross the classical electron radius, to
+regularise the equation of motion of the electron; Farias and Recami reviewed and extended it to quantum mechanics~\cite{FariasRecami1997}.
+These chronons concern the electron, are tied to its size, and have no relation to gravity, horizons or entropy. In quantum gravity, a
+minimal time of order the Planck time is a generic expectation of most programmes, without a definite value or role.
+
+The quantity defined below shares only the name. It is the quantum of the time of a physical field, the dark clock; its value is fixed,
+not chosen; and its role is to set the entropy of horizons.
+
+% -----------------------------------------------------------------------------
+\section{The clock flux through a static horizon}\label{sec:chr-static}
+
+The principle of Chapter~\ref{ch:bh} failed for charged black holes because of where the quanta were counted: at the
+point where the clock stops, which depends on the interior (a singularity in one case, a caustic in the other). The horizon is the
+same kind of place in both. For any metric $ds^2=-f\,dt^2+dr^2/f+r^2d\Omega^2$ the clock is a Painlevé--Gullstrand time with flat
+slices and radial velocity $u^r=\mp\sqrt{1-f}$. In the ``river'' picture of Hamilton and Lisle~\cite{HamiltonLisle2008}, space flows
+inward at the escape velocity and reaches the speed of light at the horizon. For the clock this gives an exact identity: at any
+horizon, $f=0$ and $|u^r|=1$, so
+\begin{equation}
+\frac{dV}{dT}\Big|_{\rm horizon} = 4\pi r_h^2 = A,
+\end{equation}
+the flat-slice volume of the clock crossing a horizon per unit clock time equals its area. This holds for Schwarzschild,
+Reissner--Nordström, Schwarzschild--de Sitter, and for the cosmological horizon of de Sitter space, where the flow is outward.
+
+\begin{proposition}[horizon flux$^\dag$]\label{prop:bh-flux}
+For every static spherically symmetric horizon, the number of quanta of geometry that the clock carries across the horizon in a clock
+time $\tau$ is $A\tau/v_q$. The Bekenstein--Hawking entropy is therefore the flux of quanta in a universal clock time
+$\tau_*=v_q/4=\pi^2/3\simeq3.29$ Planck times, the same for black holes of any charge and for de Sitter space. With the natural time
+quantum of the construction, one four-quantum per three-quantum, $\tau_q=v_4/v_q=2$, the flux is $(6/\pi^2)S_{\rm BH}$ for all of them.
+\end{proposition}
+
+Counted at the horizon, the coefficient is universal: what failed for charged holes was the counting at the caustic, not the clock. The
+price is that the $1/4$ is now equivalent to a time quantum, $\tau_*=\pi^2/3$, which the construction does not supply; its own natural
+quantum gives $6/\pi^2$, the coefficient already found with one event per four-quantum. Whether the $\pi^2/6$ between them has a reason
+is the sharpest form this book can give to the question of the $1/4$. Checks: \texttt{derivations/b3\_ch9\_horizon\_flux.py}.
+
+% -----------------------------------------------------------------------------
+\section{Rotating and charged black holes}\label{sec:chr-kerr}
+
+The flux identity was shown for static horizons. For Kerr, the natural clock is the
+free-fall time of Doran~\cite{Doran2000}, the proper time of observers falling from rest at infinity with zero angular momentum, in which
+\begin{multline}
+ds^2=-dt^2+\Big(\frac{\rho\,dr}{\sqrt{r^2+a^2}}+\frac{\sqrt{2Mr}}{\rho}\,(dt-a\sin^2\theta\,d\phi)\Big)^2\\
++\rho^2d\theta^2+(r^2+a^2)\sin^2\theta\,d\phi^2,
+\end{multline}
+with $\rho^2=r^2+a^2\cos^2\theta$; for Kerr--Newman, $2Mr\to2Mr-Q^2$. The slices are not flat (Kerr admits no conformally flat
+slicing), so the volume must be computed exactly. One finds $g^{tt}=-1$, $u^r=-\sqrt{(2Mr-Q^2)(r^2+a^2)}/\rho^2$, and a slice volume element
+$\sqrt h=\rho^2\sin\theta$, so that the volume crossing $r=$ const per unit clock time is $4\pi\sqrt{(2Mr-Q^2)(r^2+a^2)}$. At the outer
+horizon $r_+^2+a^2=2Mr_+-Q^2$, and the flux is $4\pi(r_+^2+a^2)$, the area of the Kerr--Newman horizon.
+
+\begin{proposition}[universal horizon flux$^\dag$]\label{prop:bh-kerr}
+For every Kerr--Newman black hole, of any spin and charge, the volume carried by the clock across the horizon per unit clock time equals
+the area of the horizon. The angular dependence cancels exactly: $\sqrt h\,|u^r|$ is independent of $\rho$.
+\end{proposition}
+
+The flux identity therefore holds for the whole family of stationary black holes of general relativity and for de Sitter space.
+Whatever fixes the clock time quantum $\tau_*$ fixes the entropy of every black hole with
+one number. Checks: \texttt{derivations/b3\_ch9\_kerr\_flux.py}.
+
+% -----------------------------------------------------------------------------
+\section{The chronon}\label{sec:chr-def}
+
+Propositions~\ref{prop:bh-flux} and~\ref{prop:bh-kerr} together say that every horizon of a stationary black hole, and the horizon of de
+Sitter space, receives from the clock a volume equal to its area in each unit of clock time. Counting this volume in quanta of
+geometry, $v_q=4\pi^2/3$ in Planck units, the Bekenstein--Hawking entropy is the number of quanta that cross in a clock time
+\begin{equation}
+\tau_*=\frac{v_q}{4}=\frac{\pi^2}{3}\,t_P\simeq3.29\,t_P\simeq1.8\times10^{-43}\ \text{s}.
+\end{equation}
+We call $\tau_*$ the \emph{chronon of the clock}. Its definition carries the $1/4$, so it does not derive it; what it does is replace a
+factor that must be explained separately for every kind of horizon by one number that would explain all of them at once. The construction
+of Chamseddine, Connes and Mukhanov has its own natural time quantum, one four-quantum per three-quantum, $\tau_q=v_4/v_q=2\,t_P$, which
+gives $(6/\pi^2)S_{\rm BH}$ for every horizon. The chronon and the natural quantum differ by $\pi^2/6$.
+
+% -----------------------------------------------------------------------------
+\section{What is $\pi^2/6$?}\label{sec:chr-pi}
+
+The number is $\zeta(2)=\sum 1/n^2$. In physics it appears in the thermodynamics of one-dimensional
+channels: the integral $\int_0^\infty-\ln(1-e^{-x})\,dx=\pi^2/6$ gives the free energy of a bosonic mode, hence Pendry's bound on the
+entropy flow of a channel, $\dot S=(\pi P/3\hbar)^{1/2}$~\cite{Pendry1983}, the quantum of thermal conductance $\pi^2k_B^2T/3h$, and the
+observation of Bekenstein and Mayo that black holes radiate like one-dimensional channels~\cite{BekensteinMayo2001}; it also appears in
+the Sommerfeld expansion and, through $c/6$, in the entropy of two-dimensional conformal field theories. Each of these involves a
+temperature, which the horizon flux of Proposition~\ref{prop:bh-flux} does not, so none of them supplies $\tau_*$ directly.
+
+A second meaning is arithmetic: $6/\pi^2$ is the probability that two random integers are coprime. The construction of Chamseddine,
+Connes and Mukhanov quantises the volume by the \emph{sum of two degrees}, $w=\deg Y_++\deg Y_-$~\cite{CCMprl,CCMjhep}. A four-cell therefore
+carries a pair of integers, and a pair is either primitive, $\gcd=1$, or a multiple cover of a primitive one. In string theory the same
+distinction decides which charges form single bound states: a $(p,q)$ string exists as one object only if $p$ and $q$ are
+coprime~\cite{Schwarz1995,Witten1996}.
+
+\begin{proposition}[primitive pairs$^\dag$]\label{prop:bh-primitive}
+If a four-cell creates a quantum of geometry if and only if its pair of local degrees is primitive, and the pairs are uniformly
+distributed over a large range, the density of events is $6/\pi^2$ per four-volume quantum (checked: $0.6080$ over $[-2000,2000]^2$; the
+mean fraction of coprime splittings of $w$, $\varphi(w)/w$, is also $0.6079$). The effective clock time per created quantum is then
+$\tau=(v_4/v_q)(\pi^2/6)=\pi^2/3=\tau_*$, and the flux of created quanta through every static horizon is exactly $A/4$.
+\end{proposition}
+
+This is a conjecture, and a fragile one: it assumes uniform pairs, it borrows the bound-state rule from a different theory, and the
+step from events to horizon flux is the accounting of Proposition~\ref{prop:bh-flux}, not a dynamics. But it turns the question of the
+$1/4$ into a question that can be posed inside the construction: are multiply wound pairs of degrees new quanta or copies of old ones?
+If they are copies, the $1/4$ follows for every static horizon. Checks: \texttt{derivations/b3\_ch9\_primitive\_pairs.py}.
+
+% -----------------------------------------------------------------------------
+\section{At which scale can pairs be primitive?}\label{sec:chr-scale}
+
+The conjecture of Proposition~\ref{prop:bh-primitive} has a sharper form than it
+first appears. Two facts constrain it. First, by Hopf's degree theorem, a pair of maps whose degrees share a factor $d$ is homotopic to a
+pair that factors through one common $d$-fold self-map of the sphere: non-primitive pairs are exactly the common covers, which makes the
+distinction ``copy or new quantum'' mathematically natural. Second, the rule cannot act at the scale of one quantum: a cell of a single
+four-quantum carries $(1,0)$ or $(0,1)$, always primitive, which gives the coefficient $6/\pi^2$, not $1/4$. For a cell of $w$ quanta split
+uniformly between the two maps, the primitive fraction is $\varphi(w)/(w+1)$; averaged over cells of $1$ to $W$ quanta it is $0.556$ for
+$W=2$, $0.503$ for $W=10$, $0.591$ for $W=100$, and reaches $6/\pi^2$ only for $W\gtrsim10^3$.
+
+\begin{proposition}[the primitive rule is a coarse-grained rule$^\dag$]\label{prop:bh-coarse}
+The primitive-pair rule yields $S_{\rm BH}$ only if the pairs of degrees are counted on cells of thousands of quanta, with splittings
+uniformly distributed. At the scale of one quantum it gives $(6/\pi^2)S_{\rm BH}$.
+\end{proposition}
+
+The conjecture is thus not decided, but it is reduced to a definite question about the construction: is there a scale, of order ten Planck
+lengths, at which the two degrees of a region become statistically independent? If so, the $1/4$ follows for every stationary black hole;
+if the degrees are correlated at all scales, it does not. Checks: \texttt{derivations/b3\_ch9\_primitive\_scale.py}.
+
+% -----------------------------------------------------------------------------
+\section{Identity card}\label{sec:chr-card}
+
+\headedtable{}{%
+\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.30\textwidth}p{0.57\textwidth}@{}}
+\toprule
+\textbf{Property} & \textbf{Chronon of the clock}\\
+\midrule
+What it is & a quantum of the time of the dark clock, $\varphi$\\
+Value & $\tau_*=\pi^2/3\,t_P\simeq1.8\times10^{-43}$~s, no free parameter\\
+Role & entropy of every horizon $=$ quanta crossing it in one chronon\\
+Range & all Kerr--Newman black holes, de Sitter, Schwarzschild--de Sitter (exact)\\
+Origin (conjecture$^\dag$) & density $6/\pi^2$ of primitive pairs $(\deg Y_+,\deg Y_-)$ on cells of $\sim10^3$ quanta\\
+What it is not & not a particle, not a field excitation (the clock has no quanta, Book~II), not Caldirola's chronon\\
+Test & is there a scale of about $10\,\ell_P$ where the two degrees decorrelate?\\
+\bottomrule
+\end{tabular}}
+
+% -----------------------------------------------------------------------------
+\section{What is not done}\label{sec:chr-notdone}
+
+\begin{itemize}
+\item The chronon is defined by the $1/4$; only its conjectured origin would derive it.
+\item The decorrelation of the two degrees is assumed, not shown, and no dynamics of the construction is solved.
+\item Dynamical horizons (evaporating or accreting black holes) are not treated; the identity is shown for stationary ones.
+\item The CCM units are identified with Planck units; a different normalisation rescales $\tau_*$ and $\tau_q$ together, leaving their
+  ratio $\pi^2/6$ unchanged.
+\end{itemize}
+
+% -----------------------------------------------------------------------------
+\section{Where this leads}\label{sec:chr-next}
+
+If the clock sets the entropy of horizons by a quantum of its time, it also sets the stage on which their information is processed.
+Chapter~\ref{ch:info} turns to the information problem in the clock's slicing.
+
+\headedtable{\section*{Summary}}{%
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lp{0.62\textwidth}@{}}
+\toprule
+\textbf{Established} & the river picture of horizons; Doran's form of Kerr; Lévi's and Caldirola's chronons; the density $6/\pi^2$ of
+coprime pairs; Hopf's degree theorem.\\
+\textbf{New$^\dag$} & the clock flux through every Kerr--Newman or de Sitter horizon equals its area per unit clock time (exact); the $1/4$
+reduces to one time quantum, the chronon $\tau_*=\pi^2/3\,t_P$; the natural quantum of the construction gives $6/\pi^2$ of it.\\
+\textbf{Conjecture$^\dag$} & primitive pairs of degrees on cells of $\sim10^3$ quanta supply the chronon.\\
+\bottomrule
+\end{tabular}}
