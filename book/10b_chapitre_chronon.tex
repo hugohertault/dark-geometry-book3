@@ -167,6 +167,18 @@ The conjecture is thus not decided, but it is reduced to a definite question abo
 lengths, at which the two degrees of a region become statistically independent? If so, the $1/4$ follows for every stationary black hole;
 if the degrees are correlated at all scales, it does not. Checks: \texttt{derivations/b3\_ch9\_primitive\_scale.py}.
 
+\emph{What Book Four found.} The question has since been taken up in Book~IV (\emph{Quanta of Space}, Chapters~9 and~10),
+with three answers. First, the rule is not a rule about cells of a given size: for cells of exactly $w$ quanta the primitive fraction has no
+limit, and what tends to $6/\pi^2$ is its average over cells whose number of quanta fluctuates, with an error set by the width of the
+fluctuations; Poisson cells reach it to one per cent at about a hundred quanta. Second, in lattice simulations of the two maps under the
+constraint, in two and in four dimensions, the two degrees never decorrelate, and they do not need to: the primitive fraction reaches a
+plateau at $6/\pi^2$ from a few quantum lengths on, between about $1.5$ and $3$ quantum lengths in four dimensions, well below the ten
+Planck lengths estimated above. Third, the splittings of a volume between the two maps are not uniform, as assumed here, but cluster
+around half the volume; the primitive fraction is still $6/\pi^2$, because the rule sees a splitting only modulo small primes. The
+arithmetic side of the conjecture is therefore robust: if the rule holds, it gives $S_{\rm BH}$ on every scale above a few quantum
+lengths, and Proposition~\ref{prop:bh-coarse} is to be read with fluctuating cells in place of large ones. The rule itself, that
+primitive pairs create quanta and the others are copies, still has no dynamics.
+
 % -----------------------------------------------------------------------------
 \section{Identity card}\label{sec:chr-card}
 
@@ -180,9 +192,9 @@ What it is & a quantum of the time of the dark clock, $\varphi$\\
 Value & $\tau_*=\pi^2/3\,t_P\simeq1.8\times10^{-43}$~s, no free parameter\\
 Role & entropy of every horizon $=$ quanta crossing it in one chronon\\
 Range & all Kerr--Newman black holes, de Sitter, Schwarzschild--de Sitter (exact)\\
-Origin (conjecture$^\dag$) & density $6/\pi^2$ of primitive pairs $(\deg Y_+,\deg Y_-)$ on cells of $\sim10^3$ quanta\\
+Origin (conjecture$^\dag$) & density $6/\pi^2$ of primitive pairs $(\deg Y_+,\deg Y_-)$ on fluctuating cells of a few quantum lengths (Book~IV)\\
 What it is not & not a particle, not a field excitation (the clock has no quanta, Book~II), not Caldirola's chronon\\
-Test & is there a scale of about $10\,\ell_P$ where the two degrees decorrelate?\\
+Test & a dynamics of the two maps in which only primitive pairs create quanta (no decorrelation is needed, Book~IV)\\
 \bottomrule
 \end{tabular}}
 
@@ -191,7 +203,7 @@ Test & is there a scale of about $10\,\ell_P$ where the two degrees decorrelate?
 
 \begin{itemize}
 \item The chronon is defined by the $1/4$; only its conjectured origin would derive it.
-\item The decorrelation of the two degrees is assumed, not shown, and no dynamics of the construction is solved.
+\item The decorrelation of the two degrees is assumed here; Book~IV shows that it is not needed. No dynamics of the construction that would single out primitive pairs is known.
 \item Dynamical horizons (evaporating or accreting black holes) are not treated; the identity is shown for stationary ones.
 \item The length unit $\ell$ of the quanta is identified with the Planck length. The construction does not fix it (its authors work
   with $8\pi G=1$), and the ratio is not protected: $\tau_*/\tau_q=(\pi^2/6)(\ell/\ell_P)^2$, which is $41.3$ for the reduced Planck
@@ -213,6 +225,6 @@ Chapter~\ref{ch:info} turns to the information problem in the clock's slicing.
 coprime pairs; Hopf's degree theorem.\\
 \textbf{New$^\dag$} & the clock flux through every Kerr--Newman or de Sitter horizon equals its area per unit clock time (exact); the $1/4$
 reduces to one time quantum, the chronon $\tau_*=\pi^2/3\,t_P$; the natural quantum of the construction gives $6/\pi^2$ of it.\\
-\textbf{Conjecture$^\dag$} & primitive pairs of degrees on cells of $\sim10^3$ quanta supply the chronon.\\
+\textbf{Conjecture$^\dag$} & primitive pairs of degrees on fluctuating cells supply the chronon (cells of $\sim10^3$ quanta here, a few quantum lengths in Book~IV).\\
 \bottomrule
 \end{tabular}}
