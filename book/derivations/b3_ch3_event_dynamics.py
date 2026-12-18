@@ -1,4 +1,5 @@
-# Book 3, ch.3 / ch.9 follow-up: candidate dynamics of the creation/annihilation events of the quanta of geometry,
+# Dark Geometry, Book III, Chapter 3. (c) Hugo Hertault 2026, MIT License.
+# candidate dynamics of the creation/annihilation events of the quanta of geometry,
 # tested against the holographic bounds. Planck units of the CCM construction: v4 = 8pi^2/3, vq = 4pi^2/3.
 import math
 from scipy.integrate import quad

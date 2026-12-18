@@ -1,180 +1,176 @@
 % =============================================================================
 % Dark Geometry — Book III — Quantum Geometry
-% Chapter 12: Which Time Each Programme Uses
-% Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
-% Checks: derivations/b3_ch11_times.py (all pass).
+% Chapter 11: The Information Problem and the Slice of the Clock
+% (c) Hugo Hertault 2026, MIT License
+% Markers: none = established, ^\dag = conjecture or result of this book, ^\ast = numerical coincidence.
+% Checks: derivations/b3_ch11_information.py.
 % =============================================================================
 
-\part{The Time of Quantum Gravity}
-\partintro{Every approach to quantum gravity must say what plays the role of time. This part collects the
-answers, shows that several of them are the dark clock under another name, and asks what the clock implies for
-the number of dimensions of spacetime at short distances.}
-
-\chapter{Which Time Each Programme Uses}\label{ch:times}
+\chapter{The Information Problem and the Slice of the Clock}\label{ch:info}
 
 \begin{flushright}\itshape
-``The Wheeler--DeWitt equation has no time in it.\\
-Every programme puts one back.''
+``Unitarity is a statement about time evolution.\\
+It presupposes that we know which time.''
 \end{flushright}
 
 \bigskip
 
 \noindent
-The problem of time is the oldest conceptual problem of canonical quantum gravity: the Hamiltonian is a
-constraint, the wave function of the universe does not evolve, and time must be recovered from the
-correlations between some degrees of freedom and the rest. Kuchař and Isham classified the options in the early
-1990s. Thirty years later, most programmes that produce concrete results have made a choice, often without
-saying so. This chapter lists the choices and finds that a surprising number of them coincide with the dark clock.
+Hawking's calculation of 1975 implies that a black hole formed from a pure state evaporates into thermal
+radiation, and the information seems lost. Fifty years later the problem has been transformed: Page showed what
+a unitary evaporation must look like, and the ``island'' computations of 2019 reproduced the Page curve from the
+gravitational path integral. The original paradox was always formulated on a family of slices, the ``nice
+slices'', that capture both the infalling matter and the outgoing radiation. The dark clock supplies a family of
+slices without choice: those of Chapter~\ref{ch:bh}. This chapter asks what they say about the problem.
 
 \begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
   title={\bfseries Status of this chapter}]
-Sections~\ref{sec:times-review} and~\ref{sec:times-table} review and compare published work; several of the
-coincidences are known to specialists of each programme, but their collection around one field is new$^\dag$.
-The comparison of York time with the clock (Section~\ref{sec:times-york}) is a short new computation$^\dag$.
-Checks: \texttt{derivations/b3\_ch11\_times.py}.
+Section~\ref{sec:info-review} reviews published work. The identification of the clock's slicing with that of
+Parikh and Wilczek is immediate from Chapter~\ref{ch:bh}. The capacity bound of Section~\ref{sec:info-capacity}
+and the reading of the clock core as a remnant are results of this book$^\dag$, conditional on a limiting curvature. Checks:
+\texttt{derivations/b3\_ch11\_information.py}.
 \end{tcolorbox}
 
 % -----------------------------------------------------------------------------
-\section{The problem of time}\label{sec:times-review}
+\section{The problem and its modern form}\label{sec:info-review}
 
-In the canonical theory the lapse and shift are Lagrange multipliers and the Hamiltonian is a sum of constraints.
-Quantisation turns the Hamiltonian constraint into the Wheeler--DeWitt equation, $\hat{\mathcal H}\Psi = 0$, in
-which no time appears. Kuchař~\cite{Kuchar1992} and Isham~\cite{Isham1993} distinguished three strategies: identify
-time before quantisation, using a matter field or a function of the geometry; identify it after quantisation,
-semiclassically or through correlations; or do without it. Page and Wootters~\cite{PageWootters1983} showed how a
-subsystem can serve as a clock for the rest in a stationary state, and Connes and Rovelli~\cite{ConnesRovelli1994}
-proposed that time is the modular flow of the thermal state, the ``thermal time''. Chapter~\ref{ch:ds} used the
-latter in de Sitter space.
+\paragraph{Hawking and Page.}
+A black hole of mass $M$ radiates at the Hawking temperature and evaporates in a time
+$t_{\rm evap} = 5120\pi G^2M^3/\hbar c^4$, $2\times10^{67}$~years for a solar mass~\cite{Hawking1975}. If the radiation
+is exactly thermal, a pure state evolves into a mixed one~\cite{Hawking1976}. Page~\cite{Page1993} showed that if the
+evaporation is unitary, the entanglement entropy of the radiation must rise and then fall, turning over at the
+Page time when it equals the entropy of the remaining black hole. The radiation carries more coarse-grained entropy
+than the hole loses: a factor $4/3$ for a black body in empty space (Zurek~\cite{Zurek1982}) and $1.4847$ for photons
+and gravitons, which puts the Page time at $0.5381\,t_{\rm evap}$ (Page~\cite{Page2013}).
 
-The option most used in practice is the first: a field whose value is time. The field must be monotonic, it must
-not disturb the dynamics too much, and ideally its conjugate should appear linearly in the constraint, so that the
-Wheeler--DeWitt equation becomes a Schr\"odinger equation. A pressureless dust with unit-norm gradient does all three.
+\paragraph{Nice slices and firewalls.}
+Lowe, Polchinski, Susskind, Thorlacius and Uglum~\cite{Lowe1995} formulated the paradox on ``nice slices'': smooth
+spacelike surfaces with small extrinsic curvature that stay away from the singularity, cross the horizon, and on
+which both the infalling matter and the late radiation are described by low-energy physics. After the Page time
+such a slice contains two copies of the information. Almheiri, Marolf, Polchinski and Sully~\cite{AMPS2013} sharpened
+the conflict between unitarity, low-energy physics and a smooth horizon into the firewall argument.
+
+\paragraph{Islands.}
+Penington~\cite{Penington2019} and Almheiri, Engelhardt, Marolf and Maxfield~\cite{AEMM2019} computed the entropy of
+the radiation with the quantum extremal surface prescription and found that after the Page time a region inside
+the black hole, the island, belongs to the radiation. The Page curve follows; the replica derivation and many
+extensions are reviewed in~\cite{AHMST2021}. The island is part of the interior, but its location is fixed by an
+extremisation, not by a slicing.
+
+\paragraph{Tunnelling in free-fall coordinates.}
+Parikh and Wilczek~\cite{ParikhWilczek2000} derived Hawking radiation as tunnelling across the horizon, using the
+Painlev\'e--Gullstrand slicing. With energy conservation, the emission rate of a quantum of energy $\omega$ is
+$e^{\Delta S_{\rm BH}}$, slightly non-thermal. Zhang, Cai, Zhan and You~\cite{ZCZY2009} showed that the
+correlations between successive emissions make the total entropy of the radiation equal to the initial
+$S_{\rm BH}$, as unitarity requires.
+
+\paragraph{Remnants.}
+A black hole that stops evaporating near the Planck scale and keeps the information in a large interior is a
+remnant; the objections to remnants, chiefly their infinite pair production, are reviewed by Chen, Ong and
+Yeom~\cite{ChenOngYeom2015}. Christodoulou and De~Lorenzo~\cite{ChristodoulouDeLorenzo2016} found that the
+maximal interior volume of an old, evaporated black hole is enormous, and Rovelli and Vidotto~\cite{RovelliVidotto2014}
+proposed that a bounce at Planckian density turns the black hole into a white hole.
 
 % -----------------------------------------------------------------------------
-\section{Seven programmes and their clocks}\label{sec:times-table}
+\section{The clock's slices are the tunnelling slices}\label{sec:info-pg}
 
-\paragraph{Dust in canonical quantum gravity.}
-Brown and Kuchař~\cite{BrownKuchar1995} introduced a dust of four scalar fields, one of which is proper time along the
-dust worldlines, and showed that the constraints can be solved for the dust momenta, yielding a true Hamiltonian.
-Giesel and Thiemann~\cite{GieselThiemann2010} used this dust in loop quantum gravity to define a physical Hamiltonian.
-Husain and Pawłowski~\cite{HusainPawlowski2012} simplified the construction to a single irrotational dust,
+By Proposition~\ref{prop:bh-pg} the slices of the clock are the Painlev\'e--Gullstrand slices. Their trace of extrinsic
+curvature is $K=\theta=-\tfrac32\sqrt{r_s/r^3}$: at the horizon of a solar-mass black hole $|K|\ell_P=8\times10^{-39}$,
+so they are nice there, but they reach $r=0$, so they are not nice slices in the sense of Lowe et al. With a limiting
+curvature $|\theta|\le c/\ell_P$, the slices are nice everywhere except in a Planckian core, which they enter at
+$r_{\min}$.
+
+Two consequences follow. First, the derivation of Parikh and Wilczek is a calculation in the time of the clock; if the
+clock is physical, the non-thermal spectrum and the correlations of Zhang et al.\ are the natural form of the
+radiation, not a choice of coordinates. Second, the clock slices with a limiting curvature are exactly the
+slices on which the paradox is posed: they contain the infalling matter, compressed in the core, and the radiation
+outside.
+
+% -----------------------------------------------------------------------------
+\section{The capacity of the clock core}\label{sec:info-capacity}
+
+Chapter~\ref{ch:bh} found that the clock ball of a black hole, each worldline taken at its limiting curvature,
+ends with a volume $A_0/\theta_{\max}$, where $A_0$ is the area of the horizon when the ball was defined. This volume
+does not shrink as the black hole evaporates: it is made of worldlines that have already stopped. If each Planck
+volume of the core can hold one unit of information, the core can hold $A_0/(\theta_{\max}\ell_P^2)$ units.
+
+At the end of the evaporation the radiation carries an entropy $\beta S_0$, with $S_0 = A_0/4\ell_P^2$ and $\beta$
+between $1$ and $1.48$. For the final state to be pure, the core must hold at least as much.
+
+\begin{proposition}[capacity of the core$^\dag$]\label{prop:info-cap}
+A clock core with limiting expansion $\theta_{\max}$ can purify the Hawking radiation of a black hole only if
 \begin{equation}
-S_{\rm dust} = -\frac12\int d^4x\sqrt{-g}\,M\left(g^{\mu\nu}\partial_\mu T\,\partial_\nu T + 1\right),
+\theta_{\max} \le \frac{4}{\beta}\,\frac{c}{\ell_P}:\qquad
+4\ (\beta=1),\quad 3\ (\beta=4/3),\quad 2.69\ (\beta=1.4847).
 \end{equation}
-and obtained a Hamiltonian for loop quantum gravity and loop quantum cosmology. This is the Lagrange-multiplier form of
-mimetic gravity, with $M$ the multiplier, and the action that Lim, Sawicki and Vikman~\cite{LSV2010} used, with a
-potential added, for the ``dust of dark energy''. The variation in $M$ gives $\dot T = N$; the energy density is $M$
-plus the potential. It is the dark clock.
-
-\paragraph{Causal dynamical triangulations.}
-CDT builds the path integral from simplices glued along a global proper-time foliation~\cite{AJL2000}, and produces a
-four-dimensional de Sitter-like universe~\cite{AGJL2008}. Dasgupta and Loll~\cite{DasguptaLoll2001} showed that the
-proper-time gauge is the one in which the conformal factor problem disappears (Chapter~\ref{ch:cfp}). The time of CDT
-is the time of a congruence of unit-norm geodesics normal to the slices: the clock's time, without the dust energy.
-
-\paragraph{Hořava--Lifshitz gravity.}
-Hořava~\cite{Horava2009} broke Lorentz invariance at high energy by a preferred foliation. In the projectable version the
-lapse depends only on time, and the Hamiltonian constraint holds only integrated over space. Mukohyama~\cite{Mukohyama2009}
-showed that the local part of the constraint returns as a term behaving like pressureless dust, ``dark matter as an
-integration constant''. Ramazanov, Arroja, Celoria, Matarrese and Pilo~\cite{Ramazanov2016} showed that the infrared limit of
-projectable Hořava gravity is mimetic gravity. The foliation of Hořava is the clock; Mukohyama's dust is the clock's
-$C$.
-
-\paragraph{Unimodular gravity.}
-Chapter~\ref{ch:unimod} showed that unimodular time is the four-volume to the past, conjugate to $\Lambda$, and that the
-non-conservative version is the clock with a potential.
-
-\paragraph{Shape dynamics.}
-Barbour and collaborators~\cite{GGK2011} trade refoliation invariance for local conformal invariance of the spatial
-metric. The resulting foliation has constant mean extrinsic curvature, and time is York time, proportional to the trace
-$K$. In a homogeneous universe the York slices are the clock slices; with structure they differ
-(Section~\ref{sec:times-york}).
-
-\paragraph{Asymptotic safety.}
-Weinberg's asymptotic safety, developed by Reuter~\cite{Reuter1998}, is formulated in Euclidean signature and uses no
-time. Its foliated versions~\cite{BPS2017} introduce a preferred foliation through ADM variables and find the same
-ultraviolet fixed point; their foliation is not tied to a field.
-
-\paragraph{Einstein--aether and khronometric theories.}
-A unit timelike vector field, or the gradient of a scalar ``khronon'', defines a preferred frame in Einstein--aether
-theory~\cite{JacobsonMattingly2001} and its hypersurface-orthogonal version~\cite{BPS2010}. With the khronon normalised and
-no kinetic terms for the aether, the khronon is the clock; the kinetic terms of the aether are what the clock lacks.
-
-% -----------------------------------------------------------------------------
-\headedtable{\section{The table\label{sec:times-tab}}}{%
-\small\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{@{}p{0.26\textwidth}p{0.27\textwidth}p{0.34\textwidth}@{}}
-\toprule
-\textbf{Programme} & \textbf{Time} & \textbf{Relation to the dark clock}\\
-\midrule
-Brown--Kuchař, Giesel--Thiemann & dust proper time & same field, plus three spatial scalars\\
-Husain--Pawłowski & irrotational dust & identical action (Lagrange-multiplier mimetic)\\
-CDT & proper-time foliation & same foliation, no dust energy\\
-Projectable Hořava & preferred foliation & mimetic in the infrared; Mukohyama's dust $=C$\\
-Unimodular (non-conservative) & four-volume & clock with a potential (Ch.~\ref{ch:unimod})\\
-Shape dynamics & York time ($K$ const) & same slices in FLRW, differ with structure\\
-Asymptotic safety & none, or ADM foliation & no relation\\
-Einstein--aether, khronon & preferred frame & clock plus aether kinetic terms\\
-\bottomrule
-\end{tabular}}
-
-\begin{keyresult}
-\textbf{One field, many names$^\dag$.} In four programmes (canonical dust, Husain--Pawłowski, CDT, projectable Hořava) the
-time is the dark clock, with or without its dust energy; in two more (unimodular, khronometric) it is the clock with an
-addition. In two of them (Hořava, unimodular) the integration constant of the clock appears as a dark component of the
-universe. The dark clock is not a new ingredient for quantum gravity: it is the time most programmes already use. What
-the Dark Geometry series adds is the claim that this time is physical, that its dust is the cold dark matter, and that its
-potential is the dark energy.
-\end{keyresult}
-
-% -----------------------------------------------------------------------------
-\section{York time and the clock}\label{sec:times-york}
-
-The clock slices a perturbed universe in the synchronous comoving gauge of its dust. York time slices it at constant
-expansion. In linear theory the expansion of the clock congruence is $\theta = 3H - \dot\delta = 3H - fH\delta$, where
-$f$ is the growth rate. The York slice through the same event is shifted by
-\begin{equation}
-\delta t = \frac{fH\delta}{3\dot H}, \qquad H|\delta t| = \frac{f\,\delta}{\tfrac92\Omega_m(t)}.
-\end{equation}
-
-\begin{proposition}[York and clock$^\dag$]\label{prop:times-york}
-In an Einstein--de Sitter universe the York time and the clock time of a region differ by a fraction $\delta/3$ of the
-age, where $\delta$ is the linear density contrast. Today ($\Omega_m=0.31$, $f=0.53$) the offset is $0.38\,\delta$ Hubble
-times. At shell crossing (linear $\delta = 1.686$ for a spherical collapse) the clock congruence forms a caustic and its
-slicing ends; the York slicing continues.
+The value $\theta_{\max}=4c/\ell_P$, which would make the core contain exactly $S_{\rm BH}$ Planck volumes, suffices
+only if the radiation carries the correlations of Parikh and Wilczek ($\beta=1$); for thermal radiation of photons and
+gravitons it falls short by $48\%$.
 \end{proposition}
 
-The proposition makes concrete what Chapter~\ref{ch:bh} found in black holes: the clock slicing is singular where its
-geodesics cross. Inside halos the clock, taken literally as a field of geodesics, does not define a slicing.
-Book~I described the clock dust as cold dark matter, which also undergoes shell crossing; the usual treatment, a
-multi-stream fluid, is not available for a single-valued field. This is the known caustic problem of mimetic gravity,
-seen from the side of time: wherever the dark matter forms halos, the clock needs either a completion~\cite{BabichevRamazanov2017}
-or a different description.
+\begin{keyresult}
+\textbf{The clock offers a definite remnant$^\dag$.} A dark clock with a limiting curvature produces, at the end of
+evaporation, a Planckian core whose volume is fixed by the initial area, $A_0/\theta_{\max}$: $10^{-27}$~m$^3$ for a
+solar mass, $10^{77.6}$ Planck volumes behind an exterior of Planck size. This is a large-interior remnant of the
+kind found by Christodoulou and De~Lorenzo, but its volume is set by the clock, and the condition that it purify the
+radiation becomes a numerical bound on the limiting curvature.
+\end{keyresult}
+
+The bound turns a qualitative scenario into a test: a theory of the limiting curvature of the clock that predicts
+$\theta_{\max} > 2.7\,c/\ell_P$ cannot preserve information in the core of thermally evaporating black holes. In the
+model of Chamseddine and Mukhanov the limiting value is a free parameter; Chapter~\ref{ch:quanta} gave an independent
+Planckian scale, the minimal radius of a unit of volume, $0.87\,\ell_P$ or $\ell_P$ according to the normalisation of the unit.
+The condition of Proposition~\ref{prop:bh-nobit} fixes $\theta_{\max}=4/v_q$ in Planck units, $3/\pi^2$ or $2/\pi^2$, and gives
+in either case a core of exactly $S_0$ units: counted in units of volume, it purifies the radiation only if $\beta=1$, that is,
+only if the radiation carries the correlations of Parikh and Wilczek.
 
 % -----------------------------------------------------------------------------
-\section{What is not done}\label{sec:times-notdone}
+\section{Which picture the clock favours}\label{sec:info-which}
+
+The clock does not decide between the islands and the remnant. It does make three statements.
+\begin{enumerate}
+\item \emph{Without a limiting curvature} the clock slices reach the singularity, and the information that falls
+  in reaches it in a finite clock time, $\tfrac23 r_s/c$ after crossing. The clock then gives no place to keep it, and
+  unitarity requires that it come out with the radiation, as in the island computations.
+\item \emph{With a limiting curvature} the clock gives a core of definite volume and the remnant scenario follows,
+  with its known difficulties and the bound of Proposition~\ref{prop:info-cap}.
+\item \emph{In either case} the clock itself carries no information. It has no quanta of its own (Book~I); its
+  dust, if present, is a classical fluid determined by one constant. The clock is a reference frame for the
+  problem, not a participant in it.
+\end{enumerate}
+
+The third point connects with the relational view of time. In the Page--Wootters construction, unitarity is
+defined relative to a clock subsystem. The dark clock is a clock that does not interact except through gravity and
+does not radiate; it is the cleanest candidate for that role, and the question of unitarity of evaporation becomes
+the question of unitarity in $\varphi$.
+
+% -----------------------------------------------------------------------------
+\section{What is not done}\label{sec:info-notdone}
 
 \begin{itemize}
-\item No programme is reformulated with the dark clock; the table compares published choices.
-\item The relation between thermal time and the clock outside de Sitter space is not studied.
-\item The caustic problem is stated, not solved.
+\item No Page curve is computed in the clock slicing.
+\item The island prescription is not applied to a black hole with a clock; whether the island lies on a clock
+  slice is not studied.
+\item The core's capacity assumes one unit of information per Planck volume, which is a convention, not a result.
+\item The pair production of remnants is not addressed.
 \end{itemize}
 
 % -----------------------------------------------------------------------------
-\section{Where this leads}\label{sec:times-next}
+\section{Where this leads}\label{sec:info-next}
 
-Several of the programmes in the table find that spacetime becomes effectively two-dimensional at short distances.
-Chapter~12 asks whether that reduction has a natural description in terms of the clock, and what it says about the number
-three of space dimensions, which the previous version of this volume claimed to derive.
+Chapters~\ref{ch:cfp} to~\ref{ch:info} have used the clock as a time for every programme they met. Part~V makes this
+explicit: each approach to quantum gravity uses some time, often a field of dust. Chapter~\ref{ch:times} compares them with the dark
+clock.
 
 \headedtable{\section*{Summary}}{%
 \renewcommand{\arraystretch}{1.2}
 \begin{tabular}{@{}lp{0.62\textwidth}@{}}
 \toprule
-\textbf{Established} & the problem of time; Brown--Kuchař and Husain--Pawłowski dust; CDT's foliation; projectable
-Hořava and dark matter as an integration constant; mimetic as its infrared limit; shape dynamics and York time.\\
-\textbf{New$^\dag$} & the collection: four programmes use the dark clock, two more the clock with an addition; York and clock
-times differ by $\delta/3$ of the age in linear theory and separate at shell crossing.\\
-\textbf{Open} & the caustic problem of the clock in halos.\\
+\textbf{Established} & Hawking radiation and the Page curve; the entropy factors $4/3$ and $1.4847$; nice slices;
+firewalls; islands; tunnelling in Painlev\'e coordinates and its correlations; remnants and large interiors.\\
+\textbf{This book$^\dag$} & the clock's slices are those of Parikh and Wilczek; with a limiting curvature the clock gives a
+remnant core of volume $A_0/\theta_{\max}$; purity requires $\theta_{\max}\le 4c/\beta\ell_P$, $2.7\,c/\ell_P$
+for thermal radiation.\\
+\textbf{Not decided} & islands or remnant; the clock is a frame for the problem, not a carrier of information.\\
 \bottomrule
 \end{tabular}}

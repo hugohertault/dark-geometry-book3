@@ -1,4 +1,5 @@
-# Book 3, ch.11: the times of the programmes. Checks of (i) the Lagrange-multiplier dust = clock, (ii) projectable
+# Dark Geometry, Book III, Chapter 12. (c) Hugo Hertault 2026, MIT License.
+# The times of the programmes. Checks of (i) the Lagrange-multiplier dust = clock, (ii) projectable
 # Horava: global Hamiltonian constraint -> dust term C/a^3, (iii) York (CMC) time vs clock time in linear theory.
 import sympy as sp, math
 from scipy.integrate import solve_ivp, quad

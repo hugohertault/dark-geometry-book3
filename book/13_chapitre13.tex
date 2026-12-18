@@ -1,168 +1,153 @@
 % =============================================================================
 % Dark Geometry — Book III — Quantum Geometry
-% Chapter 14: Tests, Comparisons and Open Questions
-% Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
-% Checks: derivations/b3_ch13_tests.py (all pass).
+% Chapter 13: Dimensional Reduction and the Dimension of Spacetime
+% (c) Hugo Hertault 2026, MIT License
+% Markers: none = established, ^\dag = conjecture or result of this book, ^\ast = numerical coincidence.
+% Checks: derivations/b3_ch13_dimension.py.
 % =============================================================================
 
-\part{Perspectives}
-\partintro{What has been learned, what could test it, and what remains to be done.}
-
-\chapter{Tests, Comparisons and Open Questions}\label{ch:open}
+\chapter{Dimensional Reduction and the Dimension of Spacetime}\label{ch:dim}
 
 \begin{flushright}\itshape
-``A clock that cannot be read is not yet physics.''
+``Many roads lead to two dimensions at the Planck scale.\\
+None of them yet leads to four at ours.''
 \end{flushright}
 
 \bigskip
 
 \noindent
-This volume set out to ask whether the dark clock of Books~I and~II, a constrained conformal mode whose dust is the cold
-dark matter and whose potential is the dark energy, has a place in quantum gravity. The answer, chapter by chapter, has been
-more precise than expected: the clock is already the time of several programmes, it supplies the observer that de Sitter
-space needs, and it turns some qualitative scenarios into numbers. It also failed every test in which it was asked to fix a
-scale. This chapter collects the verdicts, the handles by which observation could reach them, and the open questions.
+Why spacetime has three dimensions of space and one of time is a question that a theory of quantum geometry is expected
+to face. No argument known to us derives the answer. Counting arguments that combine the number of generations, knots and
+spinors do not: the cancellation of anomalies holds generation by generation and fixes no number (Book~II), and the other
+conditions are coincidences. Two bodies of results nevertheless bear on the question. Several programmes find that spacetime becomes effectively
+two-dimensional at short distances; and the old arguments of Ehrenfest and his successors show that $3+1$ is special for
+physics at long distances. This chapter reviews both and asks what the clock adds.
+
+\begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
+  title={\bfseries Status of this chapter}]
+Sections~\ref{sec:dim-review} and~\ref{sec:dim-why} review published work. The link between the clock's foliation and
+anisotropic scaling (Section~\ref{sec:dim-clock}) is a reading of known results; the distinction between the spectral
+reduction and the area scaling of Chapter~\ref{ch:bh} is a remark of this book$^\dag$. Checks:
+\texttt{derivations/b3\_ch13\_dimension.py}.
+\end{tcolorbox}
 
 % -----------------------------------------------------------------------------
-\headedtable{\section{What the book established\label{sec:open-verdicts}}}{%
-\small\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{@{}p{0.07\textwidth}p{0.41\textwidth}p{0.39\textwidth}@{}}
-\toprule
-\textbf{Ch.} & \textbf{Positive result} & \textbf{Negative result or limit}\\
-\midrule
-1 & the clock's dust has a no-boundary price $\pi\ell C/2$; no barrier for the real universe & $C=0$ to $10^{-121.5}$: dust must be primordial or created\\
-2 & the clock with a potential is non-conservative unimodular gravity; DESI read as a clock respects the second law & --\\
-3 & CCM quanta contain the two constants of Ch.~2; expansion creates quanta at rate $3H/v_q$ & --\\
-4 & -- & Sorkin's fluctuating $\Lambda$ in seven forms: excluded or unpredictive\\
-5 & Weinberg's argument in the clock's time & the diamond measure fails with both signs of $\Lambda$\\
-6 & creation events, de Sitter layers and isometric growth share the rate $dH$ & the trace law needs a network between MERA and random\\
-7 & the clock is the CLPW observer; $\varepsilon\ge0$ gives type II$_1$; $\Delta S/S_{\rm dS}=\rho_{\rm dust}/\rho_\Lambda$; no-boundary $=$ thermofield double of two patches & favours reading B over A\\
-8 & -- & HDE excluded ($+57.7$); the clock cutoff becomes $\Lambda$CDM\\
-9 & interior volume constant; $V=A/\theta_{\max}$; clock flux through every Kerr--Newman horizon $=A$ per unit clock time; $1/4$ $\Leftrightarrow$ chronon $\pi^2/3\,t_P$ (Ch.~\ref{ch:chronon}) & ``no bit without a quantum'' fails for charged holes; the time quantum is conjectured (primitive pairs), not derived\\
-10 & remnant core; purity needs $\theta_{\max}\le2.7\,c/\ell_P$ & islands vs remnant undecided\\
-11 & the clock is the time of four programmes & caustics at shell crossing\\
-12 & the clock's foliation is Hořava's & $3+1$ not explained\\
-\bottomrule
-\end{tabular}}
+\section{Two dimensions at short distances}\label{sec:dim-review}
+
+The spectral dimension $d_s$ is defined by the return probability $P(s)$ of a random walk after a diffusion time $s$,
+$d_s = -2\,d\ln P/d\ln s$. In flat four-dimensional spacetime it is four. Carlip~\cite{Carlip2017} reviewed the evidence
+that it falls to about two at short distances:
+\begin{itemize}
+\item in causal dynamical triangulations, Ambjørn, Jurkiewicz and Loll~\cite{AJL2005} measured $d_s = 4.02\pm0.1$ at large
+  scales and $1.80\pm0.25$ at small ones;
+\item in asymptotic safety, the anomalous dimension at the fixed point gives $d_s=2$ (Lauscher and
+  Reuter~\cite{LauscherReuter2005});
+\item in Hořava--Lifshitz gravity with anisotropic scaling $z=3$, $d_s = 1+3/z = 2$ (Hořava~\cite{Horava2009ds});
+\item in causal sets, several definitions of dimension decrease at short distances~\cite{EichhornMizera2014};
+\item near spacelike singularities, ``asymptotic silence'' shrinks light cones and decouples neighbouring points, an
+  effectively one-plus-one-dimensional behaviour (Carlip~\cite{Carlip2017}).
+\end{itemize}
+The coincidence of the value two across approaches is not understood. One explanation is that two is the dimension in which
+Newton's constant is dimensionless, so that any theory that is renormalizable at short distances must look
+two-dimensional there.
 
 % -----------------------------------------------------------------------------
-\section{Observational handles}\label{sec:open-tests}
+\section{The clock and anisotropic scaling}\label{sec:dim-clock}
 
-\paragraph{The expansion history.}
-The only direct contact with data is through the potential of the clock. Chapter~\ref{ch:unimod} read DESI's $w_0w_a$ as a
-potential that rises until $z\approx0.76$ and then falls, feeding the dust by $43\%$ today. Chapter~\ref{ch:holo} showed that a
-potential decreasing monotonically in clock time is quintessence-like and cannot produce the phantom crossing. If the crossing is
-confirmed by DESI's final data and Euclid, the clock requires a potential that is not monotonic in $\varphi$, and the restricted
-second law of Book~I must be checked along it; Chapter~\ref{ch:unimod} found it respected for the present best fit.
+Hořava's reduction requires a preferred foliation: time and space scale differently, $t\to b^zt$, $x\to bx$. With
+dispersion $\omega^2 = k^{2z}$ in $D$ space dimensions, the heat kernel gives
+\begin{equation}
+P(s)\propto s^{-1/2}\,s^{-D/2z}, \qquad d_s = 1+\frac Dz,
+\end{equation}
+and power-counting renormalizability requires $z\ge D$. At the threshold $z=D$, $d_s=2$ in every dimension. With a
+crossover $\omega^2 = k^2 + k^6/M^4$, the spectral dimension runs from $2.00$ at short diffusion times to $4.00$ at long ones.
 
-\paragraph{Gravitational waves.}
-The minimal clock, $-\lambda(g^{\mu\nu}\partial_\mu\varphi\partial_\nu\varphi+1)-V(\varphi)$, does not couple to curvature, so
-gravitational waves travel at exactly the speed of light and the bound from GW170817~\cite{GW170817},
-$-3\times10^{-15}<c_T/c-1<7\times10^{-16}$, is satisfied identically. Extensions with higher derivatives of $\varphi$, such as the
-limiting-curvature term of Chamseddine and Mukhanov, must be checked separately.
+Chapter~\ref{ch:times} showed that the infrared limit of projectable Hořava gravity is the clock. The foliation that
+permits anisotropic scaling is the foliation of the clock. This does not mean that the clock predicts $z=3$; the clock is
+an infrared statement, and the ultraviolet terms with six spatial derivatives are additions. It means that if the dark clock
+is physical, the structure needed for the Hořava mechanism of dimensional reduction is already present in the infrared,
+where Lorentz invariance is broken only by the cosmological frame. The well-known difficulty of Hořava gravity, the
+strong coupling of its extra scalar mode, is the infrared problem of the clock seen from the other end: the mode is the
+clock's dust.
 
-\paragraph{Echoes.}
-Structure at a Planckian proper distance outside a horizon would produce echoes in the ringdown after a delay
-$\Delta t\simeq(4GM/c^3)\ln(M/M_P)$: $0.11$~s for the remnant of GW150914~\cite{ADA2017}. The limiting-curvature core of the clock
-lies at $r_{\min}\sim10^{-27}r_s$, deep inside the horizon and causally disconnected from it.
+In CDT, the time of the foliation is proper time (Chapter~\ref{ch:times}), and the reduction to $d_s\simeq2$ is measured with
+that foliation present. Whether it survives without the foliation is a question CDT has studied with mixed results; with the
+clock, the foliation is physical and the question does not arise.
 
-\begin{proposition}[no echoes$^\dag$]\label{prop:open-echo}
-The dark clock, with or without a limiting curvature, predicts no gravitational-wave echoes from astrophysical black holes. A
-detection of echoes would exclude the limiting-curvature completion of Chapter~\ref{ch:bh} as the only modification of the black
-hole interior.
+\paragraph{Unimodular asymptotic safety.}
+Asymptotic safety without the conformal mode, as in unimodular gravity, was studied by Eichhorn~\cite{Eichhorn2013,Eichhorn2015},
+who found a fixed point as well. The conformally reduced truncation of Reuter and Weyer~\cite{ReuterWeyer2009} shows that much
+of the fixed point comes from the conformal mode itself. Chapters~\ref{ch:cfp} and~\ref{ch:unimod} showed that the clock constrains
+the conformal mode in the same way as unimodular gravity; the fixed point of unimodular asymptotic safety is therefore the relevant
+one for the clock, and its existence is encouraging.
+
+% -----------------------------------------------------------------------------
+\section{Two different reductions}\label{sec:dim-two}
+
+Chapter~\ref{ch:bh} found that the clock ball of a black hole, compressed to its limiting curvature, has a volume
+proportional to $r_s^2$. The fit over six decades gives the exponent $2.0000$.
+
+\begin{proposition}[not the same two$^\dag$]\label{prop:dim-two}
+The area scaling of the compressed clock ball is a reduction of the scaling of spatial volume from three to two. The spectral
+reduction is a reduction of the dimension of spacetime from four to two, seen by diffusion. The two coincide in the number two
+but not in what is reduced: a spacetime of spectral dimension two behaves as one time and one space, while the clock ball
+keeps three spatial directions whose volume scales as two.
 \end{proposition}
 
-\paragraph{Lorentz violation.}
-If the clock is the infrared limit of projectable Hořava gravity, the frame of the clock is a preferred frame. Its effects on
-matter are suppressed if matter does not couple to it directly, as in Books~I and~II, where the clock couples only through gravity.
-The constraints on Einstein--aether and khronometric theories, which are severe for the aether's kinetic terms, do not apply to a
-clock without them.
+It would be tempting to identify them; we do not. A possible link is asymptotic silence: near the limiting curvature the clock
+congruence contracts anisotropically (Kasner-like), and the effective dimension seen by a light signal falls. Computing the
+spectral dimension of the limiting-curvature core of Chamseddine and Mukhanov would decide whether the two reductions are aspects
+of one phenomenon.
 
 % -----------------------------------------------------------------------------
-\section{Comparison with the programmes}\label{sec:open-compare}
+\section{Why three plus one}\label{sec:dim-why}
 
-The clock borrows from every programme it meets and contradicts none of their established results. It differs from them in one
-respect: it claims that the time they use is a physical field, visible in cosmology as the dark sector. For canonical dust and
-CDT this is a reinterpretation; for Hořava gravity it is Mukohyama's observation, taken seriously; for unimodular gravity it is the
-non-conservative version with a definite source; for the algebraic approach to de Sitter space it supplies the observer with the
-correct spectrum. The programmes that the clock does not touch are those without a time: Euclidean asymptotic safety, holography in
-anti-de Sitter space, string theory. In these the clock enters, if at all, as an infrared modification.
+Ehrenfest~\cite{Ehrenfest1917} observed that stable planetary orbits under a force $\propto r^{1-D}$ exist only for $D=2,3$; stable
+atoms behave similarly. Tegmark~\cite{Tegmark1997} collected the arguments: with more than one time the equations are not
+predictive; with $D>3$ there are no stable orbits or atoms; with $D<3$ there is no gravitational attraction between distant bodies,
+because gravity has no local degrees of freedom. A graviton in $D+1$ dimensions has $(D+1)(D-2)/2$ polarisations: zero for $D\le2$,
+two for $D=3$. Huygens' principle, sharp propagation of signals, holds in odd $D$ for massless waves. Kelvin's vortex atoms
+belong to the history of the question: knots exist only in three dimensions, but particles are not knots.
 
-% -----------------------------------------------------------------------------
-\section{Open questions}\label{sec:open-questions}
-
-\begin{enumerate}
-\item \emph{Recontraction.} Does the restricted second law of the clock hold in a recontracting universe? If not, the diamond
-  measure of Chapter~\ref{ch:measures} excludes $\Lambda<0$ and may survive.
-\item \emph{Gluing patches.} Do the type~II$_1$ algebras of overlapping static patches with a common clock glue into an algebra of
-  the whole spacetime (Chapter~\ref{ch:ds})?
-\item \emph{Homogeneous dust in a patch.} The factor of two between $\pi\ell$ and $2\pi\ell$ is the second patch
-  (Proposition~\ref{prop:ds-tfd}); for homogeneous dust the Killing and proper energies differ by $4/3\pi$. What is the reduced
-  state of homogeneous dust (Chapter~\ref{ch:ds})?
-\item \emph{What is $I$?} If the trace ratio of Book~I is an entropy ratio, the CLPW framework imposes reading~B. If it is not, what
-  is it (Chapter~\ref{ch:ds})?
-\item \emph{No bit without a quantum.} Can the principle of Proposition~\ref{prop:bh-nobit}, which fixes $\theta_{\max}=3/\pi^2$ and
-  gives black holes exactly $S_{\rm BH}$ quanta, be derived from a dynamics of the events of Chamseddine, Connes and Mukhanov? It fails
-  for charged black holes (Proposition~\ref{prop:bh-rn}); counted at the horizon the coefficient is universal
-  (Proposition~\ref{prop:bh-flux}) and the $1/4$ becomes a clock time quantum, the chronon $\pi^2/3\,t_P$ of Chapter~\ref{ch:chronon}, which primitive pairs of degrees would supply
-  (Proposition~\ref{prop:bh-primitive}). Are multiply wound pairs copies or new quanta?
-\item \emph{Caustics.} Which completion of the clock survives shell crossing in halos and inside black holes
-  (Chapter~\ref{ch:times})? Book~IV proposes the cosmological time, which continues the clock as a weak solution and makes the
-  dust stick at caustics; it is derived in flat space only.
-\item \emph{Quantum clock.} How is the energy of the clock, conjugate to $\varphi$, quantised without giving the clock quanta of its
-  own (Chapters~\ref{ch:unimod} and~\ref{ch:ds})?
-\item \emph{Strong coupling.} Is the strong-coupling problem of Hořava's scalar mode the caustic problem of the clock's dust
-  (Chapter~\ref{ch:dim})?
-\item \emph{The scale.} Nothing in this volume fixes $\rho_\Lambda$. Is there any construction in which the clock does?
-\end{enumerate}
-
-% -----------------------------------------------------------------------------
-\section{Research projects}\label{sec:open-projects}
-
-The open questions become research projects when each is given a method and a criterion of success. Six are within reach.
-
-\paragraph{1. Primitive pairs in the spectral construction (sharpened in Chapter~\ref{ch:chronon}).} Decide, inside the construction of Chamseddine, Connes and Mukhanov,
-whether a pair of degrees $(\deg Y_+,\deg Y_-)=(dm,dn)$ with $d>1$ defines new spectral data or the same data as $d$ copies of
-$(m,n)$. \emph{Method:} compare the spectra of the Dirac operators built from multiply wound maps with those of direct sums.
-\emph{Success:} if multiple covers are copies, the chronon, hence the $1/4$, follows for every stationary black hole; if not, the conjecture is dead. The statistical half of the condition is settled in Book~IV: on fluctuating cells of a few quantum lengths the
-primitive fraction is $6/\pi^2$ whether or not the degrees decorrelate (Proposition~\ref{prop:bh-coarse} and the paragraph after it).
-
-\paragraph{2. The clock in rotating black holes (done).} With Doran's free-fall time the clock flux through the horizon equals the
-area for every Kerr--Newman black hole (Proposition~\ref{prop:bh-kerr}): the coefficient is universal beyond spherical symmetry.
-
-\paragraph{3. The algebra of many observers.} Construct the crossed-product algebra of two or more static patches sharing the dark
-clock, and the reduced state of homogeneous dust (Proposition~\ref{prop:ds-tfd}). \emph{Success:} a type~II$_1$ algebra of the whole
-de Sitter space with a common clock, and the Killing-to-proper factor $4/3\pi$ explained or removed.
-
-\paragraph{4. The second law in recontraction.} Integrate the restricted second law of Book~I through the turnaround and the crunch of
-universes with $\Lambda<0$. \emph{Success:} if it fails, the diamond measure of Chapter~\ref{ch:measures} excludes $\Lambda<0$ and may
-predict $\Omega_\Lambda$; if it holds, that measure is dead.
-
-\paragraph{5. A caustic-free clock.} Find the completion of the clock that survives shell crossing in halos and at the turning
-point of charged black holes, following Babichev and Ramazanov. \emph{Success:} a clock defined inside galaxies, with its cold dark
-matter phenomenology intact.
-
-\paragraph{6. The bounce.} Compute the cosmological bounce of the clock with a limiting expansion, and its imprint on primordial
-spectra. \emph{Success:} a prediction distinguishable from loop quantum cosmology, whose critical density is about eighty times
-higher than the value $3/2\pi^5\,\rho_P$ suggested in Chapter~\ref{ch:bh}.
-
-\noindent Project~2 has succeeded; project~1 now decides the fate of this book's main conjecture; project~4 can be done with the tools of
-Chapter~\ref{ch:measures} in days; project~3 is a problem for specialists of operator algebras.
+What does the conformal mode add? Nothing that selects a dimension. The trace identity of Book~I holds in every spacetime
+dimension $d$: for a small comoving diamond of size $\ell$ the trace ratio is $\mathcal I = R\ell^2/2(d^2-1)$, which is
+$R\ell^2/30$ for $d=4$. The relation $e^{2\sigma} = \mathcal I$ between the size of the diamond and the ratio is a normalisation
+convention, and its exponent is two in every dimension. An exponent that does depend on the dimension appears when the conformal
+factor relates two metrics, as in the Einstein--Hilbert action of $g = e^{2\sigma}\hat g$ or in the area of an entangling surface:
+it is $d-2$, and it equals two only for $d=4$. Book~II records that agreement as a coincidence of four dimensions$^\ast$. The
+weight of cold matter in a large diamond, $(d+1)/d = 5/4$, is conditional in Book~II and has the same form in every dimension. In
+each case the four is put in, and nothing fails for other values.
 
 \begin{keyresult}
-\textbf{The clock and quantum gravity.} The dark clock is not a theory of quantum gravity. It is a candidate for the time that such a
-theory needs, already used under other names by several programmes, with three distinctive claims: that this time has a positive
-energy, which gives de Sitter space a state of maximal entropy; that it is visible as the dark sector; and that it carries across
-every horizon, of any black hole or of de Sitter space, a volume equal to the area per unit time, so that the entropy of all horizons
-hangs on one clock time quantum. Each claim is now stated precisely enough to be wrong.
+\textbf{Verdict.} The clock supplies the foliation that the Hořava mechanism of dimensional reduction needs, and its unimodular-like
+constraint selects the relevant fixed point of asymptotic safety. It does not explain why space has three dimensions: the trace identity holds in every dimension, and every
+appearance of four in the series is an input, not an output.
 \end{keyresult}
+
+% -----------------------------------------------------------------------------
+\section{What is not done}\label{sec:dim-notdone}
+
+\begin{itemize}
+\item The spectral dimension of a geometry with the dark clock is not computed.
+\item No use is made of the trace identity in $d\neq4$, where it holds; whether the stationarity principle$^\dag$ of
+  Book~I singles out a dimension is not examined.
+\item The relation between the area scaling of Chapter~\ref{ch:bh} and asymptotic silence is conjectured, not shown.
+\end{itemize}
+
+% -----------------------------------------------------------------------------
+\section{Where this leads}\label{sec:dim-next}
+
+The book has reached the edge of what can be said about the clock in quantum gravity with present tools. The last part asks
+what could test it, how it compares with the programmes it borrows from, and which questions it leaves open.
 
 \headedtable{\section*{Summary}}{%
 \renewcommand{\arraystretch}{1.2}
 \begin{tabular}{@{}lp{0.62\textwidth}@{}}
 \toprule
-\textbf{Tests} & expansion history (non-monotonic potential if DESI's crossing is confirmed); $c_T=c$ exactly; no echoes$^\dag$.\\
-\textbf{Open} & recontraction; gluing; homogeneous dust; meaning of $I$; a dynamics for ``no bit without a quantum; caustics; quantum clock; strong coupling; the
-scale.\\
+\textbf{Established} & spectral dimension two in CDT, asymptotic safety, Hořava, causal sets; $d_s = 1+D/z$; Ehrenfest,
+Tegmark and graviton counting for $3+1$; unimodular asymptotic safety.\\
+\textbf{This book$^\dag$} & the clock's foliation is the one needed for the Hořava reduction; the area scaling of the clock ball is a
+different reduction from the spectral one.\\
+\textbf{Not explained} & the number of dimensions: the trace identity holds for every $d$, and the four is an input.\\
 \bottomrule
 \end{tabular}}

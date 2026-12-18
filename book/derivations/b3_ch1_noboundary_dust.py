@@ -1,4 +1,5 @@
-# Book 3, ch.1: the conformal factor problem and the clock in minisuperspace.
+# Dark Geometry, Book III, Chapter 1. (c) Hugo Hertault 2026, MIT License.
+# The conformal factor problem and the clock in minisuperspace.
 # Units: kappa = 8 pi G = 1, hbar = c = 1 unless SI is stated.
 # Closed FRW, Lambda = 3/l^2, clock dust of conserved total energy C (Brown-Kuchar / mimetic).
 # Constraint (N = 1, proper-time = clock gauge): p_a^2 = 144 pi^4 a (a^3/l^2 - a + c),  c = C/(6 pi^2).

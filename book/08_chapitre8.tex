@@ -1,8 +1,9 @@
 % =============================================================================
 % Dark Geometry — Book III — Quantum Geometry
 % Chapter 8: Holographic Bounds and the Scale of Dark Energy
+% (c) Hugo Hertault 2026, MIT License
 % Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
-% Checks: derivations/b3_ch8_holographic.py, derivations/b3_ch8_clock_cutoff.py (all pass).
+% Checks: derivations/b3_ch8_holographic.py, derivations/b3_ch8_clock_cutoff.py.
 % =============================================================================
 
 \chapter{Holographic Bounds and the Scale of Dark Energy}\label{ch:holo}
@@ -20,7 +21,7 @@ of the Planck mass and the Hubble rate. In 1999 Cohen, Kaplan and Nelson explain
 coincidence: an effective field theory in a box of size $L$ must not contain states heavier than a black
 hole of size $L$, and this links the ultraviolet cutoff to the infrared one. Applied to cosmology, the bound
 gives a vacuum energy of the order of $M_P^2/L^2$. This chapter asks two questions: does any version of this
-idea survive the data of 2025, and does the dark clock, which carries a natural length, its own time,
+idea survive the present data, and does the dark clock, which carries a natural length, its own time,
 supply the missing choice of $L$?
 
 \begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
@@ -28,7 +29,7 @@ supply the missing choice of $L$?
 Section~\ref{sec:holo-review} reviews published work. The fit of Section~\ref{sec:holo-li} reproduces
 with our pipeline a conclusion already reached in the literature. The reading of holographic dark energy as
 a clock (Section~\ref{sec:holo-clockread}) and the clock cutoff of Section~\ref{sec:holo-cut}, with its test,
-are new$^\dag$. Checks: \texttt{derivations/b3\_ch8\_holographic.py} and
+are results of this book$^\dag$. Checks: \texttt{derivations/b3\_ch8\_holographic.py} and
 \texttt{derivations/b3\_ch8\_clock\_cutoff.py}, with the data of Chapter~\ref{ch:sorkin} (DESI DR2 BAO,
 Pantheon+, CMB distance priors; $\Lambda$CDM $\chi^2 = 1422.03$).
 \end{tcolorbox}
@@ -70,7 +71,7 @@ extensively~\cite{WangHDE2017}. The choice of the event horizon is teleological:
 the whole future of the expansion.
 
 % -----------------------------------------------------------------------------
-\section{Li's model against the data of 2025}\label{sec:holo-li}
+\section{Li's model against the data}\label{sec:holo-li}
 
 We fitted~\eqref{eq:holo-li}, with radiation included, to the same combination of data used in
 Chapter~\ref{ch:sorkin}. The best fit and a profile in $n$ are:
@@ -86,9 +87,10 @@ Li, $n=0.6$ / $0.8$ & fixed & 1500.6 / 1498.8 & $+79$ / $+77$\\
 \end{tabular}
 \end{center}
 At the best fit $w_{\rm DE} = -1.14$ today, $-0.94$ at $z=0.5$ and $-0.80$ at $z=1$: the model crosses the
-phantom line in the opposite direction from the one preferred by DESI ($w$ above $-1$ today, below in the
-past). Despite one more parameter, it is excluded at more than seven standard deviations. Wu, Li, Du and
-Zhang~\cite{WuHDE2025} reach the same conclusion with ACT DR6 and DESI DR2 by Bayesian evidence.
+phantom line in the opposite direction from the one that the CPL fit prefers ($w$ above $-1$ today, below in the
+past). With one more parameter than $\Lambda$CDM, its $\chi^2$ is higher by $57.7$: the model is incompatible with
+these data. Wu, Li, Du and Zhang~\cite{WuHDE2025} reach the same conclusion with ACT DR6 and DESI DR2 by Bayesian
+evidence.
 
 % -----------------------------------------------------------------------------
 \section{Holographic dark energy read as a clock}\label{sec:holo-clockread}
@@ -96,14 +98,15 @@ Zhang~\cite{WuHDE2025} reach the same conclusion with ACT DR6 and DESI DR2 by Ba
 Chapter~\ref{ch:unimod} showed that any history $w(z)$ of the dark energy can be read in the clock
 framework as a potential $V = -w\rho_{\rm DE}$ with $p=-V$, plus clock dust
 $\varepsilon = \rho_c + (1+w)\rho_{\rm DE}$. Applied to the best-fit Li model, the reading is well defined:
-the dust stays positive (its minimum is $0.61$ of the cold dark matter of $\Lambda$CDM, reached today), and
-the restricted second law of Book~I is respected at all $z<4$. The clock reading does not save the model,
+the dust stays positive (its minimum is $0.61$ of the conserved reference dust, reached today), and
+the bound of the restricted monotonicity conjecture of Book~I is respected at all $z<4$. The clock reading does not save the model,
 but it does not exclude it either: the exclusion comes from the data, not from the clock.
 
-Today's dust is $39\%$ below that of $\Lambda$CDM because a phantom dark energy, read as a clock, takes
-energy from the dust. The DESI reading of Chapter~\ref{ch:unimod} gave the opposite, $+43\%$. These two numbers
-illustrate the general rule that the clock adds no constraint to a fit of $w(z)$ beyond positivity and the
-second law: a clock model has to be specified by its potential, not by its $w$.
+Today's dust is $39\%$ below the reference dust because a phantom dark energy, read as a clock, takes
+energy from the dust. The CPL reading of Chapter~\ref{ch:unimod} gave the opposite, $39\%$ above it. The two
+numbers have the same size by accident and opposite signs for a reason: they illustrate the general rule that
+the clock adds no constraint to a fit of $w(z)$ beyond the positivity of the dust and, if it holds, the
+monotonicity conjecture. A clock model has to be specified by its potential, not by its $w$.
 
 % -----------------------------------------------------------------------------
 \section{The clock as the infrared cutoff}\label{sec:holo-cut}
@@ -133,20 +136,20 @@ $w_{\rm eff}(0)$ & $-0.64$ & $-0.74$ & $-0.82$ & $-0.89$ & $-0.93$\\
 \bottomrule
 \end{tabular}
 \end{center}
-with a best $\Delta\chi^2=-0.9$ at $\varphi_0\simeq 24\,t_0$, not significant. At two standard deviations,
-$\varphi_0 \gtrsim 6\,t_0$ and $n\gtrsim3$: the length that sets the vacuum energy is at least six times the age
+with a best $\Delta\chi^2=-0.9$ at $\varphi_0\simeq 24\,t_0$, not significant. Keeping $\Delta\chi^2$ below $4$
+above that minimum requires $\varphi_0 \gtrsim 6\,t_0$ and $n\gtrsim3$: the length that sets the vacuum energy is at least six times the age
 of the universe, and the potential is indistinguishable from a constant over the observed history.
 \end{proposition}
 
 The result is clean. If the clock is to be the infrared cutoff of the vacuum energy with $n$ of order one, the
-data exclude it by more than five standard deviations. If it is allowed to escape, it does so by becoming a
+data exclude it, with $\Delta\chi^2$ of $+27$ to $+167$ for $n$ between $1.3$ and $0.55$. If it is allowed to escape, it does so by becoming a
 cosmological constant. In either case the clock does not fix the scale of dark energy through the CKN bound.
 The model is moreover quintessence-like at all $\varphi_0$ ($w_{\rm eff}>-1$), because a decreasing potential
-feeds the dust; it cannot produce the crossing that DESI prefers.
+feeds the dust; it cannot produce the crossing of the CPL fit.
 
 \begin{keyresult}
 \textbf{Verdict.} Neither the event horizon (Li) nor the clock's own time gives an acceptable holographic
-dark energy with the data of 2025. The CKN bound explains why $\rho_\Lambda^{1/4}$ is of order
+dark energy with DESI DR2, Pantheon+ and the CMB distance priors. The CKN bound explains why $\rho_\Lambda^{1/4}$ is of order
 $\sqrt{M_PH_0}$, but only because the total density is critical; it does not explain why the vacuum has
 $69\%$ of it today. The clock does not change this.
 \end{keyresult}
@@ -159,14 +162,15 @@ theory inside the Hubble volume, and it removes the $10^{120}$ problem in its na
 of the states that are allowed is of order $M_P^2H^2$, not $M_P^4$. Second, the de Sitter entropy of
 Chapter~\ref{ch:ds}, $10^{122.5}$, is the same number seen from the side of entropy, and the identity
 $\Delta S/S_{\rm dS} = \rho_{\rm dust}/\rho_\Lambda$ of that chapter is the first law of the same horizon. What
-neither provides is the value of $\Omega_\Lambda$. The trace law of Book~I, which relates $I$ to $w_{\rm tot}$,
-is also a relation between fractions, not a scale.
+neither provides is the value of $\Omega_\Lambda$. The trace identity of Book~I does not either. For the vacuum
+it reads $\mathcal I = \tfrac{2}{15}\Lambda\ell^2$, which has the form of the bound of Cohen, Kaplan and Nelson but
+depends only on the product $\Lambda\ell^2$: it relates fractions, and with the length left free it fixes no scale.
 
 % -----------------------------------------------------------------------------
 \section{What is not done}\label{sec:holo-notdone}
 
 \begin{itemize}
-\item The fits use CMB distance priors calibrated for $\Lambda$CDM-like early universes; all models
+\item The fits use CMB distance priors, which assume standard physics before recombination; all models
   considered have negligible dark energy at recombination, so this is adequate, but a full CMB analysis is
   not done.
 \item Perturbations of holographic dark energy, and of the clock cutoff, are not computed.
@@ -186,10 +190,10 @@ mechanics should use. The clock offers one.
 \toprule
 \textbf{Established} & entropy bounds; the CKN bound; Hsu's no-go for the Hubble cutoff; Li's model and
 its successors.\\
-\textbf{Reproduced} & Li's model is excluded by DESI DR2 + Pantheon+ + CMB: $\Delta\chi^2 = +57.7$ at
-$n=0.69$.\\
-\textbf{New$^\dag$} & holographic dark energy read as a clock is consistent (positive dust, second law) but the
-reading adds no constraint; the clock's own time as cutoff, $V=3n^2M_P^2/(\varphi+\varphi_0)^2$, is excluded
+\textbf{Reproduced} & Li's model is incompatible with DESI DR2, Pantheon+ and the CMB priors:
+$\Delta\chi^2 = +57.7$ at $n=0.69$.\\
+\textbf{This book$^\dag$} & holographic dark energy read as a clock is consistent (positive dust, monotonic share of
+the clock) but the reading adds no constraint; the clock's own time as cutoff, $V=3n^2M_P^2/(\varphi+\varphi_0)^2$, is excluded
 for $n\sim1$ and tends to $\Lambda$CDM ($\varphi_0\gtrsim6t_0$).\\
 \textbf{Verdict} & the holographic bounds explain the order of magnitude, not the fraction; the clock does not
 fix the scale of dark energy.\\

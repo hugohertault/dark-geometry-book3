@@ -1,174 +1,357 @@
 % =============================================================================
 % Dark Geometry — Book III — Quantum Geometry
-% Chapter 11: The Information Problem and the Slice of the Clock
-% Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
-% Checks: derivations/b3_ch10_information.py (all pass).
+% Chapter 10: Volume Flux across Horizons
+% (c) Hugo Hertault 2026, MIT License
+% Markers: none = established, ^\dag = conjecture or result of this book, ^\ast = numerical coincidence.
+% Checks: derivations/b3_ch10_horizon_flux.py, b3_ch10_kerr_flux.py, b3_ch10_units.py, b3_ch10_coprime_pairs.py.
 % =============================================================================
 
-\chapter{The Information Problem and the Slice of the Clock}\label{ch:info}
+\chapter{Volume Flux across Horizons}\label{ch:flux}
 
 \begin{flushright}\itshape
-``Unitarity is a statement about time evolution.\\
-It presupposes that we know which time.''
+``Every horizon swallows the same volume of clock\\
+in each instant: its own area.''
 \end{flushright}
 
 \bigskip
 
 \noindent
-Hawking's calculation of 1975 implies that a black hole formed from a pure state evaporates into thermal
-radiation, and the information seems lost. Fifty years later the problem has been transformed: Page showed what
-a unitary evaporation must look like, and the ``island'' computations of 2019 reproduced the Page curve from the
-gravitational path integral. The original paradox was always formulated on a family of slices, the ``nice
-slices'', that capture both the infalling matter and the outgoing radiation. The dark clock supplies a family of
-slices without choice: those of Chapter~\ref{ch:bh}. This chapter asks what they say about the problem.
+Chapter~\ref{ch:bh} tried to obtain the entropy of black holes from the quanta of geometry left in their interior, and found an area
+law whose coefficient depended on what happens deep inside: a singularity for a neutral hole, a caustic for a charged one. This chapter
+counts where all horizons are alike, at the horizon itself. It has a geometric part and a model. The geometric part is an identity:
+the volume of the clock's slices that crosses a null surface per unit clock time equals the area of the cut. The model asks what must
+be assumed for a count of volume units crossing a horizon to reproduce the Bekenstein--Hawking entropy. The answer is one relation
+between the unit of volume, an entropy per unit and an interval of clock time. Whether the quantisation of volume of
+Chamseddine, Connes and Mukhanov supplies that interval depends on a normalisation, on a length and on a creation process that it does
+not contain; the chapter says which of these are open.
 
 \begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
   title={\bfseries Status of this chapter}]
-Section~\ref{sec:info-review} reviews published work. The identification of the clock's slicing with that of
-Parikh and Wilczek is immediate from Chapter~\ref{ch:bh}. The capacity bound of Section~\ref{sec:info-capacity}
-and the reading of the clock core as a remnant are new$^\dag$. Checks:
-\texttt{derivations/b3\_ch10\_information.py}.
+The flux identity (Sections~\ref{sec:flux-static} and~\ref{sec:flux-kerr}) is proved; it is published in the series~\cite{HertaultFlux},
+and its ingredient, the volume element on a light cone, is standard in cosmology. The counting model of Section~\ref{sec:flux-def}
+rests on a hypothesis$^\dag$ and does not derive the factor $1/4$. The arithmetic of coprime pairs (Section~\ref{sec:flux-pi}) is
+proved for the laws stated; its use as a creation rule (Section~\ref{sec:flux-scale}) is a second hypothesis$^\dag$, in four items.
+Checks: the four \texttt{b3\_ch10} scripts listed in Appendix~\ref{app:checks}.
 \end{tcolorbox}
 
 % -----------------------------------------------------------------------------
-\section{The problem and its modern form}\label{sec:info-review}
+\section{The flux identity}\label{sec:flux-static}
 
-\paragraph{Hawking and Page.}
-A black hole of mass $M$ radiates at the Hawking temperature and evaporates in a time
-$t_{\rm evap} = 5120\pi G^2M^3/\hbar c^4$, $2\times10^{67}$~years for a solar mass~\cite{Hawking1975}. If the radiation
-is exactly thermal, a pure state evolves into a mixed one~\cite{Hawking1976}. Page~\cite{Page1993} showed that if the
-evaporation is unitary, the entanglement entropy of the radiation must rise and then fall, turning over at the
-Page time when it equals the entropy of the remaining black hole. The radiation carries more coarse-grained entropy
-than the hole loses: a factor $4/3$ for a black body in empty space (Zurek~\cite{Zurek1982}) and $1.4847$ for photons
-and gravitons, which puts the Page time at $0.5381\,t_{\rm evap}$ (Page~\cite{Page2013}).
+Let $u^a = -g^{ab}\nabla_b\varphi$ be the unit normal to the slices of the clock, and $\epsilon$ the volume form of spacetime. The
+three-form $\iota_u\epsilon$ restricts on each slice to its proper volume form, and it is the flux form of $u$: the slice volume
+carried by the clock across a hypersurface is the integral of $\iota_u\epsilon$ over it.
 
-\paragraph{Nice slices and firewalls.}
-Lowe, Polchinski, Susskind, Thorlacius and Uglum~\cite{Lowe1995} formulated the paradox on ``nice slices'': smooth
-spacelike surfaces with small extrinsic curvature that stay away from the singularity, cross the horizon, and on
-which both the infalling matter and the late radiation are described by low-energy physics. After the Page time
-such a slice contains two copies of the information. Almheiri, Marolf, Polchinski and Sully~\cite{AMPS2013} sharpened
-the conflict between unitarity, low-energy physics and a smooth horizon into the firewall argument.
-
-\paragraph{Islands.}
-Penington~\cite{Penington2019} and Almheiri, Engelhardt, Marolf and Maxfield~\cite{AEMM2019} computed the entropy of
-the radiation with the quantum extremal surface prescription and found that after the Page time a region inside
-the black hole, the island, belongs to the radiation. The Page curve follows; the replica derivation and many
-extensions are reviewed in~\cite{AHMST2021}. The island is part of the interior, but its location is fixed by an
-extremisation, not by a slicing.
-
-\paragraph{Tunnelling in free-fall coordinates.}
-Parikh and Wilczek~\cite{ParikhWilczek2000} derived Hawking radiation as tunnelling across the horizon, using the
-Painlev\'e--Gullstrand slicing. With energy conservation, the emission rate of a quantum of energy $\omega$ is
-$e^{\Delta S_{\rm BH}}$, slightly non-thermal. Zhang, Cai, Zhan and You~\cite{ZCZY2009} showed that the
-correlations between successive emissions make the total entropy of the radiation equal to the initial
-$S_{\rm BH}$, as unitarity requires.
-
-\paragraph{Remnants.}
-A black hole that stops evaporating near the Planck scale and keeps the information in a large interior is a
-remnant; the objections to remnants, chiefly their infinite pair production, are reviewed by Chen, Ong and
-Yeom~\cite{ChenOngYeom2015}. Christodoulou and De~Lorenzo~\cite{ChristodoulouDeLorenzo2016} found that the
-maximal interior volume of an old, evaporated black hole is enormous, and Rovelli and Vidotto~\cite{RovelliVidotto2014}
-proposed that a bounce at Planckian density turns the black hole into a white hole.
-
-% -----------------------------------------------------------------------------
-\section{The clock's slices are the tunnelling slices}\label{sec:info-pg}
-
-By Proposition~\ref{prop:bh-pg} the slices of the clock are the Painlev\'e--Gullstrand slices. Their trace of extrinsic
-curvature is $K=\theta=-\tfrac32\sqrt{r_s/r^3}$: at the horizon of a solar-mass black hole $|K|\ell_P=8\times10^{-39}$,
-so they are nice there, but they reach $r=0$, so they are not nice slices in the sense of Lowe et al. With a limiting
-curvature $|\theta|\le c/\ell_P$, the slices are nice everywhere except in a Planckian core, which they enter at
-$r_{\min}$.
-
-Two consequences follow. First, the derivation of Parikh and Wilczek is a calculation in the time of the clock; if the
-clock is physical, the non-thermal spectrum and the correlations of Zhang et al.\ are the natural form of the
-radiation, not a choice of coordinates. Second, the clock slices with a limiting curvature are exactly the
-slices on which the paradox is posed: they contain the infalling matter, compressed in the core, and the radiation
-outside.
-
-% -----------------------------------------------------------------------------
-\section{The capacity of the clock core}\label{sec:info-capacity}
-
-Chapter~\ref{ch:bh} found that the clock ball of a black hole, each worldline taken at its limiting curvature,
-ends with a volume $A_0/\theta_{\max}$, where $A_0$ is the area of the horizon when the ball was defined. This volume
-does not shrink as the black hole evaporates: it is made of worldlines that have already stopped. If each Planck
-volume of the core can hold one unit of information, the core can hold $A_0/(\theta_{\max}\ell_P^2)$ units.
-
-At the end of the evaporation the radiation carries an entropy $\beta S_0$, with $S_0 = A_0/4\ell_P^2$ and $\beta$
-between $1$ and $1.48$. For the final state to be pure, the core must hold at least as much.
-
-\begin{proposition}[capacity of the core$^\dag$]\label{prop:info-cap}
-A clock core with limiting expansion $\theta_{\max}$ can purify the Hawking radiation of a black hole only if
+\begin{proposition}[volume flux through a null hypersurface]\label{prop:bh-flux}
+Let $\mathcal N$ be a smooth null hypersurface, with cuts $S_\varphi$ by the slices of the clock and area form $\mu$ on the cuts.
+Then on $\mathcal N$
 \begin{equation}
-\theta_{\max} \le \frac{4}{\beta}\,\frac{c}{\ell_P}:\qquad
-4\ (\beta=1),\quad 3\ (\beta=4/3),\quad 2.69\ (\beta=1.4847).
+\iota_u\epsilon\big|_{\mathcal N} = \pm\,d\varphi\wedge\mu ,
+\label{eq:flux-lemma}
 \end{equation}
-The value $\theta_{\max}=4c/\ell_P$, which would make the core contain exactly $S_{\rm BH}$ Planck volumes, suffices
-only if the radiation carries the correlations of Parikh and Wilczek ($\beta=1$); for thermal radiation of photons and
-gravitons it falls short by $48\%$.
+with the sign fixed by the orientation. The volume of the clock's slices that crosses $\mathcal N$ per unit clock time is the area of
+the cut, $dV = d\varphi\,dA$.
 \end{proposition}
 
+\noindent
+\emph{Proof.} Let $k$ be a null generator of $\mathcal N$ and $m = k/(k^a\nabla_a\varphi)$, so that $d\varphi(m) = 1$. Take an
+orthonormal pair $e_1,e_2$ tangent to the cut. The vector $m$ is orthogonal to them, and its component along $u$ is one, so
+$m = u + v\,s$, with $s$ the unit normal of the cut within the slice and $v\ge0$. Then
+$\iota_u\epsilon(m,e_1,e_2) = v\,\epsilon(u,s,e_1,e_2) = \pm v$, and since $m$ is null, $0 = -1+v^2$: $v = 1$. \qed
+
+\medskip
+\noindent
+The proof is the covariant form of an elementary statement. In the rest frame of a clock observer the cut moves at the speed of
+light, and in a proper time $d\tau$ it sweeps the volume $c\,d\tau\,dA$. In terms of an affine parameter along the generators the same
+element is the one used for source counts on the past light cone~\cite{Ellis1971,FuentesHidalgoMalik2021}; what is done here is to
+write it with a scalar clock and apply it to the cuts of horizons. For the Painlev\'e--Gullstrand clock of a Schwarzschild black hole
+it is the ``river'' picture of Hamilton and Lisle, in which space falls through the horizon at the speed of
+light~\cite{HamiltonLisle2008}. Three points of scope should be stated.
+
+\paragraph{Regularity.} The identity is pointwise, and it holds on the smooth part of the hypersurface on which the clock is regular.
+At caustics and at the vertex of a light cone it holds as a limit. Only a clock that is regular near the cut is needed, and a
+congruence of free-falling observers crossing a given portion of a horizon always exists locally; whether the clock exists globally,
+without caustics of its own, is the separate question of Chapter~\ref{ch:times}.
+
+\paragraph{Independence of the clock.} The right-hand side of~\eqref{eq:flux-lemma} contains no trace of the clock except through the
+cut it selects. Two unit-gradient clocks that share a cut see the same flux through it per unit of their respective times, although
+they are boosted with respect to each other.
+
+\paragraph{Surfaces that are not null.} The proof uses the null character only in its last line. For a hypersurface that is
+transverse to the slices and not null, the same decomposition defines the speed $v$ of the cut relative to the clock observers, and
+the flux is $v\,d\varphi\,dA$. The Hubble sphere of a flat Friedmann universe moves at $v = |q|$, with $q$ the deceleration
+parameter: it is null in de Sitter space, $q = -1$, and timelike for dust, $q = 1/2$, where the volume crossing it per unit cosmic
+time is half its area. The identity applies to event and particle horizons and to light cones, and not to the Hubble sphere of a
+general expansion. This is why the entropy assigned to the Hubble ball in Chapter~\ref{ch:bh} was part of a postulate.
+
+% -----------------------------------------------------------------------------
+\section{Explicit horizons}\label{sec:flux-kerr}
+
+\paragraph{Static horizons.} For a metric $ds^2=-f\,dt^2+dr^2/f+r^2d\Omega^2$ the clocks are $\varphi = Et+\psi(r)$ with $E>0$ and
+$\psi'^2 = (E^2-f)/f^2$, on the branch that is regular at the horizon considered: infalling for a black hole, outgoing for a
+cosmological horizon. The energy $E$ labels observers dropped from rest at the radius where $f = E^2$, and $E = 1$ is the
+Painlev\'e--Gullstrand clock of Chapter~\ref{ch:bh}, whose slices are flat. The flux through a sphere is
+$4\pi r^2\sqrt{E^2-f}/E$, and at a root of $f$ it is $4\pi r_h^2$ for every $E$. This covers Schwarzschild, both horizons of
+Reissner--Nordström, Schwarzschild--de Sitter and the cosmological horizon of de Sitter space.
+
+\paragraph{Rotating and charged black holes.} For Kerr the natural clock is the free-fall time of Doran~\cite{Doran2000}, the proper
+time of observers falling from rest at infinity with zero angular momentum, in which
+\begin{multline}
+ds^2=-dt^2+\Big(\frac{\rho\,dr}{\sqrt{r^2+a^2}}+\frac{\sqrt{2Mr}}{\rho}\,(dt-a\sin^2\theta\,d\phi)\Big)^2\\
++\rho^2d\theta^2+(r^2+a^2)\sin^2\theta\,d\phi^2,
+\end{multline}
+with $\rho^2=r^2+a^2\cos^2\theta$; for Kerr--Newman, $2Mr\to2Mr-Q^2$~\cite{LinSoo2009}. The slices are flat only for $a = 0$, so the
+volume must be computed. One finds $g^{tt}=-1$, $\sqrt{-g}=\rho^2\sin\theta$ and
+$u^r=-\sqrt{(2Mr-Q^2)(r^2+a^2)}/\rho^2$, so that the volume crossing $r=$ const per unit clock time is
+$4\pi\sqrt{(2Mr-Q^2)(r^2+a^2)}$. At the outer horizon $r_+^2+a^2=2Mr_+-Q^2$, and the flux is $4\pi(r_+^2+a^2)$, the area of the
+horizon.
+
+\begin{proposition}[explicit horizons]\label{prop:bh-kerr}
+The volume carried by the clock across the horizon per unit clock time equals the area of the horizon for every static spherical
+horizon, with clocks of any positive energy on the regular branch, and for every Kerr--Newman black hole with $M^2\ge a^2+Q^2$ in
+Doran's time. In the second case the dependence on the angle cancels exactly: $\sqrt{-g}\,|u^r|$ does not depend on $\rho$.
+\end{proposition}
+
+\noindent
+The examples illustrate the proposition of the previous section and add nothing to it; what they show is how the cancellation happens
+in coordinates. Checks: \texttt{derivations/b3\_ch10\_horizon\_flux.py} and \texttt{b3\_ch10\_kerr\_flux.py}.
+
+% -----------------------------------------------------------------------------
+\section{A counting model}\label{sec:flux-def}
+
+Suppose, as in Chapter~\ref{ch:quanta}, that the slices of the clock carry a unit of volume $v_q\ell^3$, with a uniform density
+$n_0 = 1/v_q\ell^3$ carried by the flow of the clock. The density is an assumption, with the source term that
+Chapter~\ref{ch:quanta} made explicit. By the flux identity, the number of units crossing a null hypersurface between the clock
+times $t_0$ and $t_0+\tau$ is
+\begin{equation}
+\mathcal N_\tau = \frac{c}{v_q\ell^3}\int_{t_0}^{t_0+\tau}A(t)\,dt .
+\end{equation}
+On a stationary horizon this is $A\,c\,\tau/v_q\ell^3$. On an evolving surface a count over a finite window is not a function of the
+cut alone: on a light cone of flat space, a window as long as the age of the cone counts $7/3$ times what the area at its start
+would give. The quantity that belongs to the cut is the rate, $d\mathcal N/dt = cA/v_q\ell^3$, the same for every clock that is regular
+there.
+
+\begin{hypothesis}[counting$^\dag$]\label{hyp:flux-count}
+The entropy of a cut of a null hypersurface is $S = \sigma\,\tau_*\,d\mathcal N/dt$, where $d\mathcal N/dt$ is the rate at which
+units of volume cross the cut, $\sigma$ a fixed entropy per unit, and $\tau_*$ a fixed interval of clock time.
+\end{hypothesis}
+
+\noindent
+The hypothesis has three inputs: that the entropy is a count of crossings and not, for instance, of the units inside; the value of
+$\sigma$; and the interval. Only the combination $\sigma\tau_*/v_q\ell^3$ enters. The entropy is then proportional to the area of
+every cut, and the Bekenstein--Hawking value requires, for $\sigma = 1$,
+\begin{equation}
+\tau_* = \frac{v_q\,\ell^3}{4\,c\,\ell_P^2} .
+\label{eq:flux-taustar}
+\end{equation}
+
 \begin{keyresult}
-\textbf{The clock offers a definite remnant$^\dag$.} A dark clock with a limiting curvature produces, at the end of
-evaporation, a Planckian core whose volume is fixed by the initial area, $A_0/\theta_{\max}$: $10^{-27}$~m$^3$ for a
-solar mass, $10^{77.6}$ Planck volumes behind an exterior of Planck size. This is a large-interior remnant of the
-kind found by Christodoulou and De~Lorenzo, but its volume is set by the clock, and the condition that it purify the
-radiation becomes a numerical bound on the limiting curvature.
+\textbf{What the identity contributes$^\dag$.} The hypothesis does not derive the coefficient $1/4$, since $\tau_*$ is defined by
+it. What the flux identity adds is uniformity: one interval gives the same coefficient on the cuts of every null surface and for
+every clock, with no dependence on spin, on charge, or on the motion of the observers who count. The factor that has to be explained
+separately for each kind of horizon is replaced by one relation between a unit of volume and an interval of clock time. The
+uniformity extends to light cones, so the count does not by itself single out event horizons.
 \end{keyresult}
 
-The bound turns a qualitative scenario into a test: a theory of the limiting curvature of the clock that predicts
-$\theta_{\max} > 2.7\,c/\ell_P$ cannot preserve information in the core of thermally evaporating black holes. In the
-model of Chamseddine and Mukhanov the limiting value is a free parameter; Chapter~\ref{ch:quanta} gave an independent
-Planckian scale, the minimal radius $a_{\min} = 0.87\ell_P$ of a quantum of geometry. The holographic law of
-Proposition~\ref{prop:bh-nobit} fixes $\theta_{\max}=3/\pi^2$ and gives a core of exactly $S_0$ quanta: counted in quanta, it
-purifies the radiation only if $\beta=1$, that is, only if the radiation carries the correlations of Parikh and Wilczek.
+\paragraph{Newton's constant.} Jacobson derived the Einstein equation from the Clausius relation on local Rindler horizons, with an
+entropy $\eta$ per unit area, and found $G = c^3/4\hbar\eta$~\cite{Jacobson1995}. With the $\eta$ of the hypothesis,
+$\ell_P^2 = v_q\ell^3/(4c\,\sigma\tau_*)$. This restates~\eqref{eq:flux-taustar}. It would determine $G$ only if the length, the entropy
+per unit and the interval came from a dynamics that does not already contain $G$, and none is known.
+
+\paragraph{What the hypothesis is not.} It is not a statement about the entanglement entropy of quantum fields: no state is
+specified, and the flux of volume is a different observable from the modular energy of a region, on which Books~I and~II are built.
+The coefficient $1/4$ here and the weights of those books come from different arguments.
 
 % -----------------------------------------------------------------------------
-\section{Which picture the clock favours}\label{sec:info-which}
+\section{Two intervals}\label{sec:flux-two}
 
-The clock does not decide between the islands and the remnant. It does make three statements.
-\begin{enumerate}
-\item \emph{Without a limiting curvature} the clock slices reach the singularity, and the information that falls
-  in reaches it in a finite clock time, $\tfrac23 r_s/c$ after crossing. The clock then gives no place to keep it, and
-  unitarity requires that it come out with the radiation, as in the island computations.
-\item \emph{With a limiting curvature} the clock gives a core of definite volume and the remnant scenario follows,
-  with its known difficulties and the bound of Proposition~\ref{prop:info-cap}.
-\item \emph{In either case} the clock itself carries no information. It has no quanta of its own (Book~II); its
-  dust, if present, is a classical fluid determined by one constant. The clock is a reference frame for the
-  problem, not a participant in it.
-\end{enumerate}
+The construction of Chamseddine, Connes and Mukhanov has a unit of four-volume, $v_4\ell^4$ with $v_4 = 8\pi^2/3$, and a unit of
+three-volume. Their ratio defines a characteristic time, the clock time in which a unit of three-volume sweeps a unit of
+four-volume:
+\begin{equation}
+\tau_q = \frac{v_4}{v_q}\,\frac{\ell}{c},\qquad\qquad \frac{\tau_*}{\tau_q} = \frac{v_q^2}{4\,v_4}\Big(\frac{\ell}{\ell_P}\Big)^2 .
+\label{eq:flux-ratio}
+\end{equation}
+The quantisation of the Euclidean four-volume does not make $\tau_q$ a minimal interval in Lorentzian signature; it is a scale with
+which $\tau_*$ can be compared. The comparison depends on the two open points of Chapter~\ref{ch:quanta}, the value of $v_q$ and the
+length $\ell$.
 
-The third point connects with the relational view of time. In the Page--Wootters construction, unitarity is
-defined relative to a clock subsystem. The dark clock is a clock that does not interact except through gravity and
-does not radiate; it is the cleanest candidate for that role, and the question of unitarity of evaporation becomes
-the question of unitarity in $\varphi$.
+\headedtable{}{%
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{0.36\textwidth}cc@{}}
+\toprule
+ & $v_q = 4\pi^2/3$ & $v_q = 2\pi^2$\\
+ & (printed) & (unit $S^3$)\\
+\midrule
+$\tau_*/t_P$ for $\ell = \ell_P$ & $\pi^2/3\simeq3.29$ & $\pi^2/2\simeq4.93$\\
+$\tau_q/t_P$ for $\ell = \ell_P$ & $2$ & $4/3$\\
+$\tau_*/\tau_q$ for $\ell = \ell_P$ & $\pi^2/6\simeq1.645$ & $3\pi^2/8\simeq3.701$\\
+$p$ such that $\tau_* = \tau_q/p$ & $6/\pi^2\simeq0.608$ & $8/3\pi^2\simeq0.270$\\
+$\ell/\ell_P$ such that $\tau_* = \tau_q$ & $0.780$ & $0.520$\\
+$\tau_*/\tau_q$ for $\ell = \sqrt{8\pi}\,\ell_P$ & $41.3$ & $93.0$\\
+\bottomrule
+\end{tabular}}
+
+\noindent
+In seconds, $\tau_* = 1.8\times10^{-43}$~s in the first column and $2.7\times10^{-43}$~s in the second. With the printed constant and
+$\ell = \ell_P$ the ratio of the two intervals is $\zeta(2) = \pi^2/6$, the inverse of the density of coprime pairs of
+integers$^\ast$. The coincidence depends on both choices: with the unit three-sphere the ratio is $\tfrac94\zeta(2)$, and with the
+reduced Planck length it is $41$ or $93$. The relation $\tau_* = \tau_q/p$ with $\ell = \ell_P$ reads $p\,v_q^2 = 4v_4$, from which
+$G$ has dropped out: it is a compatibility condition between pure numbers of the model. There are two ways to satisfy it. One is a
+length, $\ell/\ell_P$ equal to the value of the table with $p = 1$, which the spectral action would have to supply. The other is a
+mechanism that produces a fraction $p<1$. The first column invites an arithmetic candidate. Checks:
+\texttt{derivations/b3\_ch10\_units.py}.
 
 % -----------------------------------------------------------------------------
-\section{What is not done}\label{sec:info-notdone}
+\section{Coprime pairs of degrees}\label{sec:flux-pi}
 
+The number $6/\pi^2$ is the probability that two integers drawn at random are coprime. Since the four-volume of the construction is
+the sum of two degrees, $w = \deg Y_++\deg Y_-$, a closed manifold carries a pair of integers, and one may ask whether a pair with a
+common divisor $d>1$ differs geometrically from a coprime one.
+
+\paragraph{What the pair distinguishes.} Up to homotopy it does. Maps of a closed four-manifold to $S^4$ are classified by their
+degree (Hopf), and degrees multiply under composition, so a pair $(dm,dn)$ is homotopic to a pair that factors through one common
+map $h$ of degree $d$. Two facts limit the use of this description~\cite{HertaultFlux}. First, the factorised pair is not admissible:
+a smooth map of degree $d>1$ to a simply connected sphere has a critical point, and there both pulled-back forms vanish, which the
+construction excludes. The factorisation holds for the homotopy classes, not within the regular pairs. Second, the common divisor is
+not determined by the volume form: on $S^4$ there are explicit pairs of degrees $(1,3)$ and $(2,2)$ whose two forms add up, after a
+diffeomorphism supplied by Moser's theorem~\cite{Moser1965}, to the same volume form. This is the four-dimensional face of the result quoted in
+Chapter~\ref{ch:quanta}: every metric of volume $m$ admits every pair with $a+b = m$. A rule that treats coprime pairs differently is
+therefore a rule about the auxiliary maps, or about an operator that depends on them beyond the volume form, and a dynamics would
+have to supply it.
+
+\paragraph{The arithmetic.} Set the geometry aside. A cell has a size $W$, a number of units of four-volume, and a splitting
+$(k,W-k)$ between the two maps. Three quantities must be kept apart: the fraction of cells whose pair is coprime, the number of
+coprime cells per unit of four-volume, and the fraction of the four-volume that lies in coprime cells.
+
+\begin{proposition}[coprime cells]\label{prop:bh-primitive}
+Let the sizes be Poisson distributed with mean $N$ and the splitting uniform. As $N\to\infty$ the fraction of coprime cells and the
+fraction of four-volume in coprime cells both tend to $6/\pi^2$, while the number of coprime cells per unit of four-volume is at most
+$1/N$. If the sizes are conditioned to be even the limit is $4/\pi^2$, and if they are conditioned to be odd it is $8/\pi^2$.
+\end{proposition}
+
+\noindent
+The proof is an inversion of Möbius and the equidistribution of the residues of a Poisson variable~\cite{HertaultFlux}. At a mean of
+a hundred units the volume fraction is $0.6033$, and it stays within one per cent of $6/\pi^2$ from $N = 96$ on. Three remarks
+delimit the result.
 \begin{itemize}
-\item No Page curve is computed in the clock slicing.
-\item The island prescription is not applied to a black hole with a clock; whether the island lies on a clock
-  slice is not studied.
-\item The core's capacity assumes one unit of information per Planck volume, which is a convention, not a result.
-\item The pair production of remnants is not addressed.
+\item \emph{The fluctuation of the size is essential.} For cells of a fixed size $w$ with uniform splitting the fraction is
+  $\varphi(w)/(w+1)$, with $\varphi$ Euler's function, which has no limit: it is $0.9998$ at the prime $w = 9001$ and $0.19$ at
+  $w = 30030$. A cell of one unit is always coprime.
+\item \emph{So is its law.} A law that favours one parity moves the limit, and even sizes stay below $1/2$ however they fluctuate.
+  The value $6/\pi^2$ belongs to laws whose residues are equidistributed. Width alone does not suffice: there are broad laws of
+  pairs, supported on all integers, whose coprime fraction is $3/\pi^2$~\cite{HertaultPairs}.
+\item \emph{The splitting need not be uniform.} For a weight that concentrates the splittings around equal shares,
+  $\binom{2w}{2k}$, the fraction at fixed size again has no limit, but its averages over windows of sizes tend to
+  $6/\pi^2$~\cite{HertaultPairs}. For Gaussian laws of pairs the approach to $6/\pi^2$ is given by an explicit formula over the zeros
+  of the zeta function, with an error that decreases as the inverse of the width.
 \end{itemize}
 
-% -----------------------------------------------------------------------------
-\section{Where this leads}\label{sec:info-next}
+\paragraph{Correlated degrees.} One could fear that the result needs the two degrees to be independent. It does not, at least in the
+one model where the question has been examined: a lattice model of two maps of a torus to the sphere, in two dimensions, under the
+positivity constraint~\cite{HertaultPairs}. There the degrees belong to the whole torus; a block with a boundary carries two real
+charges, which are rounded. The rounded charges of a block are negatively correlated, with coefficients between $-0.41$ and $-0.17$
+over the range measured, and yet their coprime fraction lies within $0.014$ of $6/\pi^2$ as soon as the charges fluctuate by more
+than about one and a half units. The reason is that divisibility by two, three and five of the two charges is independent to within
+$0.003$, although the charges are not. The agreement is not exact: several entries differ from $6/\pi^2$ by many standard errors, and
+the result depends on the rounding at the level of $0.03$. The measured law is not Gaussian, so the theorems above do not apply to it,
+and nothing of the kind has been done in four dimensions.. Checks:
+\texttt{derivations/b3\_ch10\_coprime\_pairs.py}.
 
-Chapters~\ref{ch:cfp} to~\ref{ch:info} have used the clock as a time for every programme they met. Part~V makes this
-explicit: each approach to quantum gravity uses some time, often a field of dust. Chapter~11 compares them with the dark
-clock.
+% -----------------------------------------------------------------------------
+\section{From a fraction to an interval}\label{sec:flux-scale}
+
+To turn the arithmetic into the fraction $p$ of the table, four assumptions are needed.
+
+\begin{hypothesis}[primitive creation$^\dag$]\label{hyp:flux-primitive}
+(a) Spacetime is divided into cells that carry well-defined integer pairs of degrees. (b) A cell of size $w$ whose pair is coprime
+creates $w$ units of three-volume, and a cell whose pair is not coprime creates none. (c) The sizes follow a law with equidistributed
+residues, with a splitting law for which the limit $6/\pi^2$ holds. (d) Along a clock worldline creation is attempted at the cadence
+$1/\tau_q$, each attempt succeeds independently with the probability $p$ given by the volume fraction, and the interval $\tau_*$ is
+the mean time between successes.
+\end{hypothesis}
+
+\noindent
+Each item is a choice. Item~(a) requires boundary conditions that have not been constructed (Chapter~\ref{ch:quanta}). Item~(b)
+selects the third of the three quantities above: if a coprime cell created a single unit the rate would be at most $1/N$, and if the
+rule acted on cells of one unit every cell would be coprime and $p = 1$. Item~(c) excludes, for instance, sizes of fixed parity.
+Item~(d) is what converts a fraction of four-volume into a waiting time, and the direction of the effect depends on it. Independent
+trials at the cadence $1/\tau_q$ with success probability $p$ have a mean interval $\tau_q/p$, longer than $\tau_q$. If one instead
+filtered the crossings of a fixed window $\tau_q$ by the factor $p$, the count would decrease, from $(6/\pi^2)\,S_{\rm BH}$ to
+$(6/\pi^2)^2S_{\rm BH}\simeq0.37\,S_{\rm BH}$.
+
+Under the two hypotheses, with $\sigma = 1$, $\ell = \ell_P$ and $v_q = 4\pi^2/3$, one obtains $\tau_* = \tau_q\,\pi^2/6$, and the
+count on every cut is $A/4\ell_P^2$ in the limit of large mean size. With $v_q = 2\pi^2$ the required fraction is $0.270$, which the
+arithmetic does not produce.
+
+\begin{keyresult}
+\textbf{Where the question of the $1/4$ stands$^\dag$.} The clock carries across every null surface a volume equal to the area per
+unit of its time. If volume comes in units, the area law on all horizons is one relation, $\sigma\tau_* = v_q\ell^3/4c\,\ell_P^2$.
+The arithmetic of coprime pairs gives $6/\pi^2$ for a well-defined class of laws, which is the fraction required for one of the two
+normalisations of the unit and for $\ell = \ell_P$. That agreement is a compatibility between the constants of a model under stated
+assumptions. It is not a derivation of the coefficient $1/4$.
+\end{keyresult}
+
+% -----------------------------------------------------------------------------
+\section{Relation to earlier work}\label{sec:flux-history}
+
+\paragraph{Counting on horizons.} Padmanabhan's holographic equipartition counts surface degrees of freedom on horizons and relates
+the expansion to their departure from equipartition~\cite{Padmanabhan2012}. In causal set theory, Dou and Sorkin counted the links
+that cross a black hole horizon and found, in a two-dimensional reduction, an expected number $\pi^2/6$, the same for a black hole
+in equilibrium and for one formed by a collapsing shell~\cite{DouSorkin2003}. Their number comes from Poisson integrals of a random
+sprinkling, and the one of the table depends on a normalisation; we regard the resemblance as an analogy between two countings of
+elementary objects across a null surface.
+
+\paragraph{Chronons.} The idea of a smallest interval of time is old. Lévi proposed in 1927 a ``chronon'' as the unit of a
+discontinuous time~\cite{Levi1927}. Caldirola introduced one for the classical electron~\cite{Caldirola1956}, of value
+$2r_e/3c\simeq6.3\times10^{-24}$~s, of the order of the time light takes to cross the classical electron radius, and Farias and
+Recami extended it to quantum mechanics~\cite{FariasRecami1997}. These are properties of the electron and have no relation to
+horizons. The interval $\tau_*$ is not a minimal time of this kind: it is the constant fixed by~\eqref{eq:flux-taustar}, and nothing in
+this chapter shows that clock time is discrete.
+
+% -----------------------------------------------------------------------------
+\section{What is proved, assumed and open}\label{sec:flux-notdone}
+
+\headedtable{}{%
+\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.16\textwidth}p{0.72\textwidth}@{}}
+\toprule
+\textbf{Proved} & the flux identity on smooth null hypersurfaces, with the factor $v$ for surfaces that are not null; the static
+and Kerr--Newman examples; the fractions of coprime cells for Poisson sizes, with their dependence on parity.\\
+\textbf{Assumed} & a uniform density of units carried by the clock, with its source; the counting hypothesis; the four items of
+primitive creation.\\
+\textbf{Open} & the value of $v_q$ ($4\pi^2/3$ or $2\pi^2$) and of $\ell/\ell_P$; integer degrees for cells with a boundary; the
+origin of the source; a dynamics that would fix $\sigma$, $\tau_*$ and the creation process without using $G$.\\
+\bottomrule
+\end{tabular}}
+
+\noindent
+The model can fail in definite ways. If the normalisation of the three-dimensional unit is $2\pi^2$, the coincidence with $\zeta(2)$
+is absent and the arithmetic does not give the required fraction. If the spectral action fixes the length at a value other than
+those of the table, neither way of satisfying $p\,v_q^2 = 4v_4$ survives. If no operator of the construction distinguishes pairs of
+degrees that share a volume form, the second hypothesis has no geometric basis. If the sizes of the cells do not fluctuate, or
+fluctuate with a preferred parity, or if a coprime cell creates one unit instead of $w$, the fraction $6/\pi^2$ is not obtained.
+Finally, the coarse-grained density ignores the discreteness of the slices at the scale $\ell$; corrections of relative order
+$\ell^2/A$ are expected and would compete with the logarithmic corrections to the entropy.
+
+% -----------------------------------------------------------------------------
+\section{Where this leads}\label{sec:flux-next}
+
+The clock relates the area of every horizon to a flux of its own volume, and leaves the coefficient to a relation it cannot yet
+supply. It also sets the stage on which the information of a horizon is processed. Chapter~\ref{ch:info} turns to the information
+problem in the clock's slicing.
 
 \headedtable{\section*{Summary}}{%
 \renewcommand{\arraystretch}{1.2}
 \begin{tabular}{@{}lp{0.62\textwidth}@{}}
 \toprule
-\textbf{Established} & Hawking radiation and the Page curve; the entropy factors $4/3$ and $1.4847$; nice slices;
-firewalls; islands; tunnelling in Painlev\'e coordinates and its correlations; remnants and large interiors.\\
-\textbf{New$^\dag$} & the clock's slices are those of Parikh and Wilczek; with a limiting curvature the clock gives a
-remnant core of volume $A_0/\theta_{\max}$; purity requires $\theta_{\max}\le 4c/\beta\ell_P$, $2.7\,c/\ell_P$
-for thermal radiation.\\
-\textbf{Not decided} & islands or remnant; the clock is a frame for the problem, not a carrier of information.\\
+\textbf{Established} & the volume element on light cones; the river picture of horizons; Doran's form of Kerr; the density
+$6/\pi^2$ of coprime pairs; Hopf's degree theorem; Moser's theorem.\\
+\textbf{Series} & the volume flux of a unit-gradient clock through a smooth null surface equals the area of the cut per unit clock
+time, for every clock; explicit for static and Kerr--Newman horizons; coprime fractions for Poisson sizes, by
+parity~\cite{HertaultFlux}; correlated charges with independent divisibility in two dimensions~\cite{HertaultPairs}.\\
+\textbf{Hypotheses$^\dag$} & the entropy of a cut is $\sigma\tau_*$ times the rate of crossing, which gives the area law for
+$\tau_* = v_q\ell^3/4c\,\ell_P^2$ and does not derive the $1/4$; primitive creation, which would supply $\tau_*$ for
+$v_q = 4\pi^2/3$ and $\ell = \ell_P$, and not for $v_q = 2\pi^2$.\\
+\textbf{Open} & the normalisation of the unit, the length, integers for cells, and any dynamics for the creation of units.\\
 \bottomrule
 \end{tabular}}

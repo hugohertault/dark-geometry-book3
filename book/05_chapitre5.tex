@@ -1,9 +1,9 @@
 % =============================================================================
 % Dark Geometry — Book III — Quantum Geometry
 % Chapter 5: Measures on Lambda and the Observer
+% (c) Hugo Hertault 2026, MIT License
 % Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
-% Checks: derivations/b3_ch5_diamond_measure.py (all pass); earlier project run:
-% continuum-lambda/lambda-quantique/observateurs.py.
+% Checks: derivations/b3_ch5_diamond_measure.py, derivations/b3_ch5_negative_lambda.py.
 % =============================================================================
 
 \chapter{Measures on \texorpdfstring{$\Lambda$}{Lambda} and the Observer}\label{ch:measures}
@@ -22,15 +22,16 @@ selection. If $\Lambda$ is a momentum conjugate to the four-volume, as in Chapte
 and~\ref{ch:quanta}, a quantum state of the universe assigns it a distribution, and the value we see
 is the one that observers typically see. This chapter computes what that means when observers are
 counted in the time of the clock, and asks in which region they should be counted. The answer
-depends on the region. For a positive $\Lambda$, the region singled out by the trace law is the one that
+depends on the region. For a positive $\Lambda$, the region singled out by the series, the Hubble diamond, is the one that
 makes both the value of $\Lambda$ and the coincidence typical; once negative values are allowed, it fails
 like the other local measures.
 
 \begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
   title={\bfseries Status of this chapter}]
-Sections~\ref{sec:m-quantum} and~\ref{sec:m-weinberg} review published results and an earlier
-computation of this project. The comparison of three observer regions, with the Hubble sphere of the
-trace law as the third (Section~\ref{sec:m-region}), and the extension to both signs of $\Lambda$ (Section~\ref{sec:m-negative}) are new$^\dag$; they are
+Sections~\ref{sec:m-quantum} and~\ref{sec:m-weinberg} review published results and a
+computation of the series~\cite{HertaultClock}. The comparison of three observer regions, with the Hubble sphere
+as the third (Section~\ref{sec:m-region}), and the extension to both signs of $\Lambda$
+(Section~\ref{sec:m-negative}) are results of this book$^\dag$; they are
 statistical statements under an assumed measure, not derivations. Checks:
 \texttt{derivations/b3\_ch5\_diamond\_measure.py} and \texttt{b3\_ch5\_negative\_lambda.py}.
 \end{tcolorbox}
@@ -45,7 +46,7 @@ no-boundary sign peaks at $\Lambda\to0^+$; this is the old argument that the cos
 universe with $\Lambda = 0$ also contains galaxies, the observed value has probability
 $\sim e^{-10^{122}}$. The tunnelling sign pushes $\Lambda$ upwards until galaxies stop forming, to
 values $\sim10^{74}$ times the observed one. Both are excluded by an astronomical margin, a conclusion
-reached in this project and standard in the literature.
+that is standard in the literature.
 
 The clock changes this only through the two readings of Chapter~\ref{ch:cfp}. If its dust is
 primordial, there is no Euclidean region and no such weight. If the universe began in a no-boundary
@@ -60,7 +61,7 @@ distribution is flat across the anthropic window, whose width is $\sim10^{-122}$
 \section{Weinberg's argument, in clock time}\label{sec:m-weinberg}
 
 Weinberg's argument takes the flat prior and counts galaxies~\cite{Weinberg1987,MSW1998}: a large
-$\Lambda$ stops the growth of structure before galaxies form. The computation of this project varies
+$\Lambda$ stops the growth of structure before galaxies form. The computation varies
 $\rho_\Lambda = s\,\rho_{\Lambda,\rm obs}$ at fixed matter density and primordial spectrum, forms
 haloes above a mass threshold with the Press--Schechter formula~\cite{PressSchechter1974}, lets
 observers appear after a delay, and counts them uniformly in the proper time of the clock, which is the
@@ -69,8 +70,8 @@ ordinary cosmic time along the dust. The results:
 \item the distribution of $\rho_\Lambda$ has its median at $13$ to $31$ times the observed value, and
   $P(\rho_\Lambda<\rho_{\Lambda,\rm obs}) = 4$ to $8\%$; the $10^{122}$ of the dynamical problem has
   become a factor of ten;
-\item a typical observer sees $\Omega_\Lambda\gtrsim0.95$; our $0.69$ is reached in $3$ to $14\%$ of
-  cases, depending on the window of observation.
+\item a typical observer sees $\Omega_\Lambda\gtrsim0.95$; our $0.69$ lies at the $3$ to $14\%$ quantile,
+  depending on the mass threshold and the window of observation.
 \end{itemize}
 This is Weinberg's success, and its known weakness: the value of $\Lambda$ is roughly right, the
 coincidence is not, and the clock adds only the identification of the counting time.
@@ -82,9 +83,9 @@ The count above weights each universe by the number of galaxies per comoving vol
 universe this choice is not innocent, and the measure problem of cosmology is precisely the choice of
 the region in which observers are counted. Two choices of the literature are local: the causal diamond
 of a worldline, weighted by the entropy produced in it~\cite{BHKP2007}, and the related cutoffs at the
-causal patch or the apparent horizon~\cite{BFLR2011}. This series has its own local region: the trace
-law is a statement about the \emph{Hubble diamond}, the diamond of a clock worldline whose size is the
-Hubble radius. It is natural to ask what happens when observers are counted there.
+causal patch or the apparent horizon~\cite{BFLR2011}. This series has its own local region: the \emph{Hubble diamond}, the diamond of a clock worldline whose
+size is the Hubble radius, on which Book~I evaluates the trace ratio. It is natural to ask what happens when
+observers are counted there.
 
 The script uses the same structure formation and the same delay, and weights the production of
 observers at clock time $t$ by the comoving volume of three regions: a fixed comoving volume
@@ -101,21 +102,22 @@ median $s$ & $P(\Omega_\Lambda^{\rm seen}<0.69)$\\
 \midrule
 Comoving volume (Weinberg) & $0.04$--$0.08$ & $13$--$31$ & $0.10$--$0.14$\\
 Causal diamond & $0.67$--$0.77$ & $0.3$--$0.5$ & $0.90$--$0.91$\\
-Hubble sphere (trace law) & $0.43$--$0.55$ & $0.8$--$1.4$ & $0.73$--$0.75$\\
+Hubble sphere & $0.43$--$0.55$ & $0.8$--$1.4$ & $0.73$--$0.75$\\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \noindent
 The two values in each cell are for halo thresholds $M_{\rm th} = 10^{11}$ and $10^{12}M_\odot/h$.
-Read in standard deviations: with the comoving count the observed $\Lambda$ is $1.4$ to $1.8\sigma$
-below the median and the observed $\Omega_\Lambda$ is $1.1$ to $1.3\sigma$ low; with the causal diamond
-the value of $\Lambda$ is typical but $\Omega_\Lambda$ is $1.3\sigma$ high, since the diamond favours
-observers before vacuum domination; with the Hubble sphere both are within $0.7\sigma$ of the median. A
+The columns are quantiles: a value near one half is typical. With the comoving count the observed $\Lambda$
+lies at the $4$ to $8\%$ quantile and the observed $\Omega_\Lambda$ at the $10$ to $14\%$ quantile. With the
+causal diamond the value of $\Lambda$ is typical but $\Omega_\Lambda$ lies at the $90\%$ quantile, since the
+diamond favours observers before vacuum domination. With the Hubble sphere both lie between the $43\%$ and the
+$75\%$ quantiles. A
 delay of $0$ or $5$~Gyr instead of $3$ moves the Hubble-sphere numbers to $0.39$--$0.66$ and $0.73$--$0.81$.
 
 \begin{keyresult}
-\textbf{The trace-law diamond as the region of observation$^\dag$.} With a flat prior on $\Lambda>0$,
+\textbf{The Hubble diamond as the region of observation$^\dag$.} With a flat prior on $\Lambda>0$,
 observers counted in clock time inside the Hubble sphere of their worldline find the observed $\Lambda$
 at the median of its distribution and the observed $\Omega_\Lambda = 0.69$ at the $75$th percentile.
 Neither the comoving count nor the causal diamond achieves both.
@@ -145,7 +147,7 @@ $\Lambda<0$; for $\Lambda>0$ it reproduces the numbers above ($0.08$, $0.77$, $0
 \midrule
 Comoving volume (Weinberg) & $66\%$\\
 Causal diamond & $95\%$\\
-Hubble sphere (trace law) & $98\%$\\
+Hubble sphere & $98\%$\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -154,11 +156,11 @@ Hubble sphere (trace law) & $98\%$\\
 The danger is real, and it is worst for the region that did best above. A universe with $\Lambda<0$
 recollapses; near its turnaround the expansion stops, the Hubble sphere and the diamond are as large as
 the causal past allows, and structure keeps forming until the crunch. With both signs allowed, the
-Hubble-sphere count predicts a negative $\Lambda$ for $98\%$ of observers, and our positive value is a
-$2\sigma$ outlier, worse than with Weinberg's count.
+Hubble-sphere count predicts a negative $\Lambda$ for $98\%$ of observers, and our positive value lies at the
+$2\%$ quantile, worse than with Weinberg's count.
 
 \begin{keyresult}
-\textbf{Verdict on the trace-law diamond as a measure$^\dag$.} Restricted to $\Lambda>0$, it makes both
+\textbf{Verdict on the Hubble diamond as a measure$^\dag$.} Restricted to $\Lambda>0$, it makes both
 the value of $\Lambda$ and the coincidence typical. With a flat prior over both signs it fails, as the
 causal diamond does, because it favours recollapsing universes. It becomes a candidate only if something
 excludes $\Lambda<0$ or the contracting phase.
@@ -166,16 +168,16 @@ excludes $\Lambda<0$ or the contracting phase.
 
 \noindent
 Whether the series excludes them is an open question that we flag without answering: the restricted
-second law of Book~I, $dI_{\rm clock}/dt\ge0$, is a statement about the expanding clock, and it is not
-known whether it can hold through a recollapse.
+monotonicity conjecture of Book~I, $d\mathcal I_{\rm clock}/dt\ge0$, is a statement about the expanding clock,
+and it is not known whether it can hold through a recollapse.
 
 % -----------------------------------------------------------------------------
 \section{What this does not do}\label{sec:m-limits}
 
 \begin{itemize}
-\item \textbf{The measure is assumed.} That observers should be counted in the trace-law diamond is a
-  conjecture motivated by the series, not a consequence of it. It turns the trace law from a law about
-  one diamond into a statement about where physics is local.
+\item \textbf{The measure is assumed.} That observers should be counted in the Hubble diamond is a
+  conjecture motivated by the series, not a consequence of it. The trace identity of Book~I holds for a
+  comoving ball of any size; the Hubble radius is a choice.
 \item \textbf{Crude astrophysics.} Press--Schechter with a fixed collapse threshold, a fixed delay, the
   rate of collapse as a proxy for entropy production, and only $\Lambda$ varied; the amplitude of
   primordial fluctuations is held fixed.
@@ -186,8 +188,8 @@ known whether it can hold through a recollapse.
 % -----------------------------------------------------------------------------
 \section{Where this leads}\label{sec:m-next}
 
-The Hubble diamond has appeared twice: as the place where the trace law holds, and as the region in which
-observers are best counted. Part~III turns to the diamond itself, and to the idea that spacetime is built
+The Hubble diamond has appeared twice: as the diamond on which the trace ratio takes the form
+$(1-3w_{\rm tot})/10$, and as the region in which observers with $\Lambda>0$ are best counted. Part~III turns to the diamond itself, and to the idea that spacetime is built
 from entanglement: tensor networks, the de Sitter horizon and its algebra of observables, and the bounds that
 tie vacuum energy to the size of the region.
 
@@ -198,12 +200,12 @@ tie vacuum energy to the size of the region.
 \textbf{Established} & the no-boundary and tunnelling weights on $\Lambda$ and their failure; the
 flat prior for a conjugate momentum; Weinberg's anthropic bound; causal-diamond and apparent-horizon
 measures.\\
-\textbf{Project} & Weinberg's count in clock time: $\Lambda$ right to a factor $\sim10$, the coincidence
-at $1$--$2\sigma$.\\
-\textbf{New$^\dag$} & for $\Lambda>0$, counting in the Hubble sphere, the diamond of the trace law,
-makes both $\Lambda$ and $\Omega_\Lambda$ typical (within $0.7\sigma$); with both signs, $98\%$ of its
+\textbf{Series} & Weinberg's count in clock time: $\Lambda$ right to a factor $\sim10$, the observed
+$\Omega_\Lambda$ at the $3$ to $14\%$ quantile.\\
+\textbf{This book$^\dag$} & for $\Lambda>0$, counting in the Hubble sphere
+makes both $\Lambda$ and $\Omega_\Lambda$ typical (quantiles between $43$ and $75\%$); with both signs, $98\%$ of its
 observers see $\Lambda<0$ (Weinberg's count: $66\%$), so it fails unless recollapse is excluded.\\
-\textbf{Open} & whether the second law of the clock excludes recollapse; a justification of the region
+\textbf{Open} & whether the monotonicity conjecture excludes recollapse; a justification of the region
 from the dynamics.\\
 \bottomrule
 \end{tabular}}

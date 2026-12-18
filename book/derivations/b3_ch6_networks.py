@@ -1,4 +1,5 @@
-# Book 3, ch.6: tensor networks. (1) Page: random states saturate the maximal entropy, I -> 1.
+# Dark Geometry, Book III, Chapter 6. (c) Hugo Hertault 2026, MIT License.
+# Tensor networks. (1) Page: random states saturate the maximal entropy, I -> 1.
 # (2) 1D binary MERA of a CFT: I = S/S_max = c ln2/(6 ln chi), no universal 2/3.
 # (3) de Sitter MERA growth: new sites per site per unit time = d H (the creation rate of Ch.3).
 import numpy as np, math

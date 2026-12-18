@@ -1,4 +1,5 @@
-# Book 3, ch.2 follow-up: the time equation of the clock and Lambda as an eigenvalue.
+# Dark Geometry, Book III, Chapter 2. (c) Hugo Hertault 2026, MIT License.
+# the time equation of the clock and Lambda as an eigenvalue.
 import math, sympy as sp
 ok=lambda c,m: print(('PASS ' if c else 'FAIL ')+m)
 hbar=1.054571817e-34; c=2.99792458e8; G=6.67430e-11; Mpc=3.0857e22

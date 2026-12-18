@@ -3,4 +3,4 @@
 *.out
 *.toc
 __pycache__/
-derivations/data/
+book/derivations/data/

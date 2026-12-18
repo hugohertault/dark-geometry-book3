@@ -1,4 +1,5 @@
-# Book 3, ch.12: spectral dimension with a preferred foliation, the clock ball's scaling, and stability arguments for D=3.
+# Dark Geometry, Book III, Chapter 13. (c) Hugo Hertault 2026, MIT License.
+# Spectral dimension with a preferred foliation, the clock ball's scaling, and stability arguments for D=3.
 import math, numpy as np
 from scipy.integrate import quad
 ok=lambda c,m: print(('PASS ' if c else 'FAIL ')+m)

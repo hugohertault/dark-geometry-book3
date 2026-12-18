@@ -1,4 +1,5 @@
-# Book 3, ch.9: the dark clock inside a Schwarzschild black hole.
+# Dark Geometry, Book III, Chapter 9. (c) Hugo Hertault 2026, MIT License.
+# The dark clock inside a Schwarzschild black hole.
 import sympy as sp, math, numpy as np
 from scipy.integrate import quad
 ok=lambda c,m: print(('PASS ' if c else 'FAIL ')+m)

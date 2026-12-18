@@ -1,9 +1,10 @@
 % =============================================================================
 % Dark Geometry — Book III — Quantum Geometry
 % Chapter 1: The Conformal Factor Problem
+% (c) Hugo Hertault 2026, MIT License
 % Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
 % Conventions: signature (-,+,+,+), kappa = 8 pi G, hbar = c = 1 unless stated.
-% Checks: derivations/b3_ch1_noboundary_dust.py (all pass).
+% Checks: derivations/b3_ch1_noboundary_dust.py.
 % =============================================================================
 
 \chapter{The Conformal Factor Problem}\label{ch:cfp}
@@ -22,7 +23,7 @@ the Euclidean path integral this one variable makes the action unbounded below, 
 remedies proposed over forty years have shaped the main programmes: the rotation of a
 contour, a careful measure, a proper-time gauge, and finally the Lorentzian path integral.
 This book is about the dark clock, the constrained conformal mode of Books~0 to~II, so it
-starts here.
+starts with that variable.
 
 Book~I has already given the short answer to the question most often asked: constraining
 the conformal mode does not make gravity finite, because the divergences belong to the
@@ -36,7 +37,7 @@ and the tunnelling wave functions. The clock turns out to have a precise say in 
 Sections~\ref{sec:cfp-sign} and~\ref{sec:cfp-remedies} review published results. The
 Euclidean reading of the clock as a distance function (Section~\ref{sec:cfp-euclid}) is
 elementary. The minisuperspace results of Section~\ref{sec:cfp-mini} are, to our
-knowledge, new$^\dag$: a clock with any positive energy removes the smooth no-boundary
+knowledge, results of this book$^\dag$: a clock with any positive energy removes the smooth no-boundary
 cap; the semiclassical weight depends on the energy of the clock through its Euclidean
 clock time; and a universe with a cosmological amount of clock dust never passes through
 a Euclidean region. They are checked in \texttt{derivations/b3\_ch1\_noboundary\_dust.py}.
@@ -299,7 +300,7 @@ second one is the one that Book~I found consistent with the isocurvature bounds.
   Perturbations, and the stability question raised by Feldbrugge, Lehners and Turok, are not
   treated here.
 \item \textbf{No measure on $\Lambda$.} The cosmological constant is held fixed. What the clock
-  changes in the measures on $\Lambda$ is the subject of Chapter~5.
+  changes in the measures on $\Lambda$ is the subject of Chapter~\ref{ch:measures}.
 \item \textbf{No ultraviolet.} Nothing here touches the divergences of gravity, which belong to
   the graviton (Book~I).
 \end{itemize}
@@ -309,9 +310,9 @@ second one is the one that Book~I found consistent with the isocurvature bounds.
 
 The clock entered this chapter as a dust of energy $\mathcal C$ conjugate to a time. The
 cosmological constant has exactly the same structure in unimodular gravity, where it is
-conjugate to the four-volume. Chapter~2 puts the two side by side: the clock is to the energy of
+conjugate to the four-volume. Chapter~\ref{ch:unimod} puts the two side by side: the clock is to the energy of
 dust what unimodular time is to the vacuum energy, and the question is whether one field can be
-both. Chapter~3 asks whether the constraint itself has a quantum origin, in the quantisation of
+both. Chapter~\ref{ch:quanta} asks whether the constraint itself has a quantum origin, in the quantisation of
 volume.
 
 \headedtable{\section*{Summary}}{%
@@ -323,7 +324,7 @@ measure, the proper-time cure of Dasgupta and Loll; the Lorentzian path integral
 unresolved sign of the semiclassical exponent.\\
 \textbf{Elementary} & the Euclidean clock obeys the eikonal equation; the clock gauge is the
 proper-time gauge.\\
-\textbf{New$^\dag$} & no smooth no-boundary cap with a clock of positive energy; the barrier
+\textbf{This book$^\dag$} & no smooth no-boundary cap with a clock of positive energy; the barrier
 exponent $B(\mathcal C) = 12\pi^2/\kappa\Lambda - \pi\ell\mathcal C/2 + o(\mathcal C)$, whose slope
 is the Euclidean clock time; no Euclidean region for a cosmological amount of clock dust; the
 two readings for the origin of the dust.\\

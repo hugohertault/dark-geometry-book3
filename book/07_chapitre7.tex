@@ -1,8 +1,9 @@
 % =============================================================================
 % Dark Geometry — Book III — Quantum Geometry
 % Chapter 7: De Sitter Space, Observers and Clocks
+% (c) Hugo Hertault 2026, MIT License
 % Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
-% Checks: derivations/b3_ch7_desitter_clock.py (all pass).
+% Checks: derivations/b3_ch7_desitter_clock.py, derivations/b3_ch7_factor_two.py.
 % =============================================================================
 
 \chapter{De Sitter Space, Observers and Clocks}\label{ch:ds}
@@ -29,9 +30,9 @@ whether the dark clock of this series can be that observer.
 Section~\ref{sec:ds-review} reviews published work. The identification of the dark clock with the
 observer of the static patch (Section~\ref{sec:ds-clock}), the reading of the no-boundary weight of
 Chapter~\ref{ch:cfp} as a thermal weight (Section~\ref{sec:ds-temp}) and the entropy deficit of the
-clock dust (Section~\ref{sec:ds-deficit}) are new$^\dag$. Section~\ref{sec:ds-tension} records a tension
-between this framework and reading~A of the trace law. Checks:
-\texttt{derivations/b3\_ch7\_desitter\_clock.py}.
+clock dust (Section~\ref{sec:ds-deficit}) are results of this book$^\dag$. Section~\ref{sec:ds-tension} compares this
+framework with the two readings of the stationarity principle (Book~II) and with the Smarr relation of the static
+patch (Book~I). Checks: \texttt{derivations/b3\_ch7\_desitter\_clock.py} and \texttt{b3\_ch7\_factor\_two.py}.
 \end{tcolorbox}
 
 % -----------------------------------------------------------------------------
@@ -76,9 +77,9 @@ Penington~\cite{ChenPenington2024} replaced the abstract observer by physical cl
 rolling inflaton, or an evaporating black hole, serves as a clock whose energy is not bounded below,
 and the algebra becomes type~II$_\infty$.
 
-The lesson for this book is direct. The entropy of a cosmological horizon, which Books~I and~II
-used through the trace law, is defined in this framework only relative to a clock, and the clock must
-have positive energy for de Sitter space to have a maximal-entropy state.
+The lesson for this book is direct. The entropy of a cosmological horizon, to which Books~I and~II
+compare the weighted energy of a causal diamond, is defined in this framework only relative to a clock, and
+the clock must have positive energy for de Sitter space to have a maximal-entropy state.
 
 % -----------------------------------------------------------------------------
 \section{The dark clock as the observer}\label{sec:ds-clock}
@@ -86,7 +87,7 @@ have positive energy for de Sitter space to have a maximal-entropy state.
 The dark clock of this series is a field $\varphi$ obeying the constraint
 $g^{\mu\nu}\partial_\mu\varphi\partial_\nu\varphi = -1$. Its gradient defines a congruence of
 geodesics, each of which measures proper time by the value of $\varphi$, and its energy is that of
-pressureless dust with density $\varepsilon$ (Book~I). In a de Sitter background the congruence is the
+pressureless dust with density $\varepsilon$ (Book~0). In a de Sitter background the congruence is the
 family of comoving observers, and the worldline at the centre of any static patch is one of its
 members.
 
@@ -100,7 +101,7 @@ type~II$_1$, with a maximal-entropy state.
 Three remarks qualify the statement.
 \begin{enumerate}
 \item \emph{Positivity is an assumption.} In mimetic gravity the dust density is an integration
-  constant, $\varepsilon a^3 = C$, and nothing in the classical action forbids $C<0$. Book~I chose
+  constant, $\varepsilon a^3 = C$, and nothing in the classical action forbids $C<0$. The series takes
   $C\ge0$ because it reproduces cold dark matter. The present result says what that choice buys in
   quantum gravity: it is precisely the condition that gives de Sitter space a maximal-entropy
   state. A negative $C$ would make the algebra type~II$_\infty$, like the inflaton clock of Chen and
@@ -110,16 +111,15 @@ Three remarks qualify the statement.
   is the structure that a description of many patches needs, and that the single-observer construction
   lacks; whether the algebras of overlapping patches glue consistently with a common clock is not
   addressed here.
-\item \emph{The clock is not quantised.} Book~II argued that the dark clock carries no quanta of its
+\item \emph{The clock is not quantised.} Book~I argued that the dark clock carries no quanta of its
   own: it is a constraint on the conformal mode, not a field with excitations. CLPW treat the
   observer's energy as a quantum variable. The proposition uses only the spectrum condition, which
-  the classical dust respects; a quantum description of $q$ consistent with Book~II would treat it
-  as the conjugate of $\varphi$, as in Chapter~\ref{ch:unimod}, where the conjugate of the clock
-  is the cosmological constant.
+  the classical dust respects; a quantum description of $q$ consistent with Book~I would treat it
+  as the conjugate of $\varphi$, as in the time equation of Chapter~\ref{ch:unimod}.
 \end{enumerate}
 
-The last remark connects with Chapter~\ref{ch:unimod}. There, the clock and unimodular time are
-conjugate to $\Lambda$; here, the observer's time is conjugate to $q$. The constraint
+The last remark connects with Chapter~\ref{ch:unimod}. There, the time of the clock is conjugate to the
+energy of its dust and unimodular time to $\Lambda$; here, the observer's time is conjugate to $q$. The constraint
 $H + q = 0$ of CLPW is the de Sitter version of the statement that the energy of the clock and that of
 the patch are traded against each other.
 
@@ -197,29 +197,61 @@ Today $\rho_{\rm dust}/\rho_\Lambda = 0.38$, so the first-order formula is only 
 is far from its maximal-entropy state. As the dust dilutes as $a^{-3}$ and leaves the patch across the
 horizon, the deficit decreases and the generalised entropy rises towards $S_{\rm dS}$. In this language
 the approach to de Sitter space is the approach of the clock's patch to the maximal-entropy state of
-type~II$_1$, and the generalised second law of the horizon is respected along the way. This is the
-algebraic counterpart of the restricted second law of Book~I, $dI_{\rm clock}/dt\ge0$, though the two
-quantities are not the same: one is an entropy deficit relative to the empty patch, the other a trace
-ratio on the Hubble diamond.
+type~II$_1$, and the generalised second law of the horizon is respected along the way. The monotonicity
+conjecture of Book~I, $d\mathcal I_{\rm clock}/dt\ge0$, points in the same direction, but the two
+statements are different: one is a theorem about an entropy deficit relative to the empty patch, the
+other a conjecture about a trace ratio on the Hubble diamond.
 
 % -----------------------------------------------------------------------------
-\section{A tension with reading A}\label{sec:ds-tension}
+\section{The trace ratio and the maximal-entropy state}\label{sec:ds-tension}
 
-Book~II distinguished two readings of the trace law. In reading~A the trace ratio of the Hubble diamond
-is $I=(1-3w_{\rm tot})/10$; in de Sitter space, $w_{\rm tot}=-1$, it is $I=2/5$. In reading~B the
-ultraviolet ratio is one, $I_{\rm UV}=1$.
+Book~I proves an identity. Along the flow of a comoving ball, the ratio of the variations of its weighted
+energy and of its horizon entropy $A/4G$ is fixed by the trace of the stress-energy:
+$\mathcal I = R\ell^2/30$ in four dimensions, on the flat slices of the clock. On the Hubble diamond this is
+$\mathcal I = (1-3w_{\rm tot})/10$, and in de Sitter space, for the ball that reaches the horizon, it is
+$2/5$. The identity is a theorem and involves no entanglement entropy. The stationarity principle$^\dag$ of
+Book~I is the conjecture that this ratio is the entanglement coefficient of the diamond,
+$I = S_{\rm ent}/S_{\rm BH}$. Book~II distinguished two readings of it. In reading~A the principle holds on the
+Hubble diamond and the coefficient follows the expansion, $I = (1-3w_{\rm tot})/10$. In reading~B the coefficient
+is a constant fixed in the ultraviolet, $I_{\rm UV} = 1$ for induced gravity, and the principle selects a size.
 
-In the CLPW framework, empty de Sitter space with a positive-energy clock is the state of maximal entropy.
-If the trace ratio measures the entropy of the diamond relative to its maximum, then de Sitter space
-should have $I=1$, which is reading~B, and reading~A's value of $2/5$ is in conflict with it.
-The conflict can be avoided only if $I$ in reading~A is not a ratio of generalised entropies but a ratio
-of a different kind, for instance of entanglement across the diamond in a fixed normalisation that is
-not saturated by the vacuum. Book~I did not specify this, and the present framework forces the choice.
+The algebra of the static patch bears on the choice. In the CLPW framework, empty de Sitter space with a
+positive-energy clock is the state of maximal entropy, and the entropy of the patch is the whole generalised
+entropy, $A/4G\hbar$ plus the entropy of the fields. If the entanglement coefficient compares the entropy of the
+horizon with $A/4G$, the de Sitter horizon has $I = 1$. This is the value of reading~B. Reading~A would give the
+same horizon the coefficient $2/5$, and in a state that is already the maximum there is nothing left to account
+for the missing three fifths.
+
+The identity itself is not in conflict with anything: $\mathcal I = 2/5$ is a statement about two variations on
+the flat slicing. What the algebra contradicts is the reading of that number as a fraction of entropy. Book~I had
+already shown that the number depends on the family of diamonds. Along the closed slicing the ratio is $2$ on
+the horizon and reaches one at $0.956\,\ell$; for an edge displaced in the static patch it reaches one at
+$0.877\,\ell$ and diverges at the horizon. None of these families places the value one on the horizon.
+
+\paragraph{An exact realisation of the value one.} One relation does. On the maximal slice of the static patch,
+the Smarr formula for causal diamonds of Jacobson and Visser~\cite{JacobsonVisser2019} gives, for a ball of
+de Sitter space in four dimensions,
+\begin{equation}
+  K_\Lambda = \frac{A}{4G} - \frac{3\,kV}{8G},
+\end{equation}
+where $K_\Lambda$ is the weighted vacuum energy of the ball, $V$ the volume of the slice and $k$ the mean
+curvature of its edge (Book~I). On the horizon $k = 0$, and
+\begin{equation}
+  K_\Lambda = S_{\rm dS}
+\end{equation}
+exactly, for every $\Lambda$: the weighted vacuum energy of the static patch equals its Gibbons--Hawking entropy.
+The equality of the two numbers holds in four dimensions only$^\ast$; in $D$ dimensions the weighted energy is
+$(D-2)/2$ times the entropy. The relation is an identity between geometric quantities, and it involves no
+entanglement entropy. But it is the one exact statement of the series in which the horizon of de Sitter space
+carries a ratio equal to one, and it is made on the slice and for the patch that CLPW use. Reading~B thus has a
+geometric counterpart in de Sitter space that reading~A lacks.
 
 \begin{keyresult}
-\textbf{Verdict.} The algebra of the static patch favours reading~B of the trace law, or requires that
-reading~A's ratio be reinterpreted as something other than an entropy ratio. This is the first input
-from quantum gravity proper that discriminates between the two readings of Book~II.
+\textbf{Verdict$^\dag$.} The algebra of the static patch favours reading~B of the stationarity principle: the
+maximal-entropy state of de Sitter space has a saturated horizon, as in the Smarr relation $K_\Lambda = S_{\rm dS}$,
+and not a horizon filled to two fifths. Reading~A survives only if its coefficient is not a ratio of generalised
+entropies. The trace identity is untouched: it holds whatever the reading, and Books~0 to~II use it as a
+variable for the expansion history, not as an entropy.
 \end{keyresult}
 
 % -----------------------------------------------------------------------------
@@ -228,18 +260,20 @@ from quantum gravity proper that discriminates between the two readings of Book~
 \begin{itemize}
 \item The algebra of the dark clock is not constructed; Proposition~\ref{prop:ds-observer} uses only the
   spectrum condition of CLPW.
-\item The positivity of the dust is assumed (Book~I), not derived.
+\item The positivity of the dust is assumed, not derived.
 \item The gluing of algebras of different patches with a common clock is not studied.
 \item Proposition~\ref{prop:ds-tfd} is exact only for dust carried by the observers; the reduction of homogeneous
   dust to a patch is not computed.
 \item The first-order entropy deficit is not reliable when $\rho_{\rm dust}\sim\rho_\Lambda$.
+\item The Smarr relation is not derived from the algebra, nor the algebra's entropy from the weighted energy;
+  their agreement on the horizon is an observation.
 \end{itemize}
 
 % -----------------------------------------------------------------------------
 \section{Where this leads}\label{sec:ds-next}
 
 The static patch has a finite entropy, $10^{122.5}$, and the energy of the vacuum it contains is tied to its
-size. Chapter~8 asks whether that tie, in the form of the holographic bounds of Cohen, Kaplan and Nelson,
+size. Chapter~\ref{ch:holo} asks whether that tie, in the form of the holographic bounds of Cohen, Kaplan and Nelson,
 fixes the scale of the dark energy, and what the clock adds to the argument.
 
 \headedtable{\section*{Summary}}{%
@@ -249,9 +283,11 @@ fixes the scale of the dark energy, and what the clock adds to the argument.
 \textbf{Established} & Gibbons--Hawking temperature and entropy; the type~III problem; the CLPW
 crossed product; type~II$_1$ for positive observer energy, II$_\infty$ otherwise; clocks of Chen and
 Penington.\\
-\textbf{New$^\dag$} & the dark clock as the observer, with $\varepsilon\ge0$ as the spectrum condition;
+\textbf{This book$^\dag$} & the dark clock as the observer, with $\varepsilon\ge0$ as the spectrum condition;
 the equilibrium clock dust is $10^{-122.5}\rho_\Lambda$, in agreement with Chapter~\ref{ch:cfp}; the
-no-boundary weight is thermal at $2T_{\rm dS}$; $\Delta S/S_{\rm dS} = \rho_{\rm dust}/\rho_\Lambda$.\\
-\textbf{Tension} & CLPW's maximal-entropy de Sitter state favours reading~B over reading~A.\\
+no-boundary weight is the thermofield double of two static patches at $T_{\rm dS}$;
+$\Delta S/S_{\rm dS} = \rho_{\rm dust}/\rho_\Lambda$.\\
+\textbf{Verdict$^\dag$} & CLPW's maximal-entropy de Sitter state favours reading~B of the stationarity principle
+over reading~A; the Smarr relation $K_\Lambda = S_{\rm dS}$ is its exact geometric counterpart on the horizon.\\
 \bottomrule
 \end{tabular}}

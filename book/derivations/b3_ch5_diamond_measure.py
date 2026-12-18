@@ -1,6 +1,7 @@
-# Book 3, ch.5: measures on Lambda counted in clock time, with observers weighted by the entropy produced
+# Dark Geometry, Book III, Chapter 5. (c) Hugo Hertault 2026, MIT License.
+# Measures on Lambda counted in clock time, with observers weighted by the entropy produced
 # (a) in the causal diamond of a clock worldline (Bousso-Harnik-Kribs-Perez 2007, causal entropic principle),
-# (b) in the Hubble sphere, the diamond of the trace law.
+# (b) in the Hubble sphere, the diamond of the trace identity.
 # Reuses the Press-Schechter machinery of continuum-lambda/lambda-quantique/observateurs.py (flat prior, Lambda>0).
 import os as _os
 HERE=_os.path.dirname(_os.path.abspath(__file__))+'/'
@@ -74,5 +75,5 @@ json.dump(out,open(HERE+'b3_ch5_diamond_measure.json','w'),indent=1)
 typ=lambda P: 0.16<=P<=0.84
 for r in out:
     if r['weight']=='comoving': ok(not typ(r['P_OmL_lt_069']),'comoving count (Weinberg-type): Omega_L=0.69 atypical (P=%.2f)'%r['P_OmL_lt_069'])
-    if r['weight']=='hubble': ok(typ(r['P_s_lt_1']) and typ(r['P_OmL_lt_069']),'Hubble-sphere (trace-law diamond) weighting: Lambda and Omega_L both typical (P=%.2f, %.2f)'%(r['P_s_lt_1'],r['P_OmL_lt_069']))
+    if r['weight']=='hubble': ok(typ(r['P_s_lt_1']) and typ(r['P_OmL_lt_069']),'Hubble-sphere (Hubble diamond) weighting: Lambda and Omega_L both typical (P=%.2f, %.2f)'%(r['P_s_lt_1'],r['P_OmL_lt_069']))
     if r['weight']=='diamond': ok(typ(r['P_s_lt_1']),'causal diamond: Lambda typical (P=%.2f); Omega_L at P=%.2f'%(r['P_s_lt_1'],r['P_OmL_lt_069']))

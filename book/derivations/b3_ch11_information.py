@@ -1,4 +1,5 @@
-# Book 3, ch.10: the information problem in the slicing of the clock.
+# Dark Geometry, Book III, Chapter 11. (c) Hugo Hertault 2026, MIT License.
+# The information problem in the slicing of the clock.
 import math
 ok=lambda c,m: print(('PASS ' if c else 'FAIL ')+m)
 hbar=1.054571817e-34; c=2.99792458e8; G=6.67430e-11; Ms=1.98892e30; lP=1.616255e-35; yr=3.156e7

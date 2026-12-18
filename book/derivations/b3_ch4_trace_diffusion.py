@@ -1,7 +1,8 @@
-# Book 3, ch.4: can the trace law supply the late time scale that a Sorkin-type Lambda lacks?
+# Dark Geometry, Book III, Chapter 4. (c) Hugo Hertault 2026, MIT License.
+# Can the trace identity supply the late time scale that a Sorkin-type Lambda lacks?
 # Model: the clock dust feeds Lambda_eff (Ch.2: nonconservative unimodular = clock with potential),
 #   d rho_c/dlna = -3 rho_c - xi f rho_c/H ,  d rho_L/dlna = + xi f rho_c/H ,
-#   f = 1 - 3 w_tot (trace fraction; I = f/10 in the trace law), or f = 1 from a start a_i (Ch.4 model 3).
+#   f = 1 - 3 w_tot (trace fraction; I = f/10 in the trace identity), or f = 1 from a start a_i (Ch.4 model 3).
 # Lambda_0 = 0: ALL of Lambda is fed by the dust (the predictive version), or Lambda_0 free.
 # Data: DESI DR2 BAO + Pantheon+ (z>0.01) + Planck 2018 distance priors, likelihood of mode-conforme/test-sorkin-desi.
 # Needs likelihood/{like.py,model.py} and data/ (run fetch_data.sh). Run: python3 -I this.py

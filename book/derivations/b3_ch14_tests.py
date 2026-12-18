@@ -1,4 +1,5 @@
-# Book 3, ch.13: observational handles. Echo delays, GW speed, and a recap of the numerical verdicts of the book.
+# Dark Geometry, Book III, Chapter 14. (c) Hugo Hertault 2026, MIT License.
+# Observational handles. Echo delays, GW speed, and a recap of the numerical verdicts of the book.
 import os as _os
 HERE=_os.path.dirname(_os.path.abspath(__file__))+'/'
 LIK=_os.environ.get('B3_LIKE',HERE+'likelihood')

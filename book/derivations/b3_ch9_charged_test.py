@@ -1,4 +1,5 @@
-# Book 3: test of "no bit without a quantum" on Reissner-Nordstrom black holes (G=c=1, Planck units).
+# Dark Geometry, Book III, Chapter 9. (c) Hugo Hertault 2026, MIT License.
+# test of "no bit without a quantum" on Reissner-Nordstrom black holes (G=c=1, Planck units).
 # Clock = generalized Painleve-Gullstrand time (geodesics from rest at infinity, E=1): flat slices, u^r = -sqrt(2M/r - Q^2/r^2).
 # Stationary flow: comoving shell volume ~ r^2 |u^r|; theta = (1/r^2) d(r^2 u^r)/dr. Each shell stops where |theta| = theta_max.
 import mpmath as mp

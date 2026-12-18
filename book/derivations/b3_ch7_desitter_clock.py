@@ -1,4 +1,5 @@
-# Book 3, ch.7: the dark clock as the observer of the de Sitter static patch (CLPW 2022).
+# Dark Geometry, Book III, Chapter 7. (c) Hugo Hertault 2026, MIT License.
+# The dark clock as the observer of the de Sitter static patch (CLPW 2022).
 import math
 ok=lambda c,m: print(('PASS ' if c else 'FAIL ')+m)
 hbar=1.054571817e-34; c=2.99792458e8; G=6.67430e-11; kB=1.380649e-23; Mpc=3.0857e22
@@ -21,6 +22,6 @@ E=Oc*3*H0**2/(8*math.pi*G)*c**2*Vp
 dS=2*math.pi*ell*E/(hbar*c)
 print('   S_dS = 10^%.2f ; Delta S / S_dS for the clock dust of one patch today = %.3f ; rho_c/rho_Lambda = %.3f'%(math.log10(SdS),dS/SdS,Oc/OL))
 ok(abs(dS/SdS-Oc/OL)<1e-9,'identity: Delta S/S_dS = rho_dust/rho_Lambda (first order)')
-# the trace law in de Sitter (reading A) vs CLPW maximal entropy (reading B)
+# the trace identity in de Sitter (reading A) vs CLPW maximal entropy (reading B)
 w=-1; I_A=(1-3*w)/10
-print('   trace law in de Sitter, reading A: I = %.1f ; CLPW: empty de Sitter is the maximal-entropy state (reading B, I = 1)'%I_A)
+print('   trace identity in de Sitter, reading A: I = %.1f ; CLPW: empty de Sitter is the maximal-entropy state (reading B, I = 1)'%I_A)

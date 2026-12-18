@@ -1,12 +1,13 @@
-# Book 3, ch.4: causal sets and the everpresent Lambda.  (a) Lambda*sqrt(V4) along the LCDM history,
-# (b) the size of a Sorkin-type Lambda from three-volume counting (Ch.3), (c) the project's results re-read.
+# Dark Geometry, Book III, Chapter 4. (c) Hugo Hertault 2026, MIT License.
+# Causal sets and the everpresent Lambda.  (a) Lambda*sqrt(V4) along the LCDM history,
+# (b) the size of a Sorkin-type Lambda from three-volume counting (Ch.3), (c) the fits of the series re-read.
 import os as _os
 HERE=_os.path.dirname(_os.path.abspath(__file__))+'/'
 LIK=_os.environ.get('B3_LIKE',HERE+'likelihood')
 import json, math, numpy as np
 from scipy.integrate import quad, cumulative_trapezoid
 ok=lambda c,m: print(('PASS ' if c else 'FAIL ')+m)
-# LCDM best fit of the project's likelihood (mode-conforme/test-sorkin-desi/ref.json): h=0.6831, omc=0.1197
+# LCDM best fit of the likelihood: h=0.6831, omc=0.1197
 h=0.6831; ob=0.02236; omc=0.11968; Om=(omc+ob)/h**2; Or=4.15e-5/h**2*1.0; OL=1-Om-Or
 # Planck units: H0 in 1/t_P
 tP=5.391247e-44; Mpc=3.0857e22; H0=h*100e3/Mpc*tP
@@ -38,13 +39,13 @@ dV_sorkin=math.sqrt(V0)
 print('   V4(today) = 10^%.1f ; Sorkin dV ~ sqrt(V4) = 10^%.1f ; three-volume counting dV ~ 10^%.1f'%(math.log10(V0),math.log10(dV_sorkin),math.log10(dV_counting)))
 print('   Lambda_obs = 10^%.1f ; Sorkin estimate 10^%.1f ; counting estimate 10^%.1f (Planck units)'%(math.log10(Lam),-math.log10(dV_sorkin),-math.log10(dV_counting)))
 ok(math.log10(dV_counting)-math.log10(dV_sorkin)>25,'three-volume counting gives a fluctuating Lambda ~30 orders below the observed value')
-# (c) the project's results, re-read from the stored json
-P=_os.environ.get('B3_PROJECT','/mnt/project-files')+'/continuum-lambda/resultats/'
+# (c) the fits of the series (article 1), re-read from the json files stored in stored_fits/
+P=_os.environ.get('B3_FITS',HERE+'stored_fits')+'/'
 fp=json.load(open(P+'fit_p2.json')); print('   mean Lambda ~ V^-p : p_best = %.4f, chi2 = %.2f ; p=1/2: chi2 = %.0f'%(fp['pfree']['x'][2],fp['pfree']['chi2'],fp['half'][0]))
 ok(fp['half'][0]-1422.03>1e5,'p = 1/2 (mean Sorkin) excluded by dchi2 > 1e5')
 best=min(json.load(open(P+'smooth_%s_%s.json'%(dl,al)))['best'][0] for dl in (0,1,3,10,30) for al in ('0.03','0.1','0.3','1','3','10'))
 print('   causal-memory smoothing: best chi2 over the grid = %.1f (dchi2 = %+.0f)'%(best,best-1422.03))
 ok(best-1422.03>100,'no smoothed Sorkin history within dchi2 = 100 of LCDM')
-S=_os.environ.get('B3_PROJECT','/mnt/project-files')+'/mode-conforme/test-sorkin-desi/'
+S=P
 zb=min(json.load(open(S+f))['best'][0] for f in ('scan_0.1_10.0.json','scan_0.3_10.0.json','scan_0.6_10.0.json','scan_0.1_100.0.json','scan_0.3_100.0.json'))
 print('   raw everpresent Lambda switched on at z=10 or 100: best chi2 = %.1f (dchi2 = %+.0f)'%(zb,zb-1422.03))

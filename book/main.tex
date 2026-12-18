@@ -1,6 +1,7 @@
 % =============================================================================
-% Dark Geometry — Book III — Quantum Geometry — master file
-% Compile: pdflatex book3 (x3)
+% Dark Geometry — Book III — Quantum Geometry. The Clock and Quantum Gravity
+% Master file. Compile with: pdflatex main (three times)
+% (c) Hugo Hertault 2026, MIT License
 % =============================================================================
 \documentclass[11pt,openany]{book}
 \usepackage[paperwidth=6in,paperheight=9in,inner=0.95in,outer=0.6in,top=0.75in,bottom=0.75in]{geometry}
@@ -33,6 +34,7 @@
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[chapter]
 \newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
 \newtcolorbox{keyresult}{colback=blue!3,colframe=blue!40!black,boxrule=0.6pt,arc=2pt}
 
 % the book has a single bibliography at the end
@@ -56,6 +58,20 @@
 \date{2026}
 \frontmatter
 \maketitle
+\thispagestyle{empty}
+\vspace*{\fill}
+\noindent\small
+\textit{Dark Geometry, Book Three. Quantum Geometry: The Clock and Quantum Gravity} is the fourth volume of
+the Dark Geometry series, after \textit{Book Zero}, \textit{Book One} and \textit{Book Two}.\\[1em]
+\noindent\copyright\ Hugo Hertault, 2026. Tahiti, French Polynesia.\\[1em]
+\noindent The text, sources and scripts of this book are released under the MIT
+License.\\[1em]
+\noindent Code, data and the sources of this book:\\
+\url{https://github.com/hugohertault}\\[0.6em]
+\noindent The Dark Geometry series on Zenodo:\\ \url{https://zenodo.org/communities/dark-geometry}
+\vspace*{2cm}
+\normalsize
+\cleardoublepage
 \input{00_frontmatter}
 \tableofcontents
 \mainmatter
@@ -72,11 +88,11 @@ unimodular gravity, and in the quantisation of volume.}
 \input{07_chapitre7}
 \input{08_chapitre8}
 \input{09_chapitre9}
-\input{10b_chapitre_chronon}
 \input{10_chapitre10}
 \input{11_chapitre11}
 \input{12_chapitre12}
 \input{13_chapitre13}
+\input{14_chapitre14}
 \input{92_epilogue}
 \appendix
 \input{90_appendix}

@@ -2,23 +2,27 @@
 
 This repository holds the fourth volume of the **Dark Geometry** series by Hugo Hertault: *Quantum Geometry. The Clock and Quantum Gravity*.
 
-General relativity has no preferred time, and the Wheeler–DeWitt equation has none at all; every programme that quantises gravity puts one back. Book Zero made the conformal mode of the metric into a dark clock, a scalar with unit-norm gradient whose dust behaves as cold dark matter and whose potential as dark energy. Book One proposed the trace law on causal diamonds; Book Two asked what matter puts into it. This book asks what becomes of the clock in quantum gravity: the conformal factor problem, unimodular gravity, quanta of geometry, causal sets, measures on Λ, tensor networks, the algebra of de Sitter space, holographic bounds, black hole interiors, the chronon of the clock, the information problem, the times of canonical gravity and dimensional reduction. It separates what is computed from what is guessed:
+General relativity has no preferred time, and every programme that produces concrete results in quantum gravity puts one back, often a field of dust or a preferred foliation. The dark clock of the series is such a field: a scalar with a unit gradient, $g^{\mu\nu}\partial_\mu\varphi\,\partial_\nu\varphi=-1$, whose dust behaves as cold dark matter and whose potential behaves as dark energy. The book asks what becomes of it in quantum gravity. It follows the clock through the conformal factor problem, unimodular gravity, the quantisation of volume of Chamseddine, Connes and Mukhanov, causal sets, measures on $\Lambda$, tensor networks, the algebra of de Sitter space, holographic bounds, black hole interiors and horizons, the information problem, the times of canonical gravity and dimensional reduction.
 
-* `†` marks a new result of this book or a conjecture (the text says which);
-* `*` marks a numerical coincidence, kept because it is suggestive, not because it is derived.
+The clock turns out to be the time that several programmes already use and the observer that the static patch of de Sitter space needs. Inside a black hole its slices keep a constant volume. Across every null surface it carries a volume equal to the area of the cut per unit of its time, which is a theorem. It fixes no scale: the fluctuating $\Lambda$ of causal sets, holographic dark energy and the clock's own time as a cutoff all fail against the data.
 
-The clock turns out to be the time of several programmes (canonical dust, Husain–Pawłowski, CDT, projectable Hořava), the observer whose positive energy gives de Sitter space a state of maximal entropy, and, inside black holes, a slicing with constant interior volume that ends with an area law under a limiting curvature. At every Kerr–Newman or de Sitter horizon the clock carries a volume equal to the area per unit time, which reduces the factor 1/4 of horizon entropy to one clock time quantum, the *chronon of the clock* τ\* = π²/3 Planck times (Chapter 10), conjecturally supplied by the density 6/π² of coprime pairs of degrees in the Chamseddine–Connes–Mukhanov construction. It fixes no scale: Sorkin's fluctuating Λ, holographic dark energy and the clock's own time as a cutoff fail against DESI DR2, Pantheon+ and the CMB. Claims of the previous version of this volume (the axiom, the "Hertault network", the dimensional selection theorem) are withdrawn.
+The series rests on one theorem of *Book One*, the trace identity, and on two conjectures: the stationarity principle and the monotonic growth of the trace ratio. This volume adds two hypotheses of its own on the counting of units of volume across horizons. It separates what is computed from what is guessed:
+
+* `*` marks a numerical coincidence, kept because it is suggestive, not because it is derived;
+* `†` marks a result of this book that was not found in the literature, a conjecture or a hypothesis; the text says which.
+
+The book does not construct a theory of quantum gravity. It does not derive the cosmological constant, the factor 1/4 of horizon entropy or the dimension of spacetime, it does not show that time is discrete, and it does not solve the caustic problem of the clock. It says so.
 
 ## Contents
 
 | Path | What it is |
 |---|---|
-| `Dark_Geometry_Book3.pdf` | The compiled book (6 × 9 in, colour, 147 pages) |
+| `Dark_Geometry_Book3.pdf` | The compiled book (6 × 9 in, colour, 157 pages) |
 | `book/main.tex` | LaTeX master file |
-| `book/*.tex` | Front matter, thirteen chapters in six parts, the epilogue, one appendix and the bibliography |
-| `book/derivations/` | Python scripts that check the algebra (SymPy) and redo the numbers quoted in the text; the appendix of the book lists them chapter by chapter; `.json` files store the results of the longer runs |
-| `book/derivations/likelihood/` | The DESI DR2 + Pantheon+ + CMB distance-prior likelihood used by the fits of Chapters 4 and 8 |
-| `article/` | Stand-alone paper *A clock-flux identity for null hypersurfaces and a single time quantum for horizon entropy* (LaTeX, PDF) and its check script `clock_flux_checks.py` |
+| `book/*.tex` | Front matter, fourteen chapters in six parts, the epilogue, the appendix and the bibliography |
+| `book/derivations/` | Python scripts that check the algebra (SymPy) and redo the numbers quoted in the text; the appendix of the book lists them chapter by chapter |
+| `book/derivations/likelihood/` | The likelihood used by the fits (DESI DR2 BAO, Pantheon+, CMB distance priors) |
+| `book/derivations/stored_fits/`, `book/derivations/*.json` | Stored results of the longer fits, read by the scripts |
 | `cover/` | KDP paperback full cover (LaTeX and PDF), Kindle front cover (JPEG), back-cover text and Zenodo description |
 
 ## Building the book
@@ -28,18 +32,26 @@ cd book
 pdflatex main && pdflatex main && pdflatex main
 ```
 
-The bibliography is written by hand (`thebibliography`), so no BibTeX run is needed.
+The bibliography is written by hand (`thebibliography`), so no BibTeX run is needed. A standard TeX Live installation is enough.
 
 ## Running the checks
 
 ```sh
-pip install numpy scipy sympy pandas
+pip install numpy scipy sympy mpmath
 cd book/derivations
-./fetch_data.sh                      # DESI DR2 BAO and Pantheon+ into data/
-for f in b3_ch*.py; do python3 -I "$f"; done
+sh fetch_data.sh                 # public DESI DR2 and Pantheon+ files, needed by the fits only
+python3 b3_ch10_horizon_flux.py  # and the other b3_*.py scripts
 ```
 
-Each script prints the quantities quoted in its chapter and marks each check `PASS` or `FAIL`; all pass. The fits (`b3_ch4_trace_diffusion.py`, `b3_ch8_clock_cutoff.py`) take several minutes. One part of `b3_ch4_sorkin_checks.py` re-reads result files of earlier project runs (set `B3_PROJECT` to their location); without them that part stops with a missing-file error, the other checks having already printed.
+Each script prints the quantities quoted in its chapter and marks each check `PASS` or `FAIL`. The scripts of Chapters 4, 5, 8 and 14 that fit or re-read the cosmological data need the files downloaded by `fetch_data.sh`; the others need nothing. The fits take a few minutes.
+
+The chapters on the flux of volume and on the pairs of degrees follow three papers of the series, which contain the proofs and their own checks:
+
+* *Volume flux across null hypersurfaces and a counting model for horizon entropy* ([doi:10.5281/zenodo.25091129](https://doi.org/10.5281/zenodo.25091129));
+* *Every positive integer is a volume: small volumes and negative degrees in the volume quantisation of Chamseddine, Connes and Mukhanov* ([doi:10.5281/zenodo.25094021](https://doi.org/10.5281/zenodo.25094021));
+* *Coprime pairs of topological degrees: the density 6/π² without decorrelation* ([doi:10.5281/zenodo.25092929](https://doi.org/10.5281/zenodo.25092929)).
+
+The likelihood and the fits of the fluctuating $\Lambda$ are those of *The dark clock* ([doi:10.5281/zenodo.24877864](https://doi.org/10.5281/zenodo.24877864)).
 
 ## Links
 
@@ -48,6 +60,6 @@ Each script prints the quantities quoted in its chapter and marks each check `PA
 
 ## Licence
 
-Text, figures, LaTeX sources and scripts: [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). See `LICENSE`.
+Text, LaTeX sources, cover and scripts: [MIT License](LICENSE).
 
 © Hugo Hertault, 2026.

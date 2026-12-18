@@ -1,5 +1,6 @@
-# Book 3, ch.8: holographic bounds, holographic dark energy (Li 2004) against DESI DR2 + Pantheon+ + CMB priors,
-# and its reading as a dark clock (restricted second law of Book I).
+# Dark Geometry, Book III, Chapter 8. (c) Hugo Hertault 2026, MIT License.
+# Holographic bounds, holographic dark energy (Li 2004) against DESI DR2 + Pantheon+ + CMB priors,
+# and its reading as a dark clock (restricted monotonicity bound of Book I).
 # Needs likelihood/{like.py,model.py} and data/ (run fetch_data.sh) (see ch4 trace diffusion script). Run: python3 -I this.py
 import os as _os
 HERE=_os.path.dirname(_os.path.abspath(__file__))+'/'
@@ -66,7 +67,7 @@ wde=-1/3-2*np.sqrt(Od)/(3*cH)
 for z in (0,0.5,1,2):
     i=np.argmin(abs(lna+math.log1p(z))); print('   z=%.1f  Om_DE=%.3f  w_DE=%.3f'%(z,Od[i],wde[i]))
 ok(wde[-1]<-1,'best-fit HDE crosses into the phantom regime today (c<1): w_DE(0)=%.3f'%wde[-1])
-# --- 2. clock reading: V = -w rho_DE, eps = rho_c + (1+w) rho_DE (as Ch.2); restricted second law
+# --- 2. clock reading: V = -w rho_DE, eps = rho_c + (1+w) rho_DE (as Ch.2); restricted monotonicity bound
 E2=(H*C/h)**2
 rde=Od*E2                         # units rho_crit0 (h-free)
 oc=omc/h**2; ob=OB/h**2; orr=OMR/h**2
@@ -79,9 +80,9 @@ viol=m&(dV<bound)
 zz=1/a-1
 print('   min eps/rho_c over z<4: %.3f'%(eps[m]/(oc*a[m]**-3)).min())
 ok((eps[m]>0).all(),'clock dust stays positive for z<4')
-if viol.any(): print('   restricted second law violated for z in (%.2f, %.2f)'%(zz[viol].min(),zz[viol].max()))
-else: print('   restricted second law respected for z<4')
-ok(not viol.any(),'HDE read as a clock respects the restricted second law (Book I) for z<4')
+if viol.any(): print('   restricted monotonicity bound violated for z in (%.2f, %.2f)'%(zz[viol].min(),zz[viol].max()))
+else: print('   restricted monotonicity bound respected for z<4')
+ok(not viol.any(),'HDE read as a clock respects the restricted monotonicity bound (Book I) for z<4')
 # phantom: (1+w)<0 means eps < CDM today: dust deficit
 print('   dust today / CDM = %.3f ; V(0)/rho_DE0 = %.3f'%(eps[-1]/oc,V[-1]/rde[-1]))
 # --- 3. Hubble-scale cutoff (Hsu 2004): rho_DE = 3c^2 M^2 H^2 -> Om_DE constant; with exchange (clock): Om_DE = c^2 at all times

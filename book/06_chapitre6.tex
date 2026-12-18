@@ -1,15 +1,16 @@
 % =============================================================================
 % Dark Geometry — Book III — Quantum Geometry
 % Chapter 6: Tensor Networks and Holography
+% (c) Hugo Hertault 2026, MIT License
 % Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
-% Checks: derivations/b3_ch6_networks.py (all pass).
+% Checks: derivations/b3_ch6_networks.py.
 % =============================================================================
 
 \part{Spacetime and Entanglement}
-\partintro{The trace law is a statement about the entanglement of a diamond. This part asks what the
-programme of building spacetime from entanglement says about it: tensor networks, the de Sitter horizon
-and the observers who measure it, and the bounds that tie the energy of the vacuum to the size of the
-region.}
+\partintro{The stationarity principle of Book~I would read the trace ratio of a causal diamond as a
+fraction of entanglement entropy. This part asks what the programme of building spacetime from entanglement
+says about it: tensor networks, the de Sitter horizon and the observers who measure it, and the bounds that
+tie the energy of the vacuum to the size of the region.}
 
 \chapter{Tensor Networks and Holography}\label{ch:tn}
 
@@ -21,22 +22,21 @@ It becomes a picture of space only under conditions.''
 \bigskip
 
 \noindent
-Tensor networks are the most concrete realisation of the idea that space is made of entanglement.
-The previous version of this volume built its whole programme on one of them, a ``Hertault network''
-of bond dimension three, from which the axiom, the dimension of space and the constants were to
-emerge. None of that survives: the axiom is false (Book~I), and the claims about the network rest on a
-coefficient of the area law that networks do not have. What does survive is the subject itself, which
-has become one of the main lines of research in quantum gravity, and two of its recent developments, the
-de Sitter network and the isometric growth of the cosmological Hilbert space, connect directly to the
-counting of Chapter~\ref{ch:quanta}.
+Tensor networks are the most concrete realisation of the idea that space is made of entanglement, and
+they have become one of the main lines of research in quantum gravity. Two questions bring them into this
+book. The first is whether a network has a universal entanglement coefficient, a fixed fraction of the
+bound set by its bonds, which could be compared with the trace ratio of Book~I. It does not, and the two
+extreme cases show why. The second is what a network says about an expanding universe. Two recent
+developments, the de Sitter network and the isometric growth of the cosmological Hilbert space, connect
+directly to the counting of Chapter~\ref{ch:quanta}.
 
 \begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
   title={\bfseries Status of this chapter}]
-Sections~\ref{sec:tn-review} and~\ref{sec:tn-ds} review published work. The corrections of
+Sections~\ref{sec:tn-review} and~\ref{sec:tn-ds} review published work. The two benchmarks of
 Section~\ref{sec:tn-correct} are elementary checks. The correspondence of Section~\ref{sec:tn-clock}
-between the slices of the clock, the layers of a de Sitter network and the creation events of
-Chapter~\ref{ch:quanta}, and the reading of random networks as Book~II's reading~B, are new$^\dag$ as
-statements, though each ingredient is known. Checks: \texttt{derivations/b3\_ch6\_networks.py}.
+between the slices of the clock, the layers of a de Sitter network and the source of volume units of
+Chapter~\ref{ch:quanta}, and the reading of random networks as Book~II's reading~B, are statements of
+this book$^\dag$, though each ingredient is known. Checks: \texttt{derivations/b3\_ch6\_networks.py}.
 \end{tcolorbox}
 
 % -----------------------------------------------------------------------------
@@ -63,16 +63,20 @@ describe the entanglement of a given state; the Einstein equations come from the
 (Book~I), not from the network.
 
 % -----------------------------------------------------------------------------
-\section{Two corrections}\label{sec:tn-correct}
+\section{How far from saturation is a network?}\label{sec:tn-correct}
 
-\paragraph{The area-law coefficient is not $(d-1)/d$.} The earlier version of this volume asserted that the
-ground state of a MERA has $S = \tfrac{d-1}{d}|\partial A|\ln\chi$, and deduced a saturation $I = 2/3$. For a
-binary MERA of a critical chain, $S = (c/3)\ln L$ while a cut severs about $2\log_2L$ bonds, so that
+Call $I = S/(|\gamma|\ln\chi)$ the entanglement coefficient of a cut: the entropy of the region divided by the
+bound set by the bonds that the cut severs. It is the network version of the coefficient
+$I = S_{\rm ent}/S_{\rm BH}$ of Books~I and~II. Two cases bracket what networks can do.
+
+\paragraph{A critical MERA is far from saturation, and not universally.} For a binary MERA of a critical chain,
+$S = (c/3)\ln L$ while a cut severs about $2\log_2L$ bonds, so that
 \begin{equation}
   I_{\rm MERA} = \frac{S}{|\gamma|\ln\chi} = \frac{c\,\ln2}{6\ln\chi},
 \end{equation}
 which depends on the central charge and the bond dimension: $0.08$ for the Ising chain with $\chi = 2$,
-$0.04$ for a free boson with $\chi = 16$. There is no universal $2/3$.
+$0.04$ for a free boson with $\chi = 16$. The coefficient is small, and it is a property of the state and of the
+truncation. No fixed fraction, such as $(d-1)/d$ in $d$ dimensions, comes out of the geometry of the network.
 
 \paragraph{Random networks saturate.} At the other extreme, a random tensor network of large bond dimension
 saturates its bound. For a region of Hilbert-space dimension $d_A$ inside a larger complement $d_B$, Page's
@@ -98,38 +102,40 @@ reconstruction.
 \section{The clock as the layer label\texorpdfstring{$^\dag$}{}}\label{sec:tn-clock}
 
 Put these results next to Chapter~\ref{ch:quanta}. There, the quantisation of volume made the slices of the
-clock carry a whole number of quanta, and expansion was the creation of quanta at point events. In a de Sitter
-network the same counting is done by the isometries: a $k$-ary network in $d$ dimensions multiplies the sites
-by $k^d$ per layer, with layers a time $\ln k/H$ apart, so that the rate of new sites per site is $dH$, which
-is $3H$ in three dimensions, independently of $k$. It is the rate $3H$ per quantum found in
-Chapter~\ref{ch:quanta}.
+clock carry a whole number of units, and a uniform density of units on expanding slices required a source at the
+rate $3H$ per unit. In a de Sitter network the same counting is done by the isometries: a $k$-ary network in $d$
+dimensions multiplies the sites by $k^d$ per layer, with layers a time $\ln k/H$ apart, so that the rate of new
+sites per site is $dH$, which is $3H$ in three dimensions, independently of $k$.
 
 \begin{keyresult}
-\textbf{One picture in three languages$^\dag$.} The creation events of the quantisation of volume, the
+\textbf{One picture in three languages$^\dag$.} The source of volume units of the quantisation of volume, the
 isometries of a de Sitter network and the non-unitary but isometric growth of the cosmological Hilbert space
 describe the same process, at the same rate $dH$ per degree of freedom. In each, something must label the
 step. In the dark clock it is the clock: its slices are the layers, and its time is the time at which new
-quanta are encoded.
+units are encoded.
 \end{keyresult}
 
 \noindent
 The statement is structural, not a derivation; but it tells us what a network for the clock should look
-like. It is not a MERA of a critical state, whose saturation is small and depends on $c$ and $\chi$; nor a
-random network, which saturates. A random network is in fact the network version of the reading~B of
-Book~II, in which induced gravity fixes the saturation of the ultraviolet at $I_{\rm UV} = 1$. The trace
-law asks for something in between: a diamond of Hubble size whose saturation $I = (1-3w_{\rm tot})/10$
-varies between $0$ in the radiation era and $0.4$ in de Sitter. A network that encodes the content of the
-universe in its departure from saturation is the object to look for; none is known.
+like, if the stationarity principle of Book~I holds on the Hubble diamond (reading~A of Book~II). That
+principle$^\dag$ asks the entanglement coefficient to equal the trace ratio,
+$I = \mathcal I = (1-3w_{\rm tot})/10$, which varies between $0$ in the radiation era and $0.4$ in de Sitter
+space. A MERA of a critical state has a coefficient that is small and depends on $c$ and $\chi$. A random
+network saturates; it is the network version of reading~B of Book~II, in which induced gravity fixes the
+ultraviolet coefficient at $I_{\rm UV} = 1$. Reading~A asks for something in between: a network that encodes
+the content of the universe in its departure from saturation. None is known, and Book~II gives a reason to
+doubt that one exists, since a coefficient fixed by the regulator of the fields cannot follow $w_{\rm tot}$.
 
 % -----------------------------------------------------------------------------
 \section{What this does not do}\label{sec:tn-limits}
 
 \begin{itemize}
 \item No network of the clock is constructed. The rate $dH$ is a consequence of the growth of volume in any
-  network that tracks it, so its agreement with Chapter~\ref{ch:quanta} is a consistency, not a test.
+  network that tracks it, so its agreement with Chapter~\ref{ch:quanta} is a consistency, not a test. Like the
+  source of Chapter~\ref{ch:quanta}, the isometries are put in by hand.
 \item The de Sitter network of Bao et al.\ is very coarse: a layer per Hubble time, two or three sites per
   static patch. Finer versions are an open problem of that programme.
-\item Nothing here derives the Einstein equations or the trace law from a network.
+\item Nothing here derives the Einstein equations or the trace identity from a network.
 \end{itemize}
 
 % -----------------------------------------------------------------------------
@@ -137,7 +143,7 @@ universe in its departure from saturation is the object to look for; none is kno
 
 The de Sitter network needs one more ingredient that the clock supplies naturally: an observer. Recent work on
 the algebra of observables of de Sitter space finds that the entropy of the static patch is well defined only
-once an observer with a clock is included. Chapter~7 asks whether that clock can be the dark clock.
+once an observer with a clock is included. Chapter~\ref{ch:ds} asks whether that clock can be the dark clock.
 
 \headedtable{\section*{Summary}}{%
 \renewcommand{\arraystretch}{1.2}
@@ -146,10 +152,10 @@ once an observer with a clock is included. Chapter~7 asks whether that clock can
 \textbf{Established} & tensor networks and the Ryu--Takayanagi bound; MERA; holographic codes; random
 networks; ER\,=\,EPR; the limits of MERA as a bulk; de Sitter as a network; isometric cosmological
 evolution.\\
-\textbf{Corrected} & no universal area-law coefficient $(d-1)/d$: $I_{\rm MERA} = c\ln2/6\ln\chi$; random
-networks saturate, $I\to1$.\\
-\textbf{New$^\dag$} & creation events, de Sitter isometries and isometric encoding share the rate $dH$, with the
-clock as the layer label; random networks realise Book~II's reading~B; the trace law needs a network between the
-two.\\
+\textbf{Elementary} & no universal entanglement coefficient: $I_{\rm MERA} = c\ln2/6\ln\chi$ for a critical
+chain; random networks saturate, $I\to1$.\\
+\textbf{This book$^\dag$} & the source of volume units, de Sitter isometries and isometric encoding share the rate
+$dH$, with the clock as the layer label; random networks realise Book~II's reading~B; reading~A would need a
+network between the two, and none is known.\\
 \bottomrule
 \end{tabular}}

@@ -1,149 +1,181 @@
 % =============================================================================
 % Dark Geometry — Book III — Quantum Geometry
-% Chapter 13: Dimensional Reduction and the Dimension of Spacetime
-% Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
-% Checks: derivations/b3_ch12_dimension.py (all pass).
+% Chapter 12: Which Time Each Programme Uses
+% (c) Hugo Hertault 2026, MIT License
+% Markers: none = established, ^\dag = conjecture or result of this book, ^\ast = numerical coincidence.
+% Checks: derivations/b3_ch12_times.py.
 % =============================================================================
 
-\chapter{Dimensional Reduction and the Dimension of Spacetime}\label{ch:dim}
+\part{The Time of Quantum Gravity}
+\partintro{Every approach to quantum gravity must say what plays the role of time. This part collects the
+answers, shows that several of them are the dark clock under another name, and asks what the clock implies for
+the number of dimensions of spacetime at short distances.}
+
+\chapter{Which Time Each Programme Uses}\label{ch:times}
 
 \begin{flushright}\itshape
-``Many roads lead to two dimensions at the Planck scale.\\
-None of them yet leads to four at ours.''
+``The Wheeler--DeWitt equation has no time in it.\\
+Every programme puts one back.''
 \end{flushright}
 
 \bigskip
 
 \noindent
-The previous version of this volume opened with a ``dimensional selection theorem'' deriving $3+1$ from the number of
-generations, knot theory and spinors. The theorem does not survive: its conditions were either coincidences or false,
-and the cancellation of anomalies it relied on holds generation by generation (Book~II). The question itself is real,
-and two results of modern quantum gravity bear on it. Several programmes find that spacetime becomes effectively
-two-dimensional at short distances; and the old arguments of Ehrenfest and his successors show that $3+1$ is special for
-physics at long distances. This chapter reviews both and asks what the clock adds.
+The problem of time is the oldest conceptual problem of canonical quantum gravity: the Hamiltonian is a
+constraint, the wave function of the universe does not evolve, and time must be recovered from the
+correlations between some degrees of freedom and the rest. Kuchař and Isham classified the options in the early
+1990s. Thirty years later, most programmes that produce concrete results have made a choice, often without
+saying so. This chapter lists the choices and finds that a surprising number of them coincide with the dark clock.
 
 \begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
   title={\bfseries Status of this chapter}]
-Sections~\ref{sec:dim-review} and~\ref{sec:dim-why} review published work. The link between the clock's foliation and
-anisotropic scaling (Section~\ref{sec:dim-clock}) is a reading of known results; the distinction between the spectral
-reduction and the area scaling of Chapter~\ref{ch:bh} is new$^\dag$. Checks:
-\texttt{derivations/b3\_ch12\_dimension.py}.
+Sections~\ref{sec:times-review} and~\ref{sec:times-table} review and compare published work; several of the
+coincidences are known to specialists of each programme, and their collection around one field is the contribution of this chapter$^\dag$.
+The comparison of York time with the clock (Section~\ref{sec:times-york}) is a short computation of this book$^\dag$.
+Checks: \texttt{derivations/b3\_ch12\_times.py}.
 \end{tcolorbox}
 
 % -----------------------------------------------------------------------------
-\section{Two dimensions at short distances}\label{sec:dim-review}
+\section{The problem of time}\label{sec:times-review}
 
-The spectral dimension $d_s$ is defined by the return probability $P(s)$ of a random walk after a diffusion time $s$,
-$d_s = -2\,d\ln P/d\ln s$. In flat four-dimensional spacetime it is four. Carlip~\cite{Carlip2017} reviewed the evidence
-that it falls to about two at short distances:
-\begin{itemize}
-\item in causal dynamical triangulations, Ambjørn, Jurkiewicz and Loll~\cite{AJL2005} measured $d_s = 4.02\pm0.1$ at large
-  scales and $1.80\pm0.25$ at small ones;
-\item in asymptotic safety, the anomalous dimension at the fixed point gives $d_s=2$ (Lauscher and
-  Reuter~\cite{LauscherReuter2005});
-\item in Hořava--Lifshitz gravity with anisotropic scaling $z=3$, $d_s = 1+3/z = 2$ (Hořava~\cite{Horava2009ds});
-\item in causal sets, several definitions of dimension decrease at short distances~\cite{EichhornMizera2014};
-\item near spacelike singularities, ``asymptotic silence'' shrinks light cones and decouples neighbouring points, an
-  effectively one-plus-one-dimensional behaviour (Carlip~\cite{Carlip2017}).
-\end{itemize}
-The coincidence of the value two across approaches is not understood. One explanation is that two is the dimension in which
-Newton's constant is dimensionless, so that any theory that is renormalizable at short distances must look
-two-dimensional there.
+In the canonical theory the lapse and shift are Lagrange multipliers and the Hamiltonian is a sum of constraints.
+Quantisation turns the Hamiltonian constraint into the Wheeler--DeWitt equation, $\hat{\mathcal H}\Psi = 0$, in
+which no time appears. Kuchař~\cite{Kuchar1992} and Isham~\cite{Isham1993} distinguished three strategies: identify
+time before quantisation, using a matter field or a function of the geometry; identify it after quantisation,
+semiclassically or through correlations; or do without it. Page and Wootters~\cite{PageWootters1983} showed how a
+subsystem can serve as a clock for the rest in a stationary state, and Connes and Rovelli~\cite{ConnesRovelli1994}
+proposed that time is the modular flow of the thermal state, the ``thermal time''. Chapter~\ref{ch:ds} used the
+latter in de Sitter space.
+
+The option most used in practice is the first: a field whose value is time. The field must be monotonic, it must
+not disturb the dynamics too much, and ideally its conjugate should appear linearly in the constraint, so that the
+Wheeler--DeWitt equation becomes a Schr\"odinger equation. A pressureless dust with unit-norm gradient does all three.
 
 % -----------------------------------------------------------------------------
-\section{The clock and anisotropic scaling}\label{sec:dim-clock}
+\section{Seven programmes and their clocks}\label{sec:times-table}
 
-Hořava's reduction requires a preferred foliation: time and space scale differently, $t\to b^zt$, $x\to bx$. With
-dispersion $\omega^2 = k^{2z}$ in $D$ space dimensions, the heat kernel gives
+\paragraph{Dust in canonical quantum gravity.}
+Brown and Kuchař~\cite{BrownKuchar1995} introduced a dust of four scalar fields, one of which is proper time along the
+dust worldlines, and showed that the constraints can be solved for the dust momenta, yielding a true Hamiltonian.
+Giesel and Thiemann~\cite{GieselThiemann2010} used this dust in loop quantum gravity to define a physical Hamiltonian.
+Husain and Pawłowski~\cite{HusainPawlowski2012} simplified the construction to a single irrotational dust,
 \begin{equation}
-P(s)\propto s^{-1/2}\,s^{-D/2z}, \qquad d_s = 1+\frac Dz,
+S_{\rm dust} = -\frac12\int d^4x\sqrt{-g}\,M\left(g^{\mu\nu}\partial_\mu T\,\partial_\nu T + 1\right),
 \end{equation}
-and power-counting renormalizability requires $z\ge D$. At the threshold $z=D$, $d_s=2$ in every dimension. With a
-crossover $\omega^2 = k^2 + k^6/M^4$, the spectral dimension runs from $2.00$ at short diffusion times to $4.00$ at long ones.
+and obtained a Hamiltonian for loop quantum gravity and loop quantum cosmology. This is the Lagrange-multiplier form of
+mimetic gravity, with $M$ the multiplier, and the action that Lim, Sawicki and Vikman~\cite{LSV2010} used, with a
+potential added, for the ``dust of dark energy''. The variation in $M$ gives $\dot T = N$; the energy density is $M$
+plus the potential. It is the dark clock.
 
-Chapter~\ref{ch:times} showed that the infrared limit of projectable Hořava gravity is the clock. The foliation that
-permits anisotropic scaling is the foliation of the clock. This does not mean that the clock predicts $z=3$; the clock is
-an infrared statement, and the ultraviolet terms with six spatial derivatives are additions. It means that if the dark clock
-is physical, the structure needed for the Hořava mechanism of dimensional reduction is already present in the infrared,
-where Lorentz invariance is broken only by the cosmological frame. The well-known difficulty of Hořava gravity, the
-strong coupling of its extra scalar mode, is the infrared problem of the clock seen from the other end: the mode is the
-clock's dust.
+\paragraph{Causal dynamical triangulations.}
+CDT builds the path integral from simplices glued along a global proper-time foliation~\cite{AJL2000}, and produces a
+four-dimensional de Sitter-like universe~\cite{AGJL2008}. Dasgupta and Loll~\cite{DasguptaLoll2001} showed that the
+proper-time gauge is the one in which the conformal factor problem disappears (Chapter~\ref{ch:cfp}). The time of CDT
+is the time of a congruence of unit-norm geodesics normal to the slices: the clock's time, without the dust energy.
 
-In CDT, the time of the foliation is proper time (Chapter~\ref{ch:times}), and the reduction to $d_s\simeq2$ is measured with
-that foliation present. Whether it survives without the foliation is a question CDT has studied with mixed results; with the
-clock, the foliation is physical and the question does not arise.
+\paragraph{Hořava--Lifshitz gravity.}
+Hořava~\cite{Horava2009} broke Lorentz invariance at high energy by a preferred foliation. In the projectable version the
+lapse depends only on time, and the Hamiltonian constraint holds only integrated over space. Mukohyama~\cite{Mukohyama2009}
+showed that the local part of the constraint returns as a term behaving like pressureless dust, ``dark matter as an
+integration constant''. Ramazanov, Arroja, Celoria, Matarrese and Pilo~\cite{Ramazanov2016} showed that the infrared limit of
+projectable Hořava gravity is mimetic gravity. The foliation of Hořava is the clock; Mukohyama's dust is the clock's
+$C$.
 
-\paragraph{Unimodular asymptotic safety.}
-Asymptotic safety without the conformal mode, as in unimodular gravity, was studied by Eichhorn~\cite{Eichhorn2013,Eichhorn2015},
-who found a fixed point as well. The conformally reduced truncation of Reuter and Weyer~\cite{ReuterWeyer2009} shows that much
-of the fixed point comes from the conformal mode itself. Chapters~\ref{ch:cfp} and~\ref{ch:unimod} showed that the clock constrains
-the conformal mode in the same way as unimodular gravity; the fixed point of unimodular asymptotic safety is therefore the relevant
-one for the clock, and its existence is encouraging.
+\paragraph{Unimodular gravity.}
+Chapter~\ref{ch:unimod} showed that unimodular time is the four-volume to the past, conjugate to $\Lambda$, and that the
+non-conservative version is the clock with a potential.
+
+\paragraph{Shape dynamics.}
+Barbour and collaborators~\cite{GGK2011} trade refoliation invariance for local conformal invariance of the spatial
+metric. The resulting foliation has constant mean extrinsic curvature, and time is York time, proportional to the trace
+$K$. In a homogeneous universe the York slices are the clock slices; with structure they differ
+(Section~\ref{sec:times-york}).
+
+\paragraph{Asymptotic safety.}
+Weinberg's asymptotic safety, developed by Reuter~\cite{Reuter1998}, is formulated in Euclidean signature and uses no
+time. Its foliated versions~\cite{BPS2017} introduce a preferred foliation through ADM variables and find the same
+ultraviolet fixed point; their foliation is not tied to a field.
+
+\paragraph{Einstein--aether and khronometric theories.}
+A unit timelike vector field, or the gradient of a scalar ``khronon'', defines a preferred frame in Einstein--aether
+theory~\cite{JacobsonMattingly2001} and its hypersurface-orthogonal version~\cite{BPS2010}. With the khronon normalised and
+no kinetic terms for the aether, the khronon is the clock; the kinetic terms of the aether are what the clock lacks.
 
 % -----------------------------------------------------------------------------
-\section{Two different reductions}\label{sec:dim-two}
-
-Chapter~\ref{ch:bh} found that the clock ball of a black hole, compressed to its limiting curvature, has a volume
-proportional to $r_s^2$. The fit over six decades gives the exponent $2.0000$.
-
-\begin{proposition}[not the same two$^\dag$]\label{prop:dim-two}
-The area scaling of the compressed clock ball is a reduction of the scaling of spatial volume from three to two. The spectral
-reduction is a reduction of the dimension of spacetime from four to two, seen by diffusion. The two coincide in the number two
-but not in what is reduced: a spacetime of spectral dimension two behaves as one time and one space, while the clock ball
-keeps three spatial directions whose volume scales as two.
-\end{proposition}
-
-It would be tempting to identify them; we do not. A possible link is asymptotic silence: near the limiting curvature the clock
-congruence contracts anisotropically (Kasner-like), and the effective dimension seen by a light signal falls. Computing the
-spectral dimension of the limiting-curvature core of Chamseddine and Mukhanov would decide whether the two reductions are aspects
-of one phenomenon.
-
-% -----------------------------------------------------------------------------
-\section{Why three plus one}\label{sec:dim-why}
-
-Ehrenfest~\cite{Ehrenfest1917} observed that stable planetary orbits under a force $\propto r^{1-D}$ exist only for $D=2,3$; stable
-atoms behave similarly. Tegmark~\cite{Tegmark1997} collected the arguments: with more than one time the equations are not
-predictive; with $D>3$ there are no stable orbits or atoms; with $D<3$ there is no gravitational attraction between distant bodies,
-because gravity has no local degrees of freedom. A graviton in $D+1$ dimensions has $(D+1)(D-2)/2$ polarisations: zero for $D\le2$,
-two for $D=3$. Huygens' principle, sharp propagation of signals, holds in odd $D$ for massless waves. Kelvin's vortex atoms, which
-the previous version of this volume revived, are a historical curiosity: knots exist only in three dimensions, but particles are not
-knots.
-
-What does the conformal mode add? In $d$ spacetime dimensions the Einstein--Hilbert action of $g = e^{2\sigma}\hat g$ contains
-$e^{(d-2)\sigma}$, which equals $e^{2\sigma}$ only for $d=4$. The trace law $e^{2\sigma}=I$ of Book~I is written with this
-exponent, so the law in its form takes $d=4$ for granted; it does not select it$^\ast$. The same holds for the weight $5/4 = 1 + 1/D$
-that appeared in Book~II.
+\headedtable{\section{The table\label{sec:times-tab}}}{%
+\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.26\textwidth}p{0.27\textwidth}p{0.34\textwidth}@{}}
+\toprule
+\textbf{Programme} & \textbf{Time} & \textbf{Relation to the dark clock}\\
+\midrule
+Brown--Kuchař, Giesel--Thiemann & dust proper time & same field, plus three spatial scalars\\
+Husain--Pawłowski & irrotational dust & identical action (Lagrange-multiplier mimetic)\\
+CDT & proper-time foliation & same foliation, no dust energy\\
+Projectable Hořava & preferred foliation & mimetic in the infrared; Mukohyama's dust $=C$\\
+Unimodular (non-conservative) & four-volume & clock with a potential (Ch.~\ref{ch:unimod})\\
+Shape dynamics & York time ($K$ const) & same slices in FLRW, differ with structure\\
+Asymptotic safety & none, or ADM foliation & no relation\\
+Einstein--aether, khronon & preferred frame & clock plus aether kinetic terms\\
+\bottomrule
+\end{tabular}}
 
 \begin{keyresult}
-\textbf{Verdict.} The clock supplies the foliation that the Hořava mechanism of dimensional reduction needs, and its unimodular-like
-constraint selects the relevant fixed point of asymptotic safety. It does not explain why space has three dimensions: every
-appearance of four in the trace law is an input, not an output. The ``dimensional selection theorem'' of the previous version is
-withdrawn.
+\textbf{One field, many names$^\dag$.} In four programmes (canonical dust, Husain--Pawłowski, CDT, projectable Hořava) the
+time is the dark clock, with or without its dust energy; in two more (unimodular, khronometric) it is the clock with an
+addition. In two of them (Hořava, unimodular) the integration constant of the clock appears as a dark component of the
+universe. The dark clock is not a new ingredient for quantum gravity: it is the time most programmes already use. What
+the Dark Geometry series adds is the claim that this time is physical, that its dust is the cold dark matter, and that its
+potential is the dark energy.
 \end{keyresult}
 
 % -----------------------------------------------------------------------------
-\section{What is not done}\label{sec:dim-notdone}
+\section{York time and the clock}\label{sec:times-york}
+
+The clock slices a perturbed universe in the synchronous comoving gauge of its dust. York time slices it at constant
+expansion. In linear theory the expansion of the clock congruence is $\theta = 3H - \dot\delta = 3H - fH\delta$, where
+$f$ is the growth rate. The York slice through the same event is shifted by
+\begin{equation}
+\delta t = \frac{fH\delta}{3\dot H}, \qquad H|\delta t| = \frac{f\,\delta}{\tfrac92\Omega_m(t)}.
+\end{equation}
+
+\begin{proposition}[York and clock$^\dag$]\label{prop:times-york}
+In an Einstein--de Sitter universe the York time and the clock time of a region differ by a fraction $\delta/3$ of the
+age, where $\delta$ is the linear density contrast. Today ($\Omega_m=0.31$, $f=0.53$) the offset is $0.38\,\delta$ Hubble
+times. At shell crossing (linear $\delta = 1.686$ for a spherical collapse) the clock congruence forms a caustic and its
+slicing ends; the York slicing continues.
+\end{proposition}
+
+The proposition makes concrete what Chapter~\ref{ch:bh} found in black holes: the clock slicing is singular where its
+geodesics cross. Inside halos the clock, taken literally as a field of geodesics, does not define a slicing.
+Book~I described the clock dust as cold dark matter, which also undergoes shell crossing; the usual treatment, a
+multi-stream fluid, is not available for a single-valued field. This is the known caustic problem of mimetic gravity,
+seen from the side of time: wherever the dark matter forms halos, the clock needs either a completion~\cite{BabichevRamazanov2017}
+or a different description.
+
+% -----------------------------------------------------------------------------
+\section{What is not done}\label{sec:times-notdone}
 
 \begin{itemize}
-\item The spectral dimension of a geometry with the dark clock is not computed.
-\item The trace law is not generalised to $d\neq4$.
-\item The relation between the area scaling of Chapter~\ref{ch:bh} and asymptotic silence is conjectured, not shown.
+\item No programme is reformulated with the dark clock; the table compares published choices.
+\item The relation between thermal time and the clock outside de Sitter space is not studied.
+\item The caustic problem is stated, not solved.
 \end{itemize}
 
 % -----------------------------------------------------------------------------
-\section{Where this leads}\label{sec:dim-next}
+\section{Where this leads}\label{sec:times-next}
 
-The book has reached the edge of what can be said about the clock in quantum gravity with present tools. The last part asks
-what could test it, how it compares with the programmes it borrows from, and which questions it leaves open.
+Several of the programmes in the table find that spacetime becomes effectively two-dimensional at short distances.
+Chapter~\ref{ch:dim} asks whether that reduction has a natural description in terms of the clock, and whether anything in
+the series selects the number three of space dimensions.
 
 \headedtable{\section*{Summary}}{%
 \renewcommand{\arraystretch}{1.2}
 \begin{tabular}{@{}lp{0.62\textwidth}@{}}
 \toprule
-\textbf{Established} & spectral dimension two in CDT, asymptotic safety, Hořava, causal sets; $d_s = 1+D/z$; Ehrenfest,
-Tegmark and graviton counting for $3+1$; unimodular asymptotic safety.\\
-\textbf{New$^\dag$} & the clock's foliation is the one needed for the Hořava reduction; the area scaling of the clock ball is a
-different reduction from the spectral one.\\
-\textbf{Withdrawn} & the ``dimensional selection theorem''; the $d=4$ in the trace law is an input$^\ast$.\\
+\textbf{Established} & the problem of time; Brown--Kuchař and Husain--Pawłowski dust; CDT's foliation; projectable
+Hořava and dark matter as an integration constant; mimetic as its infrared limit; shape dynamics and York time.\\
+\textbf{This book$^\dag$} & the collection: four programmes use the dark clock, two more the clock with an addition; York and clock
+times differ by $\delta/3$ of the age in linear theory and separate at shell crossing.\\
+\textbf{Open} & the caustic problem of the clock in halos.\\
 \bottomrule
 \end{tabular}}

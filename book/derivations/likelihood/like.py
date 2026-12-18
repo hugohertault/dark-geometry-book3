@@ -1,3 +1,4 @@
+# (c) Hugo Hertault 2026, MIT License.
 import numpy as np, sys, os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from model import C, OMG, OMR

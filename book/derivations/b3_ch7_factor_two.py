@@ -1,4 +1,5 @@
-# Book 3, ch.7 follow-up: the factor of two between the no-boundary weight exp(-pi l C) and the static-patch weight exp(-2 pi l q).
+# Dark Geometry, Book III, Chapter 7. (c) Hugo Hertault 2026, MIT License.
+# the factor of two between the no-boundary weight exp(-pi l C) and the static-patch weight exp(-2 pi l q).
 import math, sympy as sp
 ok=lambda c,m: print(('PASS ' if c else 'FAIL ')+m)
 # 1. At the waist (a = l) of global de Sitter the static patches of two antipodal observers are the two hemispheres of S^3.

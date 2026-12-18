@@ -3,9 +3,9 @@ Book Three · The Clock and Quantum Gravity
 
 General relativity has no time; quantum mechanics cannot do without one. Every programme that quantises gravity puts a time back, often a field of dust, often a preferred foliation. The dark clock of this series is such a field: its gradient has unit norm, its dust behaves as cold dark matter, its potential as dark energy. This book asks whether it can be the time that quantum gravity is missing.
 
-It follows the clock through the conformal factor problem, unimodular gravity, the quanta of geometry, causal sets, measures on Λ, tensor networks, the algebra of de Sitter space, holographic bounds, black hole interiors, the information problem, the times of canonical gravity and dimensional reduction, and finds it already at work, under other names, in several of them.
+It follows the clock through the conformal factor problem, unimodular gravity, the quantisation of volume, causal sets, measures on Λ, tensor networks, the algebra of de Sitter space, holographic bounds, black hole interiors, the information problem, the times of canonical gravity and dimensional reduction, and finds it already at work, under other names, in several of them.
 
-In de Sitter space the clock is the observer whose positive energy gives the static patch a state of maximal entropy†. Inside a black hole its slices keep a constant volume, and with a limiting curvature the interior ends with a volume proportional to the area of the horizon†. It fixes no scale: Sorkin's fluctuating Λ, holographic dark energy and the clock's own time as a cutoff all fail against the data of 2025. Every new result is checked by open code.
+In de Sitter space the clock is the observer whose positive energy gives the static patch a state of maximal entropy†. Inside a black hole its slices keep a constant volume, and across every horizon it carries a volume equal to the area in each unit of its time. It fixes no scale: the fluctuating Λ of causal sets, holographic dark energy and the clock's own time as a cutoff all fail against the data, and the factor 1/4 of horizons is reduced to one relation, not derived. Every result of the book is checked by open code.
 
 "The clock was already there. We only asked it what time it was."
 

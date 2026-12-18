@@ -1,4 +1,5 @@
-# Book 3: the clock flux through the Kerr(-Newman) horizon. Doran (2000) form of Kerr: t is the proper time of observers
+# Dark Geometry, Book III, Chapter 10. (c) Hugo Hertault 2026, MIT License.
+# the clock flux through the Kerr(-Newman) horizon. Doran (2000) form of Kerr: t is the proper time of observers
 # falling from rest at infinity with zero angular momentum. (Kerr has no conformally flat slices; the slice volume is computed exactly.)
 import sympy as sp
 ok=lambda c,m: print(('PASS ' if c else 'FAIL ')+m)

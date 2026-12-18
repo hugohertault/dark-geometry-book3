@@ -1,18 +1,19 @@
 \documentclass[12pt]{article}
+% (c) Hugo Hertault 2026, MIT License
 % ============================================================
 %  FULL COVER — Dark Geometry, Book Three: Quantum Geometry
-%  147 pages, KDP colour interior (0.002347 in/page) => spine 0.3450"
-%  Total width = 0.125 + 6 + 0.3450 + 6 + 0.125 = 12.5950"
+%  157 pages, printed as 158 (KDP colour interior, 0.002347 in/page) => spine 0.3708"
+%  Total width = 0.125 + 6 + 0.3708 + 6 + 0.125 = 12.6208"
 %  Total height = 9 + 2*0.125 = 9.25"
 % ============================================================
-\usepackage[paperwidth=12.5950in, paperheight=9.25in, margin=0pt]{geometry}
+\usepackage[paperwidth=12.6208in, paperheight=9.25in, margin=0pt]{geometry}
 \usepackage{tikz}
 \usetikzlibrary{calc}
 \usepackage{amsmath, amssymb}
 \usepackage{xcolor}
 
 % Colours: deep emerald background, gold and silver text
-\definecolor{deepblue}{RGB}{12,40,32}  % deep emerald green, as in the original Book 3
+\definecolor{deepblue}{RGB}{12,40,32}
 \definecolor{gold}{RGB}{198,170,100}
 \definecolor{lightgold}{RGB}{218,195,140}
 \definecolor{dimgold}{RGB}{150,135,88}
@@ -25,9 +26,9 @@
 \noindent%
 \begin{tikzpicture}[x=1cm, y=1cm]
 
-\pgfmathsetmacro{\PW}{12.5950*2.54}
+\pgfmathsetmacro{\PW}{12.6208*2.54}
 \pgfmathsetmacro{\PH}{9.25*2.54}
-\pgfmathsetmacro{\spW}{0.3450*2.54}
+\pgfmathsetmacro{\spW}{0.3708*2.54}
 \pgfmathsetmacro{\pgW}{6*2.54}
 \pgfmathsetmacro{\bl}{0.125*2.54}
 
@@ -62,13 +63,13 @@
 
 \node[text=silvergray, font=\fontsize{11}{14}\selectfont]
   at (\FCX, {0.42*\PH})
-  {the time that quantum gravity was missing};
+  {a candidate for the time of quantum gravity};
 
 \draw[gold, line width=0.3pt] ({\FCX-4},{0.35*\PH}) -- ({\FCX+4},{0.35*\PH});
 
 \node[text=dimgold, font=\fontsize{9}{12}\selectfont\itshape, text width=11.5cm, align=center]
   at (\FCX, {0.27*\PH})
-  {A dark clock in de Sitter space, in black holes,\\[2pt]
+  {A dark clock in de Sitter space, at the horizons of black holes,\\[2pt]
    and in the programmes that quantise gravity};
 
 \node[text=gold, font=\fontsize{16}{19}\selectfont\bfseries]
@@ -118,7 +119,7 @@ can be the time that quantum gravity is missing.
 \node[text=silvergray, font=\fontsize{9}{13}\selectfont, text width=12cm, align=justify]
   at (\BCX, {0.570*\PH}) {%
 It follows the clock through the conformal factor problem, unimodular gravity,
-the quanta of geometry, causal sets, measures on $\Lambda$, tensor networks,
+the quantisation of volume, causal sets, measures on $\Lambda$, tensor networks,
 the algebra of de Sitter space, holographic bounds, black hole interiors, the
 information problem, the times of canonical gravity and dimensional reduction,
 and finds it already at work, under other names, in several of them.
@@ -128,18 +129,18 @@ and finds it already at work, under other names, in several of them.
   at (\BCX, {0.405*\PH}) {%
 In de Sitter space the clock is the observer whose positive energy gives the
 static patch a state of maximal entropy$^\dagger$. Inside a black hole its
-slices keep a constant volume, and with a limiting curvature the interior ends
-with a volume proportional to the area of the horizon$^\dagger$. It fixes no
-scale: Sorkin's fluctuating $\Lambda$, holographic dark energy and the clock's
-own time as a cutoff all fail against the data of 2025. Every new result is
-checked by open code.
+slices keep a constant volume, and across every horizon it carries a volume
+equal to the area in each unit of its time. It fixes no scale: the fluctuating
+$\Lambda$ of causal sets, holographic dark energy and the clock's own time as a
+cutoff all fail against the data, and the factor $1/4$ of horizons is reduced
+to one relation, not derived. Every result of the book is checked by open code.
 };
 
 \node[text=lightgold, font=\fontsize{9.5}{13}\selectfont]
   at (\BCX, {0.262*\PH}) {$\displaystyle
   \varepsilon\ge0 \Rightarrow \mathrm{II}_1\,,\quad
-  V_{\rm final} = \frac{A}{\theta_{\max}}\,,\quad
-  \theta_{\max}\le 2.7\,\frac{c}{\ell_P}$};
+  dV = d\varphi\,dA\,,\quad
+  V_{\rm final} = \frac{A}{\theta_{\max}}$};
 
 \node[text=dimgold, font=\fontsize{8.5}{12}\selectfont\itshape, text width=12cm, align=center]
   at (\BCX, {0.185*\PH}) {%

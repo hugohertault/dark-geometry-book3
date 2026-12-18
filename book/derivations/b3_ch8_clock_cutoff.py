@@ -1,4 +1,5 @@
-# Book 3, ch.8: the clock as infrared cutoff. rho = 3 n^2 M_P^2 / L^2 with L = phi (clock time, defined up to a shift phi0).
+# Dark Geometry, Book III, Chapter 8. (c) Hugo Hertault 2026, MIT License.
+# The clock as infrared cutoff. rho = 3 n^2 M_P^2 / L^2 with L = phi (clock time, defined up to a shift phi0).
 # In the clock framework this is a potential V(phi) = A/(t+phi0)^2 with p = -V, feeding the clock dust: eps' + 3H eps = -Vdot.
 # Profile likelihood in phi0 against DESI DR2 BAO + Pantheon+ + CMB priors. Run: python3 -I this.py
 import os as _os

@@ -1,3 +1,4 @@
+# (c) Hugo Hertault 2026, MIT License.
 import numpy as np
 C=2997.92458  # c/100 km/s in Mpc -> H[1/Mpc] = h/C*... (H = 100h/c)
 TCMB=2.7255; NEFF=3.044

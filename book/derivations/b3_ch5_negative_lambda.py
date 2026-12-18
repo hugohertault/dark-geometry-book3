@@ -1,4 +1,5 @@
-# Book 3, ch.5: the same observer counts with a flat prior over BOTH signs of Lambda.
+# Dark Geometry, Book III, Chapter 5. (c) Hugo Hertault 2026, MIT License.
+# The same observer counts with a flat prior over BOTH signs of Lambda.
 # Integrates the background and the growth in cosmic (clock) time, through the turnaround and the crunch for Lambda<0.
 import os as _os
 HERE=_os.path.dirname(_os.path.abspath(__file__))+'/'
