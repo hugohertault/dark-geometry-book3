@@ -56,7 +56,7 @@ The likelihood and the fits of the fluctuating $\Lambda$ are those of *The dark 
 ## Links
 
 * Author: [github.com/hugohertault](https://github.com/hugohertault)
-* The Dark Geometry series on Zenodo: [zenodo.org/communities/dark-geometry](https://zenodo.org/communities/dark-geometry)
+* The Dark Geometry series on Zenodo: [zenodo.org/communities/dark_geometry](https://zenodo.org/communities/dark_geometry)
 
 ## Licence
 
