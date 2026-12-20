@@ -17,9 +17,9 @@ def phi(n):
     return r
 # fixed size, uniform splitting: fraction phi(w)/(w+1) for w >= 2, 1 for w = 1
 f=lambda w: 1.0 if w==1 else phi(w)/(w+1)
-ok(all(abs(f(w)-sum(1 for k in range(w+1) if math.gcd(k,w-k)==1)/(w+1))<1e-12 for w in range(1,300)),'fixed size w: coprime fraction = phi(w)/(w+1)')
+ok(all(abs(f(w)-sum(1 for k in range(w+1) if math.gcd(k,w-k)==1)/(w+1))<1e-12 for w in range(1,300)),'fixed size w>1 (w=1 handled separately): coprime fraction = phi(w)/(w+1)')
 print('   fixed sizes: w=9001 (prime) %.4f ; w=30030 (primorial) %.4f ; w=38 %.4f (=18/39)'%(f(9001),f(30030),f(38)))
-ok(f(9001)>0.999 and abs(f(30030)-0.1918)<1e-4 and abs(f(38)-18/39)<1e-12,'no limit at fixed size: 0.9998 at a prime, 0.19 at a primorial')
+ok(f(9001)>0.999 and abs(f(30030)-0.1918)<1e-4 and abs(f(38)-18/39)<1e-12,'finite examples: 0.9998 at a prime, 0.19 at a primorial')
 # Poisson sizes of mean N: the three quantities of the chapter
 def poisson(N,wmax):
     lw=[-N+w*math.log(N)-math.lgamma(w+1) for w in range(wmax+1)]
@@ -41,4 +41,4 @@ ce=three(1000,0)[2]; co=three(1000,1)[2]
 print('   sizes conditioned on parity (N = 1000): even %.6f (4/pi^2 = %.6f) ; odd %.6f (8/pi^2 = %.6f)'%(ce,4/math.pi**2,co,8/math.pi**2))
 ok(abs(ce-4/math.pi**2)<1e-3 and abs(co-8/math.pi**2)<1e-3,'even sizes: 4/pi^2 ; odd sizes: 8/pi^2')
 thr=max(N for N in range(1,1001) if abs(three(N)[2]-L)>0.01*L)+1
-ok(thr==96,'volume fraction within one per cent of 6/pi^2 from N = %d on'%thr)
+ok(thr==96,'volume fraction within one per cent of 6/pi^2 on integer grid N = %d through 1000'%thr)

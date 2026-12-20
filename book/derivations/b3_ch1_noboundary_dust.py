@@ -52,7 +52,7 @@ ok(abs(rho_d/rho_L-2)<1e-12,'at a*: rho_dust = 2 rho_Lambda (Einstein static)')
 print('   B(c) / B(0): ',[round(B(x*cmax)/B(0),4) for x in (0.0,0.25,0.5,0.75,0.95)])
 ok(B(0.999*cmax)<1e-2*B(0),'B -> 0 as c -> c_max')
 
-# 5. Where is the real universe?  Units of the curvature radius (k=+1, a0=1):
+# 5. Illustrative closed model.  Units of the curvature radius (k=+1, a0=1):
 #    H0^2 = 1/|Ok|, l = sqrt(|Ok|/OL), c = kappa C/(6 pi^2) = Oc H0^2 (clock dust = CDM)
 Om=0.31
 def has_double_root(Ok):
@@ -63,7 +63,7 @@ for Ok in (-2e-3,-1e-4):
     OLr,Oc=0.69,0.26
     lr=math.sqrt(abs(Ok)/OLr); cr=Oc/abs(Ok); cm=2*lr/(3*math.sqrt(3))
     print('   Omega_k=%g : c/c_max = %.3e'%(Ok,cr/cm))
-    ok(cr/cm>1e3,'Omega_k=%g: the clock dust of the real universe has c >> c_max: no barrier, no Euclidean region'%Ok)
+    ok(cr/cm>1e3,'Omega_k=%g: the closed example has c >> c_max, no open forbidden interval'%Ok)
 ok(Okc<-0.5,'c = c_max would need Omega_k ~ %.2f (loitering line)'%Okc)
 
 # 6. Euclidean clock on the hemisphere: phi = geodesic distance from the pole, a = l sin(phi/l);
@@ -71,7 +71,7 @@ ok(Okc<-0.5,'c = c_max would need Omega_k ~ %.2f (loitering line)'%Okc)
 phi=np.array([1e-3,1e-2,0.1])
 ok(np.all(np.diff(1/np.sin(phi/l)**3)<0),'Euclidean dust density diverges at the no-boundary pole unless C=0')
 
-# 7. Size of the weight in the real universe (SI): pi l C / (hbar c) with C >= dark-matter energy in a Hubble volume
+# 7. Linear-term scale only (SI): pi l C / (hbar c) with C >= dark-matter energy in a Hubble volume
 c_SI=2.99792458e8; hbar=1.054571817e-34; G=6.67430e-11; Mpc=3.0857e22
 H0=67.7e3/Mpc; OL=0.69; Oc=0.26
 lSI=c_SI/(H0*math.sqrt(OL))
@@ -79,4 +79,4 @@ rhoc=3*H0**2/(8*math.pi*G)
 C_SI=Oc*rhoc*c_SI**2*(4/3)*math.pi*(c_SI/H0)**3
 expo=math.pi*lSI*C_SI/(hbar*c_SI)
 print('   l = %.3e m ; C(Hubble volume, CDM) = %.3e J ; pi l C/(hbar c) = 10^%.1f'%(lSI,C_SI,math.log10(expo)))
-ok(math.log10(expo)>120,'weight exp(-+ pi l C/hbar): exponent > 10^120 for any cosmological dust')
+ok(math.log10(expo)>120,'illustrative linear scale > 10^120, outside an extrapolation to a physical weight')

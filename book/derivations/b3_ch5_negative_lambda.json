@@ -1,20 +1,23 @@
 {
  "comoving": {
-  "frac_negative_Lambda": 0.6607850129279181,
-  "P_Lambda_lt_obs_given_pos": 0.08220343773329007,
-  "P_OmL_seen_lt0": 0.6630800996916036,
-  "P_OmL_seen_lt069": 0.7107739984479158
+  "frac_negative_Lambda": 0.6608130493129162,
+  "P_Lambda_lt_obs_given_pos": 0.07974943989768293,
+  "P_OmL_seen_lt0": 0.6608130493129162,
+  "P_OmL_seen_lt069": 0.7088299829992167,
+  "P_signed_Lambda_lt_obs": 0.6878630186508141
  },
  "diamond": {
-  "frac_negative_Lambda": 0.9484071205757753,
-  "P_Lambda_lt_obs_given_pos": 0.7730631528394079,
-  "P_OmL_seen_lt0": 0.9484085657847129,
-  "P_OmL_seen_lt069": 0.9953091186877046
+  "frac_negative_Lambda": 0.9485184607400419,
+  "P_Lambda_lt_obs_given_pos": 0.7660709459345438,
+  "P_OmL_seen_lt0": 0.9485184607400419,
+  "P_OmL_seen_lt069": 0.9953158927817282,
+  "P_signed_Lambda_lt_obs": 0.9879569722190844
  },
  "hubble": {
-  "frac_negative_Lambda": 0.9821905963184424,
-  "P_Lambda_lt_obs_given_pos": 0.5622868099512084,
-  "P_OmL_seen_lt0": 0.9821907844090418,
-  "P_OmL_seen_lt069": 0.9954623458075925
+  "frac_negative_Lambda": 0.9821962005696278,
+  "P_Lambda_lt_obs_given_pos": 0.5535243886018559,
+  "P_OmL_seen_lt0": 0.9821962005696278,
+  "P_OmL_seen_lt069": 0.9954622339527963,
+  "P_signed_Lambda_lt_obs": 0.9920510377641146
  }
 }

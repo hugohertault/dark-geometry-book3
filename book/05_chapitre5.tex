@@ -2,7 +2,7 @@
 % Dark Geometry — Book III — Quantum Geometry
 % Chapter 5: Measures on Lambda and the Observer
 % (c) Hugo Hertault 2026, MIT License
-% Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
+% Symbols indicate developments and hypotheses (dagger) or numerical coincidences (star). See front matter.
 % Checks: derivations/b3_ch5_diamond_measure.py, derivations/b3_ch5_negative_lambda.py.
 % =============================================================================
 
@@ -16,17 +16,14 @@ one must first say where its observers are counted.''
 \bigskip
 
 \noindent
-Chapter~\ref{ch:sorkin} closed the dynamical route: no fluctuation of a count explains the value of
-$\Lambda$, and a smooth source only moves the coincidence into a rate. The remaining route is
-selection. If $\Lambda$ is a momentum conjugate to the four-volume, as in Chapters~\ref{ch:unimod}
-and~\ref{ch:quanta}, a quantum state of the universe assigns it a distribution, and the value we see
-is the one that observers typically see. This chapter computes what that means when observers are
-counted in the time of the clock, and asks in which region they should be counted. The answer
-depends on the region. For a positive $\Lambda$, the region singled out by the series, the Hubble diamond, is the one that
-makes both the value of $\Lambda$ and the coincidence typical; once negative values are allowed, it fails
-like the other local measures.
+The models of Chapter~\ref{ch:sorkin} leave open why the
+vacuum density takes its observed value. An alternative is
+selection. Given a prior over $\Lambda$ and a rule for counting
+observers, where does our measurement lie in the resulting
+distribution? We vary the region used in this rule and the
+allowed signs of $\Lambda$. Both choices matter.
 
-\begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
+\begin{tcolorbox}[colback=gray!5,colframe=gray!70!black,coltitle=white,boxrule=0.5pt,
   title={\bfseries Status of this chapter}]
 Sections~\ref{sec:m-quantum} and~\ref{sec:m-weinberg} review published results and a
 computation of the series~\cite{HertaultClock}. The comparison of three observer regions, with the Hubble sphere
@@ -39,23 +36,21 @@ statistical statements under an assumed measure, not derivations. Checks:
 % -----------------------------------------------------------------------------
 \section{Quantum weights on \texorpdfstring{$\Lambda$}{Lambda}}\label{sec:m-quantum}
 
-The semiclassical weights of Chapter~\ref{ch:cfp}, read as distributions over $\Lambda$, are
-$e^{\pm3\pi/G\Lambda}$, with $3\pi/G\Lambda = 3.3\times10^{122}$ for the observed value. The
-no-boundary sign peaks at $\Lambda\to0^+$; this is the old argument that the cosmological constant is
-``probably zero''~\cite{Baum1983,Hawking1984}, later extended to wormholes~\cite{Coleman1988}. Since a
-universe with $\Lambda = 0$ also contains galaxies, the observed value has probability
-$\sim e^{-10^{122}}$. The tunnelling sign pushes $\Lambda$ upwards until galaxies stop forming, to
-values $\sim10^{74}$ times the observed one. Both are excluded by an astronomical margin, a conclusion
-that is standard in the literature.
+For a dust-free four-sphere the formal semiclassical squared
+weights of Chapter~\ref{ch:cfp} behave as $e^{\pm3\pi/(G\Lambda)}$
+in natural units. The enhancing sign is singular at $\Lambda=0^+$,
+as in arguments for a very small cosmological constant
+\cite{Baum1983,Hawking1984,Coleman1988}. Its integral with a
+regular nonzero density at zero diverges. The other sign favours
+larger positive values. Neither expression alone is a normalised
+distribution. Assigning odds requires a domain, a measure, a
+state and a selection rule. The constant-dust obstruction of
+Chapter~\ref{ch:cfp} further restricts the real Euclidean picture.
 
-The clock changes this only through the two readings of Chapter~\ref{ch:cfp}. If its dust is
-primordial, there is no Euclidean region and no such weight. If the universe began in a no-boundary
-state, the weight applies and is excluded as above. Either way, the semiclassical weights do not
-explain $\Lambda$.
-
-What remains is the \emph{flat} prior, $dP\propto d\Lambda$. For a momentum conjugate to a time, as
-$\Lambda$ is in the Henneaux--Teitelboim theory, it is the natural default, and any smooth
-distribution is flat across the anthropic window, whose width is $\sim10^{-122}$ in Planck units.
+Here we adopt a prior uniform in $\Lambda$ on a finite range.
+Canonical conjugacy does not select it. A smooth density can
+be approximated as flat only if its fractional variation is
+small over the relevant interval.
 
 % -----------------------------------------------------------------------------
 \section{Weinberg's argument, in clock time}\label{sec:m-weinberg}
@@ -64,17 +59,23 @@ Weinberg's argument takes the flat prior and counts galaxies~\cite{Weinberg1987,
 $\Lambda$ stops the growth of structure before galaxies form. The computation varies
 $\rho_\Lambda = s\,\rho_{\Lambda,\rm obs}$ at fixed matter density and primordial spectrum, forms
 haloes above a mass threshold with the Press--Schechter formula~\cite{PressSchechter1974}, lets
-observers appear after a delay, and counts them uniformly in the proper time of the clock, which is the
-ordinary cosmic time along the dust. The results:
+a delayed formation rate stand in for an observer rate per
+comoving volume and integrates in proper time along the dust.
+Specifically, the weight at $t$ is proportional to
+$\dot F(t-\Delta t)\,r(t)^3$, with $F$ the collapsed mass
+fraction and $r$ a comoving radius. This is a proxy for
+selection. On a logarithmic grid in $s$ the flat prior contributes
+a factor $s$. We use $10^{-2.5}\le s\le10^{2.5}$ and
+$0.05$ to $400$ Gyr with a default $3$ Gyr delay.
 \begin{itemize}
 \item the distribution of $\rho_\Lambda$ has its median at $13$ to $31$ times the observed value, and
   $P(\rho_\Lambda<\rho_{\Lambda,\rm obs}) = 4$ to $8\%$; the $10^{122}$ of the dynamical problem has
   become a factor of ten;
-\item a typical observer sees $\Omega_\Lambda\gtrsim0.95$; our $0.69$ lies at the $3$ to $14\%$ quantile,
-  depending on the mass threshold and the window of observation.
+\item for the thresholds below the observed $\Omega_\Lambda=0.69$
+  lies at about the $10$th to $14$th percentile.
 \end{itemize}
-This is Weinberg's success, and its known weakness: the value of $\Lambda$ is roughly right, the
-coincidence is not, and the clock adds only the identification of the counting time.
+These statements depend on the halo model, delay and both
+integration windows.
 
 % -----------------------------------------------------------------------------
 \section{Where are observers counted?\texorpdfstring{$^\dag$}{}}\label{sec:m-region}
@@ -83,9 +84,10 @@ The count above weights each universe by the number of galaxies per comoving vol
 universe this choice is not innocent, and the measure problem of cosmology is precisely the choice of
 the region in which observers are counted. Two choices of the literature are local: the causal diamond
 of a worldline, weighted by the entropy produced in it~\cite{BHKP2007}, and the related cutoffs at the
-causal patch or the apparent horizon~\cite{BFLR2011}. This series has its own local region: the \emph{Hubble diamond}, the diamond of a clock worldline whose
-size is the Hubble radius, on which Book~I evaluates the trace ratio. It is natural to ask what happens when
-observers are counted there.
+causal patch or apparent horizon~\cite{BFLR2011}. Our third
+choice uses the instantaneous Hubble sphere. It has the radius
+at which Book~I evaluates the variation of a comoving ball.
+The successive spheres need not form a causal diamond.
 
 The script uses the same structure formation and the same delay, and weights the production of
 observers at clock time $t$ by the comoving volume of three regions: a fixed comoving volume
@@ -109,7 +111,9 @@ Hubble sphere & $0.43$--$0.55$ & $0.8$--$1.4$ & $0.73$--$0.75$\\
 
 \noindent
 The two values in each cell are for halo thresholds $M_{\rm th} = 10^{11}$ and $10^{12}M_\odot/h$.
-The columns are quantiles: a value near one half is typical. With the comoving count the observed $\Lambda$
+The probability columns give cumulative fractions. The central
+$68\%$ interval is our operational criterion for typicality.
+With the comoving count the observed $\Lambda$
 lies at the $4$ to $8\%$ quantile and the observed $\Omega_\Lambda$ at the $10$ to $14\%$ quantile. With the
 causal diamond the value of $\Lambda$ is typical but $\Omega_\Lambda$ lies at the $90\%$ quantile, since the
 diamond favours observers before vacuum domination. With the Hubble sphere both lie between the $43\%$ and the
@@ -117,17 +121,18 @@ $75\%$ quantiles. A
 delay of $0$ or $5$~Gyr instead of $3$ moves the Hubble-sphere numbers to $0.39$--$0.66$ and $0.73$--$0.81$.
 
 \begin{keyresult}
-\textbf{The Hubble diamond as the region of observation$^\dag$.} With a flat prior on $\Lambda>0$,
-observers counted in clock time inside the Hubble sphere of their worldline find the observed $\Lambda$
-at the median of its distribution and the observed $\Omega_\Lambda = 0.69$ at the $75$th percentile.
-Neither the comoving count nor the causal diamond achieves both.
+\textbf{Region dependence$^\dag$.} In the positive range,
+with a three-billion-year delay, only the Hubble weighting among
+the three tested puts both values between the $16$th and $84$th
+percentiles for both halo thresholds.
 \end{keyresult}
 
 \noindent
-The reason is geometric. The comoving Hubble radius grows during matter domination and shrinks once the
-vacuum dominates; the Hubble sphere therefore cuts off observers both early, as the comoving count does
-not, and late, more gently than the causal diamond, whose future tip shrinks faster. The peak of the
-weight falls near the onset of acceleration, which is the coincidence.
+The comoving Hubble radius grows during matter domination and
+shrinks during acceleration. The causal diamond uses a different
+early radius and a future conformal distance. In the de Sitter
+limit the latter and the comoving Hubble radius both scale as
+$1/a$. The differing weights through the transition matter.
 
 % -----------------------------------------------------------------------------
 \section{Both signs of \texorpdfstring{$\Lambda$}{Lambda}\texorpdfstring{$^\dag$}{}}\label{sec:m-negative}
@@ -135,15 +140,22 @@ weight falls near the onset of acceleration, which is the coincidence.
 A flat prior has no reason to stop at $\Lambda = 0$. In the literature, local measures of this kind are
 in danger of predicting that most observers see a negative cosmological constant~\cite{BFLR2011}. The
 script \texttt{b3\_ch5\_negative\_lambda.py} repeats the three counts with both signs, integrating the
-background and the growth in clock time through the turnaround and the crunch of the universes with
-$\Lambda<0$; for $\Lambda>0$ it reproduces the numbers above ($0.08$, $0.77$, $0.56$ for $M_{\rm th} =
-10^{12}M_\odot/h$). The Hubble sphere is cut at the particle horizon, since it diverges at the turnaround.
+background and linear growth through turnaround for $\Lambda<0$.
+Both signs have the same finite range in $|s|$. At the $10^{12}
+M_\odot/h$ threshold the positive conditional fractions below
+$s=1$ are $0.080$, $0.766$ and $0.554$. The radius used in the
+last row is $\min(\eta,1/(a|H|))$, capped at the particle
+horizon because $H$ vanishes at turnaround. The integral of
+the proxy stops at $400$ Gyr or earlier if the solution ends.
+The negative branch is evolved to the returning $a=10^{-3}$
+for the conformal endpoint. These cutoffs and the prescription
+during contraction are part of the model.
 
 \begin{center}
 \renewcommand{\arraystretch}{1.2}
 \begin{tabular}{@{}lc@{}}
 \toprule
-\textbf{Region} & \textbf{Observers with $\Lambda<0$}\\
+\textbf{Region} & \textbf{Weight at $\Lambda<0$}\\
 \midrule
 Comoving volume (Weinberg) & $66\%$\\
 Causal diamond & $95\%$\\
@@ -153,29 +165,35 @@ Hubble sphere & $98\%$\\
 \end{center}
 
 \noindent
-The danger is real, and it is worst for the region that did best above. A universe with $\Lambda<0$
-recollapses; near its turnaround the expansion stops, the Hubble sphere and the diamond are as large as
-the causal past allows, and structure keeps forming until the crunch. With both signs allowed, the
-Hubble-sphere count predicts a negative $\Lambda$ for $98\%$ of observers, and our positive value lies at the
-$2\%$ quantile, worse than with Weinberg's count.
+The last weighting strongly favours recollapsing universes.
+Distinguish a sign probability from a percentile. In this run,
+$P(s<0)=0.98220$ and $P(s<1\mid s>0)=0.55352$. Thus
+\[
+ P(s<1)=0.98220+0.01780\times0.55352\simeq0.99205 .
+\]
+The observed \emph{signed} value is at percentile $99.2$.
+Only about $1.8\%$ of the assigned weight is on the positive
+side. Neither quantity is a measured frequency of universes.
 
 \begin{keyresult}
-\textbf{Verdict on the Hubble diamond as a measure$^\dag$.} Restricted to $\Lambda>0$, it makes both
-the value of $\Lambda$ and the coincidence typical. With a flat prior over both signs it fails, as the
-causal diamond does, because it favours recollapsing universes. It becomes a candidate only if something
-excludes $\Lambda<0$ or the contracting phase.
+\textbf{Verdict on the Hubble weighting$^\dag$.} The apparent
+success on the positive branch is sensitive to the domain of
+the prior. Extending the same proxy to contraction is a strong
+astrophysical extrapolation. Changes in survival, formation
+or the prior could affect the conclusion.
 \end{keyresult}
 
 \noindent
-Whether the series excludes them is an open question that we flag without answering: the restricted
-monotonicity conjecture of Book~I, $d\mathcal I_{\rm clock}/dt\ge0$, is a statement about the expanding clock,
-and it is not known whether it can hold through a recollapse.
+In a spatially flat recollapse the total density in the
+Friedmann equation reaches zero at turnaround. The normalised
+trace ratios can become singular there. An expanding-branch
+monotonicity conjecture cannot simply be continued across it.
 
 % -----------------------------------------------------------------------------
 \section{What this does not do}\label{sec:m-limits}
 
 \begin{itemize}
-\item \textbf{The measure is assumed.} That observers should be counted in the Hubble diamond is a
+\item \textbf{The measure is assumed.} Counting inside the Hubble sphere is a
   conjecture motivated by the series, not a consequence of it. The trace identity of Book~I holds for a
   comoving ball of any size; the Hubble radius is a choice.
 \item \textbf{Crude astrophysics.} Press--Schechter with a fixed collapse threshold, a fixed delay, the
@@ -188,24 +206,21 @@ and it is not known whether it can hold through a recollapse.
 % -----------------------------------------------------------------------------
 \section{Where this leads}\label{sec:m-next}
 
-The Hubble diamond has appeared twice: as the diamond on which the trace ratio takes the form
-$(1-3w_{\rm tot})/10$, and as the region in which observers with $\Lambda>0$ are best counted. Part~III turns to the diamond itself, and to the idea that spacetime is built
-from entanglement: tensor networks, the de Sitter horizon and its algebra of observables, and the bounds that
-tie vacuum energy to the size of the region.
+The Hubble scale enters two calculations in different ways.
+Book~I differentiates before setting the radius to $H^{-1}$.
+Here the radius enters an observer weight. Part~III turns to
+entanglement, de Sitter observers and energy bounds.
 
 \headedtable{\section*{Summary}}{%
 \renewcommand{\arraystretch}{1.2}
 \begin{tabular}{@{}lp{0.62\textwidth}@{}}
 \toprule
-\textbf{Established} & the no-boundary and tunnelling weights on $\Lambda$ and their failure; the
-flat prior for a conjugate momentum; Weinberg's anthropic bound; causal-diamond and apparent-horizon
-measures.\\
-\textbf{Series} & Weinberg's count in clock time: $\Lambda$ right to a factor $\sim10$, the observed
-$\Omega_\Lambda$ at the $3$ to $14\%$ quantile.\\
-\textbf{This book$^\dag$} & for $\Lambda>0$, counting in the Hubble sphere
-makes both $\Lambda$ and $\Omega_\Lambda$ typical (quantiles between $43$ and $75\%$); with both signs, $98\%$ of its
-observers see $\Lambda<0$ (Weinberg's count: $66\%$), so it fails unless recollapse is excluded.\\
-\textbf{Open} & whether the monotonicity conjecture excludes recollapse; a justification of the region
-from the dynamics.\\
+\textbf{Background} & semiclassical weights, Weinberg's bound
+and causal measures.\\
+\textbf{Calculation} & on the positive branch Hubble weighting
+gives cumulative fractions between $43$ and $75\%$ at the
+default delay. With both signs the observed signed value is at
+percentile $99.2$.\\
+\textbf{Open} & prior, selection rule and the treatment of contraction.\\
 \bottomrule
 \end{tabular}}

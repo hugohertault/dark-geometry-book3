@@ -2,15 +2,15 @@
 % Dark Geometry — Book III — Quantum Geometry
 % Chapter 10: Volume Flux across Horizons
 % (c) Hugo Hertault 2026, MIT License
-% Markers: none = established, ^\dag = conjecture or result of this book, ^\ast = numerical coincidence.
+% Symbols indicate developments and hypotheses (dagger) or numerical coincidences (star). See front matter.
 % Checks: derivations/b3_ch10_horizon_flux.py, b3_ch10_kerr_flux.py, b3_ch10_units.py, b3_ch10_coprime_pairs.py.
 % =============================================================================
 
 \chapter{Volume Flux across Horizons}\label{ch:flux}
 
 \begin{flushright}\itshape
-``Every horizon swallows the same volume of clock\\
-in each instant: its own area.''
+``A regular clock measures a flux of volume.\\
+At a null surface its rate is the area of the cut.''
 \end{flushright}
 
 \bigskip
@@ -25,12 +25,13 @@ between the unit of volume, an entropy per unit and an interval of clock time. W
 Chamseddine, Connes and Mukhanov supplies that interval depends on a normalisation, on a length and on a creation process that it does
 not contain; the chapter says which of these are open.
 
-\begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
+\begin{tcolorbox}[colback=gray!5,colframe=gray!70!black,coltitle=white,boxrule=0.5pt,
   title={\bfseries Status of this chapter}]
-The flux identity (Sections~\ref{sec:flux-static} and~\ref{sec:flux-kerr}) is proved; it is published in the series~\cite{HertaultFlux},
-and its ingredient, the volume element on a light cone, is standard in cosmology. The counting model of Section~\ref{sec:flux-def}
-rests on a hypothesis$^\dag$ and does not derive the factor $1/4$. The arithmetic of coprime pairs (Section~\ref{sec:flux-pi}) is
-proved for the laws stated; its use as a creation rule (Section~\ref{sec:flux-scale}) is a second hypothesis$^\dag$, in four items.
+The flux identity (Sections~\ref{sec:flux-static} and~\ref{sec:flux-kerr}) is proved below and discussed
+in~\cite{HertaultFlux}. The volume element on a light cone is standard.
+Section~\ref{sec:flux-def} adds a counting hypothesis. The Poisson result
+in Section~\ref{sec:flux-pi} is arithmetic. Its interpretation as a
+creation rule in Section~\ref{sec:flux-scale} requires further hypotheses.
 Checks: the four \texttt{b3\_ch10} scripts listed in Appendix~\ref{app:checks}.
 \end{tcolorbox}
 
@@ -68,28 +69,34 @@ it is the ``river'' picture of Hamilton and Lisle, in which space falls through 
 light~\cite{HamiltonLisle2008}. Three points of scope should be stated.
 
 \paragraph{Regularity.} The identity is pointwise, and it holds on the smooth part of the hypersurface on which the clock is regular.
-At caustics and at the vertex of a light cone it holds as a limit. Only a clock that is regular near the cut is needed, and a
-congruence of free-falling observers crossing a given portion of a horizon always exists locally; whether the clock exists globally,
-without caustics of its own, is the separate question of Chapter~\ref{ch:times}.
+No general extension is assumed at a caustic, crease or vertex.
+One may integrate over regular pieces if the exceptional set and
+multiplicities are controlled. A regular local clock suffices for
+each piece. A global caustic-free clock is a separate question.
 
-\paragraph{Independence of the clock.} The right-hand side of~\eqref{eq:flux-lemma} contains no trace of the clock except through the
-cut it selects. Two unit-gradient clocks that share a cut see the same flux through it per unit of their respective times, although
-they are boosted with respect to each other.
+\paragraph{Choice of clock.} Clocks sharing a cut give the same
+magnitude of volume flux per unit of their respective times there.
+The three-form itself depends on $u$, and the adjacent cuts need
+not agree. This flux counts crossings. Since
+$d(\iota_u\epsilon)=(\nabla_a u^a)\epsilon$, it need not equal
+the time derivative of the proper volume inside the cut.
 
 \paragraph{Surfaces that are not null.} The proof uses the null character only in its last line. For a hypersurface that is
 transverse to the slices and not null, the same decomposition defines the speed $v$ of the cut relative to the clock observers, and
 the flux is $v\,d\varphi\,dA$. The Hubble sphere of a flat Friedmann universe moves at $v = |q|$, with $q$ the deceleration
-parameter: it is null in de Sitter space, $q = -1$, and timelike for dust, $q = 1/2$, where the volume crossing it per unit cosmic
+parameter: it is null in de Sitter space, $q = -1$, also null in radiation, $q=1$, and timelike for dust, $q = 1/2$, where the volume crossing it per unit cosmic
 time is half its area. The identity applies to event and particle horizons and to light cones, and not to the Hubble sphere of a
 general expansion. This is why the entropy assigned to the Hubble ball in Chapter~\ref{ch:bh} was part of a postulate.
 
 % -----------------------------------------------------------------------------
 \section{Explicit horizons}\label{sec:flux-kerr}
 
-\paragraph{Static horizons.} For a metric $ds^2=-f\,dt^2+dr^2/f+r^2d\Omega^2$ the clocks are $\varphi = Et+\psi(r)$ with $E>0$ and
+\paragraph{Static horizons.} For $ds^2=-f\,dt^2+dr^2/f+r^2d\Omega^2$ consider radial clocks $\varphi=Et+\psi(r)$ with $E>0$ and
 $\psi'^2 = (E^2-f)/f^2$, on the branch that is regular at the horizon considered: infalling for a black hole, outgoing for a
-cosmological horizon. The energy $E$ labels observers dropped from rest at the radius where $f = E^2$, and $E = 1$ is the
-Painlev\'e--Gullstrand clock of Chapter~\ref{ch:bh}, whose slices are flat. The flux through a sphere is
+cosmological horizon. At a turning point one has $E^2=f$.
+For some energies there is no such point. The $E=1$ slices
+are spatially flat where real and regular. The magnitude of
+the flux through a fixed sphere per unit $\varphi$ is
 $4\pi r^2\sqrt{E^2-f}/E$, and at a root of $f$ it is $4\pi r_h^2$ for every $E$. This covers Schwarzschild, both horizons of
 Reissner--Nordström, Schwarzschild--de Sitter and the cosmological horizon of de Sitter space.
 
@@ -99,15 +106,18 @@ time of observers falling from rest at infinity with zero angular momentum, in w
 ds^2=-dt^2+\Big(\frac{\rho\,dr}{\sqrt{r^2+a^2}}+\frac{\sqrt{2Mr}}{\rho}\,(dt-a\sin^2\theta\,d\phi)\Big)^2\\
 +\rho^2d\theta^2+(r^2+a^2)\sin^2\theta\,d\phi^2,
 \end{multline}
-with $\rho^2=r^2+a^2\cos^2\theta$; for Kerr--Newman, $2Mr\to2Mr-Q^2$~\cite{LinSoo2009}. The slices are flat only for $a = 0$, so the
+with $\rho^2=r^2+a^2\cos^2\theta$. For Kerr--Newman replace
+$2Mr$ by $2Mr-Q^2$ in the region $2Mr>Q^2$~\cite{LinSoo2009}.
+The slices for a rotating hole are curved, so the
 volume must be computed. One finds $g^{tt}=-1$, $\sqrt{-g}=\rho^2\sin\theta$ and
 $u^r=-\sqrt{(2Mr-Q^2)(r^2+a^2)}/\rho^2$, so that the volume crossing $r=$ const per unit clock time is
 $4\pi\sqrt{(2Mr-Q^2)(r^2+a^2)}$. At the outer horizon $r_+^2+a^2=2Mr_+-Q^2$, and the flux is $4\pi(r_+^2+a^2)$, the area of the
 horizon.
 
 \begin{proposition}[explicit horizons]\label{prop:bh-kerr}
-The volume carried by the clock across the horizon per unit clock time equals the area of the horizon for every static spherical
-horizon, with clocks of any positive energy on the regular branch, and for every Kerr--Newman black hole with $M^2\ge a^2+Q^2$ in
+The magnitude of the flux per unit clock time equals the area for
+the static metrics above on a regular branch, and on the outer
+horizon of Kerr--Newman for $M>0$, $M^2\ge a^2+Q^2$, in
 Doran's time. In the second case the dependence on the angle cancels exactly: $\sqrt{-g}\,|u^r|$ does not depend on $\rho$.
 \end{proposition}
 
@@ -119,25 +129,25 @@ in coordinates. Checks: \texttt{derivations/b3\_ch10\_horizon\_flux.py} and \tex
 \section{A counting model}\label{sec:flux-def}
 
 Suppose, as in Chapter~\ref{ch:quanta}, that the slices of the clock carry a unit of volume $v_q\ell^3$, with a uniform density
-$n_0 = 1/v_q\ell^3$ carried by the flow of the clock. The density is an assumption, with the source term that
+$n_0 = 1/(v_q\ell^3)$ carried by the clock. This density is an assumption with the source term that
 Chapter~\ref{ch:quanta} made explicit. By the flux identity, the number of units crossing a null hypersurface between the clock
 times $t_0$ and $t_0+\tau$ is
 \begin{equation}
 \mathcal N_\tau = \frac{c}{v_q\ell^3}\int_{t_0}^{t_0+\tau}A(t)\,dt .
 \end{equation}
-On a stationary horizon this is $A\,c\,\tau/v_q\ell^3$. On an evolving surface a count over a finite window is not a function of the
+On a stationary horizon this is $A\,c\,\tau/(v_q\ell^3)$. On an evolving surface a count over a finite window is not a function of the
 cut alone: on a light cone of flat space, a window as long as the age of the cone counts $7/3$ times what the area at its start
-would give. The quantity that belongs to the cut is the rate, $d\mathcal N/dt = cA/v_q\ell^3$, the same for every clock that is regular
+would give. The quantity that belongs to the cut is the rate, $d\mathcal N/dt = cA/(v_q\ell^3)$, the same for every clock that is regular
 there.
 
 \begin{hypothesis}[counting$^\dag$]\label{hyp:flux-count}
-The entropy of a cut of a null hypersurface is $S = \sigma\,\tau_*\,d\mathcal N/dt$, where $d\mathcal N/dt$ is the rate at which
+Assign to a cut of a null hypersurface a model entropy in nats $S = \sigma\,\tau_*\,d\mathcal N/dt$, where $d\mathcal N/dt$ is the rate at which
 units of volume cross the cut, $\sigma$ a fixed entropy per unit, and $\tau_*$ a fixed interval of clock time.
 \end{hypothesis}
 
 \noindent
 The hypothesis has three inputs: that the entropy is a count of crossings and not, for instance, of the units inside; the value of
-$\sigma$; and the interval. Only the combination $\sigma\tau_*/v_q\ell^3$ enters. The entropy is then proportional to the area of
+$\sigma$ and the interval. Only the combination $\sigma\tau_* /(v_q\ell^3)$ enters. The entropy is then proportional to the area of
 every cut, and the Bekenstein--Hawking value requires, for $\sigma = 1$,
 \begin{equation}
 \tau_* = \frac{v_q\,\ell^3}{4\,c\,\ell_P^2} .
@@ -153,7 +163,7 @@ uniformity extends to light cones, so the count does not by itself single out ev
 \end{keyresult}
 
 \paragraph{Newton's constant.} Jacobson derived the Einstein equation from the Clausius relation on local Rindler horizons, with an
-entropy $\eta$ per unit area, and found $G = c^3/4\hbar\eta$~\cite{Jacobson1995}. With the $\eta$ of the hypothesis,
+entropy $\eta$ in nats per unit area, and found $G=c^3/(4\hbar\eta)$~\cite{Jacobson1995}. With the $\eta$ of the hypothesis,
 $\ell_P^2 = v_q\ell^3/(4c\,\sigma\tau_*)$. This restates~\eqref{eq:flux-taustar}. It would determine $G$ only if the length, the entropy
 per unit and the interval came from a dynamics that does not already contain $G$, and none is known.
 
@@ -164,14 +174,17 @@ The coefficient $1/4$ here and the weights of those books come from different ar
 % -----------------------------------------------------------------------------
 \section{Two intervals}\label{sec:flux-two}
 
-The construction of Chamseddine, Connes and Mukhanov has a unit of four-volume, $v_4\ell^4$ with $v_4 = 8\pi^2/3$, and a unit of
+The Riemannian volume unit is $v_4\ell^4$ with $v_4=8\pi^2/3$. We compare it with a proposed Lorentzian unit of
 three-volume. Their ratio defines a characteristic time, the clock time in which a unit of three-volume sweeps a unit of
 four-volume:
 \begin{equation}
 \tau_q = \frac{v_4}{v_q}\,\frac{\ell}{c},\qquad\qquad \frac{\tau_*}{\tau_q} = \frac{v_q^2}{4\,v_4}\Big(\frac{\ell}{\ell_P}\Big)^2 .
 \label{eq:flux-ratio}
 \end{equation}
-The quantisation of the Euclidean four-volume does not make $\tau_q$ a minimal interval in Lorentzian signature; it is a scale with
+Equation~\eqref{eq:flux-ratio} uses $\sigma=1$ nat per unit.
+A binary degree of freedom would give $\ln 2$ nats at maximum
+entropy and change the ratio. Euclidean quantisation does not
+make $\tau_q$ a minimal interval in Lorentzian signature. It is a scale with
 which $\tau_*$ can be compared. The comparison depends on the two open points of Chapter~\ref{ch:quanta}, the value of $v_q$ and the
 length $\ell$.
 
@@ -180,42 +193,43 @@ length $\ell$.
 \begin{tabular}{@{}p{0.36\textwidth}cc@{}}
 \toprule
  & $v_q = 4\pi^2/3$ & $v_q = 2\pi^2$\\
- & (printed) & (unit $S^3$)\\
+ & (printed ansatz) & (unit $S^3$)\\
 \midrule
 $\tau_*/t_P$ for $\ell = \ell_P$ & $\pi^2/3\simeq3.29$ & $\pi^2/2\simeq4.93$\\
 $\tau_q/t_P$ for $\ell = \ell_P$ & $2$ & $4/3$\\
 $\tau_*/\tau_q$ for $\ell = \ell_P$ & $\pi^2/6\simeq1.645$ & $3\pi^2/8\simeq3.701$\\
-$p$ such that $\tau_* = \tau_q/p$ & $6/\pi^2\simeq0.608$ & $8/3\pi^2\simeq0.270$\\
+$p$ for $\tau_* = \tau_q/p$ at $\ell_P$ & $6/\pi^2\simeq0.608$ & $8/(3\pi^2)\simeq0.270$\\
 $\ell/\ell_P$ such that $\tau_* = \tau_q$ & $0.780$ & $0.520$\\
 $\tau_*/\tau_q$ for $\ell = \sqrt{8\pi}\,\ell_P$ & $41.3$ & $93.0$\\
 \bottomrule
 \end{tabular}}
 
 \noindent
-In seconds, $\tau_* = 1.8\times10^{-43}$~s in the first column and $2.7\times10^{-43}$~s in the second. With the printed constant and
+For $\ell=\ell_P$, $\tau_* = 1.8\times10^{-43}$~s in the first column and $2.7\times10^{-43}$~s in the second. With the printed constant and
 $\ell = \ell_P$ the ratio of the two intervals is $\zeta(2) = \pi^2/6$, the inverse of the density of coprime pairs of
 integers$^\ast$. The coincidence depends on both choices: with the unit three-sphere the ratio is $\tfrac94\zeta(2)$, and with the
 reduced Planck length it is $41$ or $93$. The relation $\tau_* = \tau_q/p$ with $\ell = \ell_P$ reads $p\,v_q^2 = 4v_4$, from which
-$G$ has dropped out: it is a compatibility condition between pure numbers of the model. There are two ways to satisfy it. One is a
-length, $\ell/\ell_P$ equal to the value of the table with $p = 1$, which the spectral action would have to supply. The other is a
-mechanism that produces a fraction $p<1$. The first column invites an arithmetic candidate. Checks:
+$G$ has dropped out. More generally the condition is
+$p\,v_q^2(\ell/\ell_P)^2=4\sigma v_4$. Thus either a scale
+or a fraction can be chosen to obtain a match. A prediction
+requires independent input for all these parameters. Checks:
 \texttt{derivations/b3\_ch10\_units.py}.
 
 % -----------------------------------------------------------------------------
 \section{Coprime pairs of degrees}\label{sec:flux-pi}
 
-The number $6/\pi^2$ is the probability that two integers drawn at random are coprime. Since the four-volume of the construction is
+The limiting fraction of coprime pairs in growing integer boxes is $6/\pi^2$. Since the four-volume of the construction is
 the sum of two degrees, $w = \deg Y_++\deg Y_-$, a closed manifold carries a pair of integers, and one may ask whether a pair with a
 common divisor $d>1$ differs geometrically from a coprime one.
 
-\paragraph{What the pair distinguishes.} Up to homotopy it does. Maps of a closed four-manifold to $S^4$ are classified by their
+\paragraph{What the pair distinguishes.} Fix a closed connected oriented four-manifold. Homotopy classes of maps to $S^4$ are classified by
 degree (Hopf), and degrees multiply under composition, so a pair $(dm,dn)$ is homotopic to a pair that factors through one common
-map $h$ of degree $d$. Two facts limit the use of this description~\cite{HertaultFlux}. First, the factorised pair is not admissible:
-a smooth map of degree $d>1$ to a simply connected sphere has a critical point, and there both pulled-back forms vanish, which the
-construction excludes. The factorisation holds for the homotopy classes, not within the regular pairs. Second, the common divisor is
+map $h$ from the manifold to $S^4$ of degree $d$. Two facts limit this description~\cite{HertaultFlux}. First, the factorised pair is not admissible:
+a smooth such map of degree $d>1$ has a critical point because a covering of $S^4$ by a connected manifold is trivial. There
+both four-form pull-backs vanish. The factorisation concerns homotopy classes. Second, the common divisor is
 not determined by the volume form: on $S^4$ there are explicit pairs of degrees $(1,3)$ and $(2,2)$ whose two forms add up, after a
 diffeomorphism supplied by Moser's theorem~\cite{Moser1965}, to the same volume form. This is the four-dimensional face of the result quoted in
-Chapter~\ref{ch:quanta}: every metric of volume $m$ admits every pair with $a+b = m$. A rule that treats coprime pairs differently is
+Chapter~\ref{ch:quanta} under the existence hypotheses of~\cite{HertaultVolumes}. A rule that treats coprime pairs differently is
 therefore a rule about the auxiliary maps, or about an operator that depends on them beyond the volume form, and a dynamics would
 have to supply it.
 
@@ -224,26 +238,52 @@ $(k,W-k)$ between the two maps. Three quantities must be kept apart: the fractio
 coprime cells per unit of four-volume, and the fraction of the four-volume that lies in coprime cells.
 
 \begin{proposition}[coprime cells]\label{prop:bh-primitive}
-Let the sizes be Poisson distributed with mean $N$ and the splitting uniform. As $N\to\infty$ the fraction of coprime cells and the
+Let $W$ be Poisson of mean $N$ with $k$ uniform on
+$\{0,\ldots,W\}$ conditionally on $W$. Count $(0,0)$ as
+nonprimitive. As $N\to\infty$ the fraction of coprime cells and the
 fraction of four-volume in coprime cells both tend to $6/\pi^2$, while the number of coprime cells per unit of four-volume is at most
 $1/N$. If the sizes are conditioned to be even the limit is $4/\pi^2$, and if they are conditioned to be odd it is $8/\pi^2$.
 \end{proposition}
 
 \noindent
-The proof is an inversion of Möbius and the equidistribution of the residues of a Poisson variable~\cite{HertaultFlux}. At a mean of
-a hundred units the volume fraction is $0.6033$, and it stays within one per cent of $6/\pi^2$ from $N = 96$ on. Three remarks
-delimit the result.
+\emph{Proof.} For $w\ge2$ the conditional probability is
+$\phi(w)/(w+1)$, with $\phi$ Euler's totient. At $w=1$ it is
+one. For large $w$ the difference from
+$\phi(w)/w=\sum_{d\mid w}\mu(d)/d$ is at most $1/w$.
+Here $\mu$ is the arithmetic M\"obius function. Poisson residues
+are asymptotically uniform for every fixed modulus, by the
+roots-of-unity filter. To control the tail, restrict to
+$|W-N|\le B\sqrt N$. The largest atom is $O(N^{-1/2})$ by
+Stirling's formula. There are at most $1+2B\sqrt N/d$ multiples
+of $d$ in this interval. The expected absolute tail for $d>D$
+therefore costs $O(B/D+\log N/\sqrt N)$. Outside it, the bounded
+totient ratio contributes at most $1/B^2$ and for fixed $D$
+the truncated sum outside the interval can instead be controlled
+by taking $B=\sqrt D$ (cost $O((1+\log D)/D)$).
+Letting $N$ and then $D$ tend to infinity gives
+$\sum_d\mu(d)/d^2=6/\pi^2$. Under parity conditioning the
+odd-prime factors are unchanged and the factor $1-1/4$ becomes
+$1/2$ or $1$. The volume weighting has the same limits since
+$\mathbb E|W/N-1|\le N^{-1/2}$ and the parity probabilities
+tend to $1/2$. Finally $\mathbb E[I]/N\le1/N$ for the
+unconditioned indicator $I$.\qed
+
+At $N=100$ the volume fraction is $0.6033$. The numerical scan
+finds relative errors below one per cent at integer means
+$96$ through $1000$~\cite{HertaultFlux}.
 \begin{itemize}
 \item \emph{The fluctuation of the size is essential.} For cells of a fixed size $w$ with uniform splitting the fraction is
   $\varphi(w)/(w+1)$, with $\varphi$ Euler's function, which has no limit: it is $0.9998$ at the prime $w = 9001$ and $0.19$ at
-  $w = 30030$. A cell of one unit is always coprime.
+  $w = 30030$. The formula assumes $w>1$. A cell of one unit is always coprime.
 \item \emph{So is its law.} A law that favours one parity moves the limit, and even sizes stay below $1/2$ however they fluctuate.
-  The value $6/\pi^2$ belongs to laws whose residues are equidistributed. Width alone does not suffice: there are broad laws of
+  A sufficient limit argument needs both residue control and control
+  of large common factors. Width alone does not suffice. There are broad laws of
   pairs, supported on all integers, whose coprime fraction is $3/\pi^2$~\cite{HertaultPairs}.
 \item \emph{The splitting need not be uniform.} For a weight that concentrates the splittings around equal shares,
   $\binom{2w}{2k}$, the fraction at fixed size again has no limit, but its averages over windows of sizes tend to
-  $6/\pi^2$~\cite{HertaultPairs}. For Gaussian laws of pairs the approach to $6/\pi^2$ is given by an explicit formula over the zeros
-  of the zeta function, with an error that decreases as the inverse of the width.
+  $6/\pi^2$ under the averaging conditions in~\cite{HertaultPairs}.
+  Gaussian estimates in that work depend on the precise law
+  and the hypotheses of the corresponding estimate.
 \end{itemize}
 
 \paragraph{Correlated degrees.} One could fear that the result needs the two degrees to be independent. It does not, at least in the
@@ -251,10 +291,12 @@ one model where the question has been examined: a lattice model of two maps of a
 positivity constraint~\cite{HertaultPairs}. There the degrees belong to the whole torus; a block with a boundary carries two real
 charges, which are rounded. The rounded charges of a block are negatively correlated, with coefficients between $-0.41$ and $-0.17$
 over the range measured, and yet their coprime fraction lies within $0.014$ of $6/\pi^2$ as soon as the charges fluctuate by more
-than about one and a half units. The reason is that divisibility by two, three and five of the two charges is independent to within
-$0.003$, although the charges are not. The agreement is not exact: several entries differ from $6/\pi^2$ by many standard errors, and
-the result depends on the rounding at the level of $0.03$. The measured law is not Gaussian, so the theorems above do not apply to it,
-and nothing of the kind has been done in four dimensions.. Checks:
+than about one and a half units in the reported sample.
+Tests for divisibility by two, three and five find small discrepancies
+from independence. They do not establish independence at every
+modulus. The reported sensitivity to the rounding rule reaches
+$0.03$. These two-dimensional results are quoted from the series.
+The scripts here test the elementary predictions for integer pairs.
 \texttt{derivations/b3\_ch10\_coprime\_pairs.py}.
 
 % -----------------------------------------------------------------------------
@@ -276,16 +318,18 @@ selects the third of the three quantities above: if a coprime cell created a sin
 rule acted on cells of one unit every cell would be coprime and $p = 1$. Item~(c) excludes, for instance, sizes of fixed parity.
 Item~(d) is what converts a fraction of four-volume into a waiting time, and the direction of the effect depends on it. Independent
 trials at the cadence $1/\tau_q$ with success probability $p$ have a mean interval $\tau_q/p$, longer than $\tau_q$. If one instead
-filtered the crossings of a fixed window $\tau_q$ by the factor $p$, the count would decrease, from $(6/\pi^2)\,S_{\rm BH}$ to
+filtered the crossings of a fixed window $\tau_q$ by the factor $p$,
+the count for the printed normalisation at $\ell=\ell_P$, with
+$\sigma=1$, would decrease from $(6/\pi^2)\,S_{\rm BH}$ to
 $(6/\pi^2)^2S_{\rm BH}\simeq0.37\,S_{\rm BH}$.
 
 Under the two hypotheses, with $\sigma = 1$, $\ell = \ell_P$ and $v_q = 4\pi^2/3$, one obtains $\tau_* = \tau_q\,\pi^2/6$, and the
-count on every cut is $A/4\ell_P^2$ in the limit of large mean size. With $v_q = 2\pi^2$ the required fraction is $0.270$, which the
+count on every cut is $A/(4\ell_P^2)$ in the limit of large mean size. With the geometric $v_q=2\pi^2$ the required fraction is $0.270$, which the
 arithmetic does not produce.
 
 \begin{keyresult}
 \textbf{Where the question of the $1/4$ stands$^\dag$.} The clock carries across every null surface a volume equal to the area per
-unit of its time. If volume comes in units, the area law on all horizons is one relation, $\sigma\tau_* = v_q\ell^3/4c\,\ell_P^2$.
+unit of its time. The counting postulate then requires $\sigma\tau_* = v_q\ell^3/(4c\,\ell_P^2)$ to match the horizon entropy.
 The arithmetic of coprime pairs gives $6/\pi^2$ for a well-defined class of laws, which is the fraction required for one of the two
 normalisations of the unit and for $\ell = \ell_P$. That agreement is a compatibility between the constants of a model under stated
 assumptions. It is not a derivation of the coefficient $1/4$.
@@ -299,7 +343,11 @@ the expansion to their departure from equipartition~\cite{Padmanabhan2012}. In c
 that cross a black hole horizon and found, in a two-dimensional reduction, an expected number $\pi^2/6$, the same for a black hole
 in equilibrium and for one formed by a collapsing shell~\cite{DouSorkin2003}. Their number comes from Poisson integrals of a random
 sprinkling, and the one of the table depends on a normalisation; we regard the resemblance as an analogy between two countings of
-elementary objects across a null surface.
+elementary objects across a null surface. In a different construction,
+Barton et al.~\cite{Barton2019} obtain an area scaling for the expected
+number of horizon molecules in a continuum limit. Their count uses
+causal order and sprinkling density. Here the input is a smooth clock
+and a separate postulate for the entropy of a cut.
 
 \paragraph{Chronons.} The idea of a smallest interval of time is old. Lévi proposed in 1927 a ``chronon'' as the unit of a
 discontinuous time~\cite{Levi1927}. Caldirola introduced one for the classical electron~\cite{Caldirola1956}, of value
@@ -319,19 +367,18 @@ this chapter shows that clock time is discrete.
 and Kerr--Newman examples; the fractions of coprime cells for Poisson sizes, with their dependence on parity.\\
 \textbf{Assumed} & a uniform density of units carried by the clock, with its source; the counting hypothesis; the four items of
 primitive creation.\\
-\textbf{Open} & the value of $v_q$ ($4\pi^2/3$ or $2\pi^2$) and of $\ell/\ell_P$; integer degrees for cells with a boundary; the
+\textbf{Open} & the physical normalisation and $\ell/\ell_P$; integer degrees for cells with a boundary; the
 origin of the source; a dynamics that would fix $\sigma$, $\tau_*$ and the creation process without using $G$.\\
 \bottomrule
 \end{tabular}}
 
 \noindent
 The model can fail in definite ways. If the normalisation of the three-dimensional unit is $2\pi^2$, the coincidence with $\zeta(2)$
-is absent and the arithmetic does not give the required fraction. If the spectral action fixes the length at a value other than
-those of the table, neither way of satisfying $p\,v_q^2 = 4v_4$ survives. If no operator of the construction distinguishes pairs of
-degrees that share a volume form, the second hypothesis has no geometric basis. If the sizes of the cells do not fluctuate, or
-fluctuate with a preferred parity, or if a coprime cell creates one unit instead of $w$, the fraction $6/\pi^2$ is not obtained.
-Finally, the coarse-grained density ignores the discreteness of the slices at the scale $\ell$; corrections of relative order
-$\ell^2/A$ are expected and would compete with the logarithmic corrections to the entropy.
+is absent at fixed $\ell=\ell_P$ and $\sigma=1$. If the spectral
+action sets a different scale one must use the general compatibility
+condition. If no observable distinguishes the pairs, primitive
+creation has no proposed physical basis. Finite-cell corrections
+would depend on the dynamics and on the counting prescription.
 
 % -----------------------------------------------------------------------------
 \section{Where this leads}\label{sec:flux-next}
@@ -348,9 +395,11 @@ problem in the clock's slicing.
 $6/\pi^2$ of coprime pairs; Hopf's degree theorem; Moser's theorem.\\
 \textbf{Series} & the volume flux of a unit-gradient clock through a smooth null surface equals the area of the cut per unit clock
 time, for every clock; explicit for static and Kerr--Newman horizons; coprime fractions for Poisson sizes, by
-parity~\cite{HertaultFlux}; correlated charges with independent divisibility in two dimensions~\cite{HertaultPairs}.\\
+parity~\cite{HertaultFlux}. The correlated two-dimensional block
+data are quoted from~\cite{HertaultPairs}.\\
 \textbf{Hypotheses$^\dag$} & the entropy of a cut is $\sigma\tau_*$ times the rate of crossing, which gives the area law for
-$\tau_* = v_q\ell^3/4c\,\ell_P^2$ and does not derive the $1/4$; primitive creation, which would supply $\tau_*$ for
+$\sigma\tau_* = v_q\ell^3/(4c\,\ell_P^2)$ by matching the $1/4$.
+Primitive creation would give this value for $\sigma=1$,
 $v_q = 4\pi^2/3$ and $\ell = \ell_P$, and not for $v_q = 2\pi^2$.\\
 \textbf{Open} & the normalisation of the unit, the length, integers for cells, and any dynamics for the creation of units.\\
 \bottomrule

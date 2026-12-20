@@ -14,16 +14,17 @@ for (m,n) in ((4,64),(8,64),(16,256)):
         p=np.linalg.svd(psi,compute_uv=False)**2; p=p[p>1e-15]; Ss.append(-(p*np.log(p)).sum())
     I=np.mean(Ss)/math.log(m)
     ok(abs(np.mean(Ss)-page_mean(m,n))<0.01,'random state %dx%d: <S> = %.4f (Page %.4f), I = S/ln d_A = %.4f, 1-I ~ m/(2n ln m) = %.4f'%(m,n,np.mean(Ss),page_mean(m,n),I,m/(2*n*math.log(m))))
-# random tensor network with bond chi and |gamma| cut bonds, region much smaller than complement: I = 1 - chi^|g|/(2 d_B |g| ln chi)
+# Haar bipartition analogue with bond chi and |gamma| cut bonds, region much smaller than complement: I = 1 - chi^|g|/(2 d_B |g| ln chi)
 for chi,g in ((2,10),(3,10),(10,4)):
     dA=chi**g; dB=dA*chi**g
-    print('   RTN chi=%d |gamma|=%d : 1 - I = %.1e'%(chi,g,dA/(2*dB*math.log(dA))))
+    print('   Haar estimate chi=%d |gamma|=%d : 1 - I = %.1e'%(chi,g,dA/(2*dB*math.log(dA))))
 # (2) MERA: S(L) = (c/3) ln L for a critical chain; a binary MERA cut crosses ~ 2 log2 L bonds of dimension chi
+levels=[]
 for name,c,chi in (('Ising',0.5,2),('Ising',0.5,8),('free boson',1.0,8),('free boson',1.0,16)):
-    I=c*math.log(2)/(6*math.log(chi)); print('   binary MERA, %-10s c=%.1f chi=%2d : I = c ln2/(6 ln chi) = %.3f'%(name,c,chi,I))
-ok(c*math.log(2)/(6*math.log(16))<0.1,'MERA saturation ratio is far below 2/3 and depends on c and chi')
+    I=c*math.log(2)/(6*math.log(chi)); levels.append(I); print('   binary MERA, %-10s c=%.1f chi=%2d : I = c ln2/(6 ln chi) = %.3f'%(name,c,chi,I))
+ok(max(levels)<0.1 and len(set(levels))==4,'MERA saturation ratio is far below 2/3 and depends on c and chi')
 # (3) dS-MERA in d spatial dims, k-ary: sites x k^d per layer, layer spacing ln k / H  -> rate d H per site
 for d in (1,3):
     for k in (2,3):
         rate=math.log(k**d)/(math.log(k))   # in units of H
-        ok(abs(rate-d)<1e-12,'d=%d, k=%d: new sites per site per Hubble time = %g H = d H'%(d,k,rate))
+        ok(abs(rate-d)<1e-12,'d=%d, k=%d: logarithmic growth rate = %g H = d H'%(d,k,rate))

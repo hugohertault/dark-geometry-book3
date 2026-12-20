@@ -29,15 +29,15 @@ Vclock=4*math.pi/3*rS**3; VCR=3*math.sqrt(3)*math.pi*(rS/2)**2*v
 print('   Sgr A*: V_CR(10 Gyr)/V_clock = %.1e'%(VCR/Vclock))
 ok(abs(VCR/Vclock-(9*math.sqrt(3)/16)*v/rS)/(VCR/Vclock)<1e-12,'ratio = (9 sqrt3/16) c t / r_s')
 # 5. limiting curvature |theta|<=theta_max: each shell stops at r_min = (9 rs/(4 theta_max^2))^(1/3);
-#    the clock ball inside the horizon (flat volume 4pi rs^3/3) is compressed to V_final = int 4pi r^2 dr (r_min/r)^{3/2} = A/theta_max
+#    the clock ball inside the horizon (flat volume 4pi rs^3/3) is compressed to shell sum = int 4pi r^2 dr (r_min/r)^{3/2} = A/theta_max
 for rsv,thm in ((1.0,1e3),(2.0,57.0),(3e3,1/1.6e-35)):
     rmin=(9*rsv/(4*thm**2))**(1/3)
     q=rmin/rsv; Vf=rsv**3*(quad(lambda u:4*math.pi*u**2,0,q)[0]+q**1.5*quad(lambda u:4*math.pi*u**0.5,q,1,epsrel=1e-12)[0])   # shells already inside r_min keep their volume
-    ok(abs(Vf/(4*math.pi*rsv**2/thm*(1-q**1.5/2))-1)<1e-6,'V_final = (A/theta_max)[1-(r_min/r_s)^{3/2}/2] -> A/theta_max (r_s=%g, theta_max=%g)'%(rsv,thm))
+    ok(abs(Vf/(4*math.pi*rsv**2/thm*(1-q**1.5/2))-1)<1e-6,'shell sum = (A/theta_max)[1-(r_min/r_s)^{3/2}/2] -> A/theta_max (r_s=%g, theta_max=%g)'%(rsv,thm))
 for name,M in (('1 Msun',Ms),('Sgr A*',4.3e6*Ms)):
     rS=2*G*M/c**2; rmin=(9*rS*lP**2/4)**(1/3); A=4*math.pi*rS**2
-    print('   %-8s theta_max=1/l_P: r_min=%.2e m ; V_final/l_P^3 = A/l_P^2 = 10^%.2f = 4 S_BH'%(name,rmin,math.log10(A/lP**2)))
+    print('   %-8s theta_max=1/l_P: r_min=%.2e m ; leading V_stop/l_P^3 ~ A/l_P^2 = 10^%.2f = 4 S_BH'%(name,rmin,math.log10(A/lP**2)))
 # 6. accretion of clock dust (Babichev et al. 2004: Mdot = 4 pi A M^2 (rho+p), A=4 for dust-like): only eps accretes, V (p=-V) does not
 for rho,lab in ((0.26*3*(67.7e3/3.0857e22)**2/(8*math.pi*G),'cosmic mean'),(0.4e9*1.602e-19/c**2*1e6,'solar neighbourhood 0.4 GeV/cm3')):
     tg=c**3/(16*math.pi*G**2*10*Ms*rho)/3.156e7
-    print('   growth time of a 10 Msun BH by clock dust (%s): %.1e yr'%(lab,tg))
+    print('   illustrative growth time of a 10 Msun BH by clock dust (%s): %.1e yr'%(lab,tg))

@@ -2,13 +2,13 @@
 % Dark Geometry — Book III — Quantum Geometry
 % Chapter 12: Which Time Each Programme Uses
 % (c) Hugo Hertault 2026, MIT License
-% Markers: none = established, ^\dag = conjecture or result of this book, ^\ast = numerical coincidence.
+% Symbols indicate developments and hypotheses (dagger) or numerical coincidences (star). See front matter.
 % Checks: derivations/b3_ch12_times.py.
 % =============================================================================
 
-\part{The Time of Quantum Gravity}
+\cleardoublepage\part{The Time of Quantum Gravity}
 \partintro{Every approach to quantum gravity must say what plays the role of time. This part collects the
-answers, shows that several of them are the dark clock under another name, and asks what the clock implies for
+answers, distinguishes shared actions from similar slices, and asks what the clock implies for
 the number of dimensions of spacetime at short distances.}
 
 \chapter{Which Time Each Programme Uses}\label{ch:times}
@@ -23,11 +23,10 @@ Every programme puts one back.''
 \noindent
 The problem of time is the oldest conceptual problem of canonical quantum gravity: the Hamiltonian is a
 constraint, the wave function of the universe does not evolve, and time must be recovered from the
-correlations between some degrees of freedom and the rest. Kuchař and Isham classified the options in the early
-1990s. Thirty years later, most programmes that produce concrete results have made a choice, often without
-saying so. This chapter lists the choices and finds that a surprising number of them coincide with the dark clock.
+correlations between degrees of freedom in the closed canonical setting.
+This chapter compares several ways of introducing a time variable.
 
-\begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
+\begin{tcolorbox}[colback=gray!5,colframe=gray!70!black,coltitle=white,boxrule=0.5pt,
   title={\bfseries Status of this chapter}]
 Sections~\ref{sec:times-review} and~\ref{sec:times-table} review and compare published work; several of the
 coincidences are known to specialists of each programme, and their collection around one field is the contribution of this chapter$^\dag$.
@@ -38,7 +37,8 @@ Checks: \texttt{derivations/b3\_ch12\_times.py}.
 % -----------------------------------------------------------------------------
 \section{The problem of time}\label{sec:times-review}
 
-In the canonical theory the lapse and shift are Lagrange multipliers and the Hamiltonian is a sum of constraints.
+In the canonical theory on a closed space the lapse and shift act as
+multipliers and the Hamiltonian is a sum of constraints.
 Quantisation turns the Hamiltonian constraint into the Wheeler--DeWitt equation, $\hat{\mathcal H}\Psi = 0$, in
 which no time appears. Kuchař~\cite{Kuchar1992} and Isham~\cite{Isham1993} distinguished three strategies: identify
 time before quantisation, using a matter field or a function of the geometry; identify it after quantisation,
@@ -47,15 +47,16 @@ subsystem can serve as a clock for the rest in a stationary state, and Connes an
 proposed that time is the modular flow of the thermal state, the ``thermal time''. Chapter~\ref{ch:ds} used the
 latter in de Sitter space.
 
-The option most used in practice is the first: a field whose value is time. The field must be monotonic, it must
-not disturb the dynamics too much, and ideally its conjugate should appear linearly in the constraint, so that the
-Wheeler--DeWitt equation becomes a Schr\"odinger equation. A pressureless dust with unit-norm gradient does all three.
+A useful internal time should be monotonic over the domain in question.
+A linear momentum in the constraint simplifies reduction. Irrotational
+dust can supply such a time before caustics. Its backreaction depends
+on the state and density of the dust.
 
 % -----------------------------------------------------------------------------
 \section{Seven programmes and their clocks}\label{sec:times-table}
 
 \paragraph{Dust in canonical quantum gravity.}
-Brown and Kuchař~\cite{BrownKuchar1995} introduced a dust of four scalar fields, one of which is proper time along the
+Brown and Kuchař~\cite{BrownKuchar1995} used dust reference fields, including three spatial labels and proper time along the
 dust worldlines, and showed that the constraints can be solved for the dust momenta, yielding a true Hamiltonian.
 Giesel and Thiemann~\cite{GieselThiemann2010} used this dust in loop quantum gravity to define a physical Hamiltonian.
 Husain and Pawłowski~\cite{HusainPawlowski2012} simplified the construction to a single irrotational dust,
@@ -64,42 +65,50 @@ S_{\rm dust} = -\frac12\int d^4x\sqrt{-g}\,M\left(g^{\mu\nu}\partial_\mu T\,\par
 \end{equation}
 and obtained a Hamiltonian for loop quantum gravity and loop quantum cosmology. This is the Lagrange-multiplier form of
 mimetic gravity, with $M$ the multiplier, and the action that Lim, Sawicki and Vikman~\cite{LSV2010} used, with a
-potential added, for the ``dust of dark energy''. The variation in $M$ gives $\dot T = N$; the energy density is $M$
-plus the potential. It is the dark clock.
+potential added, for the dust of dark energy. Variation in $M$
+gives the unit-gradient constraint. In homogeneous coordinates with
+future orientation it gives $\dot T=N$. The rest energy density is
+$M+V(T)$ when a term $-V(T)$ is included.
 
 \paragraph{Causal dynamical triangulations.}
 CDT builds the path integral from simplices glued along a global proper-time foliation~\cite{AJL2000}, and produces a
-four-dimensional de Sitter-like universe~\cite{AGJL2008}. Dasgupta and Loll~\cite{DasguptaLoll2001} showed that the
-proper-time gauge is the one in which the conformal factor problem disappears (Chapter~\ref{ch:cfp}). The time of CDT
-is the time of a congruence of unit-norm geodesics normal to the slices: the clock's time, without the dust energy.
+an extended phase with a de Sitter-like volume profile~\cite{AGJL2008}.
+The proper-time gauge of~\cite{DasguptaLoll2001} provides a comparison.
+A lattice time label need not define a dynamical dust field.
 
 \paragraph{Hořava--Lifshitz gravity.}
 Hořava~\cite{Horava2009} broke Lorentz invariance at high energy by a preferred foliation. In the projectable version the
 lapse depends only on time, and the Hamiltonian constraint holds only integrated over space. Mukohyama~\cite{Mukohyama2009}
 showed that the local part of the constraint returns as a term behaving like pressureless dust, ``dark matter as an
 integration constant''. Ramazanov, Arroja, Celoria, Matarrese and Pilo~\cite{Ramazanov2016} showed that the infrared limit of
-projectable Hořava gravity is mimetic gravity. The foliation of Hořava is the clock; Mukohyama's dust is the clock's
-$C$.
+identified a correspondence with a mimetic-type action in an
+infrared regime including a higher-derivative scalar term.
+Projectability keeps a global constraint on allowed data. A local
+dust-like term need not be an arbitrary positive global abundance.
 
 \paragraph{Unimodular gravity.}
-Chapter~\ref{ch:unimod} showed that unimodular time is the four-volume to the past, conjugate to $\Lambda$, and that the
-non-conservative version is the clock with a potential.
+Chapter~\ref{ch:unimod} distinguishes the global volume conjugate to
+$\Lambda/\kappa$ from the local exchange model with $Q=V(\varphi)$.
 
 \paragraph{Shape dynamics.}
-Barbour and collaborators~\cite{GGK2011} trade refoliation invariance for local conformal invariance of the spatial
-metric. The resulting foliation has constant mean extrinsic curvature, and time is York time, proportional to the trace
-$K$. In a homogeneous universe the York slices are the clock slices; with structure they differ
-(Section~\ref{sec:times-york}).
+Gomes, Gryb and Koslowski~\cite{GGK2011} trade refoliation for
+spatial conformal symmetry in an appropriate sector. For compact
+slices volume-preserving transformations are relevant. York time
+is proportional to the mean curvature. Homogeneous clock slices
+have constant mean curvature, though the latter need not be a
+monotonic time even in FLRW.
 
 \paragraph{Asymptotic safety.}
-Weinberg's asymptotic safety, developed by Reuter~\cite{Reuter1998}, is formulated in Euclidean signature and uses no
-time. Its foliated versions~\cite{BPS2017} introduce a preferred foliation through ADM variables and find the same
-ultraviolet fixed point; their foliation is not tied to a field.
+Euclidean functional renormalisation group studies~\cite{Reuter1998}
+and foliated truncations in ADM variables~\cite{BPS2017} find candidates
+for ultraviolet fixed points. An ADM split alone introduces no dust.
 
 \paragraph{Einstein--aether and khronometric theories.}
-A unit timelike vector field, or the gradient of a scalar ``khronon'', defines a preferred frame in Einstein--aether
-theory~\cite{JacobsonMattingly2001} and its hypersurface-orthogonal version~\cite{BPS2010}. With the khronon normalised and
-no kinetic terms for the aether, the khronon is the clock; the kinetic terms of the aether are what the clock lacks.
+Einstein--aether theory uses a unit timelike vector~\cite{JacobsonMattingly2001}.
+In the hypersurface-orthogonal sector a normal is proportional to
+$-\partial_\mu T/\sqrt{-(\partial T)^2}$~\cite{BPS2010}.
+Normalising this vector for arbitrary timelike gradient is weaker
+than requiring $(\partial T)^2=-1$. A general normal can accelerate.
 
 % -----------------------------------------------------------------------------
 \headedtable{\section{The table\label{sec:times-tab}}}{%
@@ -108,49 +117,65 @@ no kinetic terms for the aether, the khronon is the clock; the kinetic terms of 
 \toprule
 \textbf{Programme} & \textbf{Time} & \textbf{Relation to the dark clock}\\
 \midrule
-Brown--Kuchař, Giesel--Thiemann & dust proper time & same field, plus three spatial scalars\\
-Husain--Pawłowski & irrotational dust & identical action (Lagrange-multiplier mimetic)\\
-CDT & proper-time foliation & same foliation, no dust energy\\
-Projectable Hořava & preferred foliation & mimetic in the infrared; Mukohyama's dust $=C$\\
-Unimodular (non-conservative) & four-volume & clock with a potential (Ch.~\ref{ch:unimod})\\
-Shape dynamics & York time ($K$ const) & same slices in FLRW, differ with structure\\
-Asymptotic safety & none, or ADM foliation & no relation\\
-Einstein--aether, khronon & preferred frame & clock plus aether kinetic terms\\
+Brown--Kuchař, Giesel--Thiemann & dust reference system & includes spatial labels\\
+Husain--Pawłowski & irrotational dust & common minimal dust action\\
+CDT & lattice proper time & analogous slicing\\
+Projectable Hořava & preferred foliation & infrared correspondence with qualifications\\
+Unimodular & global volume & local dust exchange in a sector\\
+Shape dynamics & York time & common slices in FLRW\\
+Asymptotic safety & Euclidean or ADM & no dust required\\
+Khronon & preferred frame & normalised gradient\\
 \bottomrule
 \end{tabular}}
 
 \begin{keyresult}
-\textbf{One field, many names$^\dag$.} In four programmes (canonical dust, Husain--Pawłowski, CDT, projectable Hořava) the
-time is the dark clock, with or without its dust energy; in two more (unimodular, khronometric) it is the clock with an
-addition. In two of them (Hořava, unimodular) the integration constant of the clock appears as a dark component of the
-universe. The dark clock is not a new ingredient for quantum gravity: it is the time most programmes already use. What
-the Dark Geometry series adds is the claim that this time is physical, that its dust is the cold dark matter, and that its
-potential is the dark energy.
+\textbf{How close is the correspondence?$^\dag$} The strongest
+identification is with a single irrotational dust action. A similar
+time label elsewhere gives a comparison of foliations. Identifying
+the clock density with cold dark matter and its potential with dark
+energy remains a separate physical hypothesis.
 \end{keyresult}
 
 % -----------------------------------------------------------------------------
 \section{York time and the clock}\label{sec:times-york}
 
-The clock slices a perturbed universe in the synchronous comoving gauge of its dust. York time slices it at constant
-expansion. In linear theory the expansion of the clock congruence is $\theta = 3H - \dot\delta = 3H - fH\delta$, where
-$f$ is the growth rate. The York slice through the same event is shifted by
-\begin{equation}
-\delta t = \frac{fH\delta}{3\dot H}, \qquad H|\delta t| = \frac{f\,\delta}{\tfrac92\Omega_m(t)}.
-\end{equation}
+Work to first order in flat FLRW, with synchronous comoving
+coordinates for conserved geodesic dust, unit light speed and
+$K=\nabla_\mu n^\mu$ for the future normal. Dust continuity gives
+$\theta=3H-\dot\delta$. For a growing mode $\dot\delta=fH\delta$.
+Merely matching this scalar to $3H$ would give a time displacement
+$fH\delta/(3\dot H)$, but moving a slice also tilts its normal.
+Compare the linear gauge transformation in~\cite{Gauge2004}.
 
-\begin{proposition}[York and clock$^\dag$]\label{prop:times-york}
-In an Einstein--de Sitter universe the York time and the clock time of a region differ by a fraction $\delta/3$ of the
-age, where $\delta$ is the linear density contrast. Today ($\Omega_m=0.31$, $f=0.53$) the offset is $0.38\,\delta$ Hubble
-times. At shell crossing (linear $\delta = 1.686$ for a spherical collapse) the clock congruence forms a caustic and its
-slicing ends; the York slicing continues.
+\begin{proposition}[A linear York displacement$^\dag$]\label{prop:times-york}
+Write a displaced slice as $t=t_0+\alpha(\mathbf x)$. Its normal
+has $n^0=1$ and $n^i=a^{-2}\partial_i\alpha$ to first order.
+Taking its divergence and evaluating on the displaced slice gives
+\[
+ K-3H(t_0)=-\dot\delta+3\dot H\,\alpha+a^{-2}\nabla^2\alpha .
+\]
+Here $\nabla^2$ is the flat comoving Laplacian. To set the nonzero
+Fourier modes of $K$ to zero in flat dust--$\Lambda$ cosmology,
+\begin{equation}
+ \alpha_k=\frac{fH\delta_k}{3\dot H-k^2/a^2},\qquad
+ H|\alpha_k|=\frac{f|\delta_k|}{(9/2)\Omega_m+(k/aH)^2}.
+\end{equation}
+We used $\dot H=-3\Omega_m H^2/2$. The constant displacement
+depends on the time label chosen for the family of slices.
 \end{proposition}
 
-The proposition makes concrete what Chapter~\ref{ch:bh} found in black holes: the clock slicing is singular where its
-geodesics cross. Inside halos the clock, taken literally as a field of geodesics, does not define a slicing.
-Book~I described the clock dust as cold dark matter, which also undergoes shell crossing; the usual treatment, a
-multi-stream fluid, is not available for a single-valued field. This is the known caustic problem of mimetic gravity,
-seen from the side of time: wherever the dark matter forms halos, the clock needs either a completion~\cite{BabichevRamazanov2017}
-or a different description.
+For long wavelengths the Einstein--de Sitter ratio
+$|\alpha_k|/t_0$ approaches $|\delta_k|/3$, since $Ht_0=2/3$.
+Today the corresponding long-wavelength estimate of $H|\alpha_k|$
+is $0.38|\delta_k|$ for $\Omega_m=0.31$, $f=0.53$. The gradient
+term suppresses the shift on short scales.
+
+The often quoted $1.686$ is the linear density contrast extrapolated
+to formal collapse of an Einstein--de Sitter spherical top hat. It is
+not a universal shell-crossing threshold. At crossing a single smooth
+dust velocity generally fails. Nothing in linear theory guarantees
+global continuation of a constant-mean-curvature slicing there.
+A completion would have to handle multistreaming~\cite{BabichevRamazanov2017}.
 
 % -----------------------------------------------------------------------------
 \section{What is not done}\label{sec:times-notdone}
@@ -172,10 +197,10 @@ the series selects the number three of space dimensions.
 \renewcommand{\arraystretch}{1.2}
 \begin{tabular}{@{}lp{0.62\textwidth}@{}}
 \toprule
-\textbf{Established} & the problem of time; Brown--Kuchař and Husain--Pawłowski dust; CDT's foliation; projectable
-Hořava and dark matter as an integration constant; mimetic as its infrared limit; shape dynamics and York time.\\
-\textbf{This book$^\dag$} & the collection: four programmes use the dark clock, two more the clock with an addition; York and clock
-times differ by $\delta/3$ of the age in linear theory and separate at shell crossing.\\
+\textbf{Background} & canonical dust, foliations, the projectable
+theory and York time.\\
+\textbf{This book$^\dag$} & a comparison by action and by slicing,
+and the gradient dependence of the linear York displacement.\\
 \textbf{Open} & the caustic problem of the clock in halos.\\
 \bottomrule
 \end{tabular}}

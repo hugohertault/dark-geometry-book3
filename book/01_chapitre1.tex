@@ -2,7 +2,7 @@
 % Dark Geometry — Book III — Quantum Geometry
 % Chapter 1: The Conformal Factor Problem
 % (c) Hugo Hertault 2026, MIT License
-% Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
+% Symbols indicate developments and hypotheses (dagger) or numerical coincidences (star). See front matter.
 % Conventions: signature (-,+,+,+), kappa = 8 pi G, hbar = c = 1 unless stated.
 % Checks: derivations/b3_ch1_noboundary_dust.py.
 % =============================================================================
@@ -25,22 +25,20 @@ contour, a careful measure, a proper-time gauge, and finally the Lorentzian path
 This book is about the dark clock, the constrained conformal mode of Books~0 to~II, so it
 starts with that variable.
 
-Book~I has already given the short answer to the question most often asked: constraining
-the conformal mode does not make gravity finite, because the divergences belong to the
-graviton, and the clock has no quanta. This chapter goes one level down, to the place
-where the conformal mode still decides something in quantum gravity: the sign of the
-semiclassical weight of a universe, and with it the old dispute between the no-boundary
-and the tunnelling wave functions. The clock turns out to have a precise say in it.
+Constraining a conformal variable does not by itself make gravity finite.
+There is another question we can ask in a much smaller setting. In a closed
+Friedmann universe, how does the energy of a clock change the barrier that
+appears in comparisons of the no-boundary and tunnelling wave functions?
 
-\begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
+\begin{tcolorbox}[colback=gray!5,colframe=gray!70!black,coltitle=white,boxrule=0.5pt,
   title={\bfseries Status of this chapter}]
 Sections~\ref{sec:cfp-sign} and~\ref{sec:cfp-remedies} review published results. The
 Euclidean reading of the clock as a distance function (Section~\ref{sec:cfp-euclid}) is
-elementary. The minisuperspace results of Section~\ref{sec:cfp-mini} are, to our
-knowledge, results of this book$^\dag$: a clock with any positive energy removes the smooth no-boundary
-cap; the semiclassical weight depends on the energy of the clock through its Euclidean
-clock time; and a universe with a cosmological amount of clock dust never passes through
-a Euclidean region. They are checked in \texttt{derivations/b3\_ch1\_noboundary\_dust.py}.
+elementary. Section~\ref{sec:cfp-mini} applies these ideas to homogeneous
+conserved dust$^\dag$. It gives a real-cap obstruction, the one-sided slope
+of a barrier integral and a critical energy. No choice of a wave function
+of the universe follows. The numerical checks are in
+\texttt{derivations/b3\_ch1\_noboundary\_dust.py}.
 \end{tcolorbox}
 
 % -----------------------------------------------------------------------------
@@ -53,52 +51,46 @@ transforms as
   \sqrt{-g}\,R = e^{2\sigma}\sqrt{-\hat g}\,\big(\hat R - 6\,\hat\Box\sigma
   - 6\,\hat g^{\mu\nu}\partial_\mu\sigma\partial_\nu\sigma\big),
 \end{equation}
-and after an integration by parts the Euclidean Einstein--Hilbert action with a
-cosmological constant becomes
+and in Euclidean signature, after integrating by parts on a closed manifold
+(or treating the boundary term separately), the bulk action with $\kappa=8\pi G$ becomes
 \begin{equation}
   S_E = -\frac{1}{2\kappa}\int d^4x\,\sqrt{\hat g}\,\Big[e^{2\sigma}\big(\hat R
   + 6\,(\hat\nabla\sigma)^2\big) - 2\Lambda\,e^{4\sigma}\Big].
   \label{eq:cfp-SE}
 \end{equation}
-The term $-(3/\kappa)\int e^{2\sigma}(\hat\nabla\sigma)^2$ is negative definite. A conformal
+The contribution $-(3/\kappa)\int d^4x\sqrt{\hat g}\,e^{2\sigma}(\hat\nabla\sigma)^2$ is nonpositive. A conformal
 factor that oscillates fast enough lowers the action without limit, and the weight
 $e^{-S_E}$ grows without bound. This is the \emph{conformal factor
 problem}~\cite{GHP1978}. Its Lorentzian counterpart is the wrong sign of the kinetic term of
 the scale factor in the Wheeler--DeWitt equation: the scale factor $a$ of a
 Friedmann universe enters the Hamiltonian constraint with a negative kinetic energy, while
-every matter field enters with a positive one.
+an ordinary homogeneous canonical scalar enters with a positive one.
 
-Book~I (the chapter on constraints) gave the classical reading. The conformal mode of
-general relativity is not a degree of freedom: it is fixed by the Hamiltonian constraint,
-through the Lichnerowicz--York equation, and a wrong sign in front of a constrained variable
-signals a constraint, not a ghost. The dark clock changes this classical count, since its
-mimetic constraint adds one degree of freedom, a pressureless dust whose energy is
-conserved along the flow of the clock~\cite{ChamseddineMukhanov2013,BrownKuchar1995}. What
-it does to the quantum problem is the subject of this chapter.
+In general relativity the constraints and gauge freedom remove the independent
+local conformal graviton. In suitable initial data the Hamiltonian constraint
+becomes an elliptic equation for a conformal factor. A sign in an unreduced
+action alone cannot diagnose a propagating ghost. In the minimal mimetic
+model the extra scalar describes irrotational dust. Its comoving mass is
+conserved for a constant potential, up to caustics~\cite{ChamseddineMukhanov2013,BrownKuchar1995}.
 
 % -----------------------------------------------------------------------------
 \section{Four remedies}\label{sec:cfp-remedies}
 
-\paragraph{Rotating the contour.} Gibbons, Hawking and Perry proposed to integrate the
-conformal factor along the imaginary axis, $\sigma\to i\sigma$, which makes the quadratic
-action positive~\cite{GHP1978}. The rotation is a prescription, not a derivation. At one
-loop around a solution it can be justified by the constraint structure: the modes that
-need rotating are those that the Hamiltonian constraint removes~\cite{Schleich1987,MazurMottola1990}.
+\paragraph{Rotating the contour.} Gibbons, Hawking and Perry deform the
+conformal integration to reverse the troublesome quadratic sign~\cite{GHP1978}.
+The relation to constraints can be studied around a chosen background
+at one loop~\cite{Schleich1987,MazurMottola1990}.
 
-\paragraph{Getting the measure right.} Mazur and Mottola showed that when the path
-integral is written over the physical variables, with the measure induced by the
-DeWitt supermetric, the wrong-sign conformal integration is compensated by a Jacobian, and
-the physical fluctuations have a positive action~\cite{MazurMottola1990}. The instability
-was an artefact of integrating over a variable that the constraints do not leave free.
+\paragraph{The measure.} A change to physical variables also changes the
+measure. Mazur and Mottola describe a Jacobian which matters for the conformal
+integral~\cite{MazurMottola1990}. The conclusion depends on the measure and
+on how the determinants are defined.
 
-\paragraph{Proper time.} Dasgupta and Loll went further, non-perturbatively. They fixed the
-gauge to proper-time coordinates, with a lapse equal to one, performed the Wick rotation on
-the physical configuration space, and found that the divergence due to the conformal modes is
-cancelled by a Faddeev--Popov determinant in the effective measure~\cite{DasguptaLoll2001}. The
-choice of gauge is the one that causal dynamical triangulations build into their lattice: a
-global proper time, with spatial slices glued in a causal order~\cite{AJL2000}. In that
-approach a four-dimensional universe with a de Sitter shape emerges from the sum over
-geometries; in Euclidean dynamical triangulations, without the time slicing, it does not.
+\paragraph{Proper time.} Dasgupta and Loll argue for a cancellation by the
+Faddeev--Popov determinant under assumptions on the effective
+measure~\cite{DasguptaLoll2001}. A preferred ordering by proper time also
+appears in foliated causal dynamical triangulations~\cite{AJL2000}.
+The continuum gauge argument and the lattice construction are distinct.
 
 \paragraph{Staying Lorentzian.} The most recent answer is not to rotate at all. Feldbrugge,
 Lehners and Turok computed the Lorentzian path integral of minisuperspace quantum cosmology,
@@ -113,11 +105,11 @@ the original authors have answered that the perturbations around that saddle are
 unstable~\cite{FLT2018}.
 
 \begin{keyresult}
-\textbf{What the conformal factor problem leaves open.} After forty years, the local
-problem is understood: in a well-defined measure, or a proper-time gauge, the wrong sign does
-no harm. What remains open is global: the \emph{sign} of the semiclassical exponent of a
-universe that comes out of a Euclidean region, $e^{\pm12\pi^2/\hbar\kappa\Lambda}$. It is
-decided by the contour of the conformal mode, which no physical principle has yet fixed.
+\textbf{What the conformal factor problem leaves open.} Local cancellations
+in specific formulations do not define a universal contour. Even in the
+homogeneous model, the sign of the real exponent
+$\pm12\pi^2/(\hbar\kappa\Lambda)$ depends on the boundary prescription
+and integration cycle.
 \end{keyresult}
 
 % -----------------------------------------------------------------------------
@@ -135,24 +127,22 @@ This is the eikonal equation. Its solutions are, locally, the distance functions
 Euclidean clock measures the geodesic distance from a point or from a hypersurface. Two
 consequences follow, both elementary.
 
-\paragraph{The clock gauge is the proper-time gauge.} Taking $\varphi$ as the time
-coordinate sets the lapse to one. The gauge that Dasgupta and Loll chose to tame the
-conformal divergence, and that causal dynamical triangulations build in, is the gauge in
-which the dark clock reads the time. In general relativity this gauge is a choice; with the
-clock it is a physical slicing, defined by a field, and the Hamiltonian that generates
-evolution in it is the physical Hamiltonian of Brown and Kucha\v{r}~\cite{BrownKuchar1995}. Book~I used
-this to write a Schr\"odinger equation in clock time.
+\paragraph{Proper time is a local gauge.} Taking $\varphi$ as coordinate
+sets the positive lapse to one. Comoving spatial coordinates may also set
+the shift to zero before caustics. This connects the clock to proper-time
+methods. It supplies neither a functional measure nor the independent spatial
+labels of the full Brown--Kucha\v{r} reference system~\cite{BrownKuchar1995}.
 
-\paragraph{Distance functions have a centre.} On the Euclidean four-sphere of radius
-$\ell = \sqrt{3/\Lambda}$, the no-boundary geometry, the distance from the south pole
-satisfies~\eqref{eq:cfp-eikonal} everywhere except at the pole, where it has a conical
-point. The scale factor along it is $a = \ell\sin(\varphi_E/\ell)$, and a dust of conserved
-energy $\mathcal C$ has density $\varepsilon = \mathcal C/(2\pi^2a^3)$, which diverges at the
-pole unless $\mathcal C = 0$. The smooth cap of the no-boundary proposal and a clock with
-energy do not fit together. The next section makes this precise.
+\paragraph{Where the clock fails.} On the round four-sphere the distance
+from the north pole solves~\eqref{eq:cfp-eikonal} away from both poles.
+It fails to be smooth even at the starting pole of a hemisphere. On a
+compact manifold without boundary every smooth real function has an
+extremum, so no such global unit-gradient clock exists. The metric can
+still close smoothly in the absence of dust. Positive homogeneous dust
+will obstruct even that metric construction.
 
 % -----------------------------------------------------------------------------
-\section{Minisuperspace with the clock$^\dag$}\label{sec:cfp-mini}
+\section{Minisuperspace with the clock\texorpdfstring{$^\dag$}{}}\label{sec:cfp-mini}
 
 Take a closed Friedmann universe, $ds^2 = -N^2dt^2 + a^2d\Omega_3^2$, with a cosmological
 constant $\Lambda = 3/\ell^2$ and the clock in its pure-dust form, without potential. The
@@ -169,10 +159,10 @@ $N = 1$,
   c \equiv \frac{\kappa\,\mathcal C}{6\pi^2},
   \label{eq:cfp-pa}
 \end{equation}
-which is the closed Friedmann equation $\dot a^2 = -1 + a^2/\ell^2 + c/a$ written for the
-momentum $p_a = -(12\pi^2/\kappa)\,a\dot a$. Where the bracket in~\eqref{eq:cfp-pa} is
-negative the region is classically forbidden, the wave function is exponential, and the
-geometry is Euclidean.
+which is the closed Friedmann equation $\dot a^2=-1+a^2/\ell^2+c/a$
+written for $p_a=-(12\pi^2/\kappa)a\dot a$. Negative $p_a^2$ defines a
+forbidden interval for real Lorentzian trajectories. The leading WKB
+solutions there are exponential away from the turning points.
 
 \paragraph{Without the clock ($c = 0$).} The forbidden region is $0<a<\ell$, the Euclidean
 hemisphere. The barrier exponent is
@@ -192,12 +182,12 @@ when they merge, at
 where the dust density is exactly twice the vacuum density: the Einstein static universe.
 Three statements follow.
 
-\begin{proposition}[No smooth cap with a wound clock$^\dag$]\label{prop:cfp-cap}
+\begin{proposition}[No smooth real cap with conserved dust$^\dag$]\label{prop:cfp-cap}
 For any $\mathcal C>0$, however small, there is no regular Euclidean solution that closes
 off at $a = 0$. The Euclidean Friedmann equation $(da/d\tau)^2 = 1 - a^2/\ell^2 - c/a$
 becomes negative as $a\to0$, so the regularity condition $a\simeq\tau$ of the no-boundary
-proposal cannot be met. The region near $a = 0$ is Lorentzian, and the universe begins at a
-dust singularity, not at a smooth pole.
+proposal cannot be met. This argument applies to the real homogeneous
+geometry with conserved dust. It says nothing about complex saddles.
 \end{proposition}
 
 \begin{proposition}[The price of a clock is its Euclidean time$^\dag$]\label{prop:cfp-price}
@@ -207,18 +197,22 @@ For small $\mathcal C$, the barrier exponent is
   \label{eq:cfp-price}
 \end{equation}
 and the coefficient $\pi\ell/2$ is the Euclidean clock time from the pole to the equator of
-the four-sphere. The two proposals weight a clock of energy $\mathcal C$ by
+the four-sphere. Formally continuing the two WKB signs and setting
+$W_\pm=\exp(\pm 2B/\hbar)$ gives, in units with light speed one,
 \begin{equation}
-  |\Psi_{\mathcal C}|^2 \propto \exp\!\Big(\pm\frac{24\pi^2}{\hbar\kappa\Lambda}
-  \mp \frac{\pi\ell\,\mathcal C}{\hbar c}\Big),
+ \log\frac{W_\pm(\mathcal C)}{W_\pm(0)}
+ =\mp\frac{\pi\ell\,\mathcal C}{\hbar}+o(\mathcal C).
 \end{equation}
-the upper sign for the no-boundary proposal, the lower for the tunnelling one.
+These factors compare barrier integrals. Proposition~\ref{prop:cfp-cap}
+precludes interpreting them as weights of regular real dust caps.
 \end{proposition}
 
 \noindent
 \emph{Proof.} Differentiate $B = (12\pi^2/\kappa)\int_{a_1}^{a_2}\sqrt{a\,(a - a^3/\ell^2 - c)}\,da$
-with respect to $\mathcal C$. The integrand vanishes at the turning points, so only the
-derivative under the integral remains, and at $c = 0$
+from the right at $\mathcal C=0$. Extend the integrand by zero over
+$[0,\ell]$ outside the turning points. By rationalising the difference of
+square roots, the difference quotient in $c$ is bounded in absolute value by
+$(1-a^2/\ell^2)^{-1/2}$, including the part cut off. Dominated convergence gives
 \begin{equation}
   \frac{\partial B}{\partial\mathcal C} = -\int_0^\ell\frac{da}{\sqrt{1 - a^2/\ell^2}}
   = -\frac{\pi\ell}{2}.
@@ -230,10 +224,12 @@ energy of the clock and the time it reads are conjugate, and in a Euclidean regi
 imaginary. The script checks the slope numerically, $\partial B/\partial\mathcal C = -1.5708\,\ell$, and
 the closed form of $B(0)$. \qed
 
-\begin{proposition}[A clock big enough has no Euclidean past$^\dag$]\label{prop:cfp-nobarrier}
-For $\mathcal C \ge \mathcal C_{\max}$ there is no forbidden region at all: the universe
-expands classically from the dust singularity into the de Sitter phase. A closed universe
-with the observed content and $|\Omega_k|<2\times10^{-3}$, whose dust is the clock, lies far
+\begin{proposition}[Disappearance of the barrier$^\dag$]\label{prop:cfp-nobarrier}
+For $\mathcal C\ge \mathcal C_{\max}=6\pi^2c_{\max}/\kappa$ there is no open
+forbidden interval. At equality the double root takes infinite proper time
+to reach on a nonstatic branch. Only strictly above it can one expanding
+trajectory run from $a=0$ to large $a$. For illustration, a closed
+dust--$\Lambda$ model with $\Omega_m=0.31$ and small negative $\Omega_k$ lies far
 above this threshold: $c/c_{\max} = 6\times10^3$ for $\Omega_k = -2\times10^{-3}$, and
 $6\times10^5$ for $\Omega_k = -10^{-4}$. Reaching the threshold would require the universe
 to sit on the loitering line, $\Omega_k\simeq-1.04$ for $\Omega_m = 0.31$.
@@ -250,59 +246,52 @@ $B(c)/B(0)$ & 1 & 0.763 & 0.515 & 0.260 & 0.052\\
 \end{center}
 The barrier with matter is not new: tunnelling from a small closed universe filled with
 radiation was studied by Atkatz and Pagels~\cite{AtkatzPagels1982}. What the clock adds is
-that the energy of the dust is the momentum conjugate to a physical time, so that the barrier
-exponent is read directly as a Euclidean duration.
+a physical interpretation of the derivative. The negative slope with respect
+to dust energy at zero equals a Euclidean duration.
 
 % -----------------------------------------------------------------------------
 \section{What it means for the universe}\label{sec:cfp-readings}
 
-The size of the effect is set by the exponent $\pi\ell\mathcal C/\hbar c$. With
-$\ell = c/(H_0\sqrt{\Omega_\Lambda}) = 1.6\times10^{26}$~m and $\mathcal C$ no smaller than the energy of
-cold dark matter in one Hubble volume, $2\times10^{69}$~J, it is $10^{121.5}$. Any cosmological
-amount of clock dust is therefore either forbidden or untouched by the semiclassical weight;
-there is no middle ground. Which of the two depends on where the dust of the clock comes from,
-and Book~I offers two answers.
+Restoring $c_{\rm light}$, the dimensionless scale of the linear term is
+$\pi\ell\mathcal C/(\hbar c_{\rm light})$. For $\ell=1.6\times10^{26}$~m and a
+reference energy of $2.15\times10^{69}$~J, roughly the cold dark matter
+in a Hubble sphere, it is of order $10^{121.5}$. A Hubble sphere is only
+a reference volume. The energy entering the closed model is integrated
+over the whole three-sphere. Extrapolating the linear expression through
+the disappearance of the barrier would give a spurious probability.
 
-\paragraph{Reading 1: the dust is primordial.} If the dust of the clock has been conserved since
-the beginning, Proposition~\ref{prop:cfp-nobarrier} applies. The universe never passed through
-a Euclidean region; there was no creation from nothing, and the dispute over the sign of the
-exponent has nothing to act on. The beginning is a Lorentzian dust singularity, which is the
-question of limiting curvature and the bounce treated in Book~I. On this reading the clock does
-not solve the conformal factor problem; it removes the place where its global part mattered.
+\paragraph{If the dust is primordial.} Conserved dust above the threshold
+allows Lorentzian expansion without a forbidden interval in this truncation.
+The singular small-$a$ branch still calls for physics beyond it.
 
-\paragraph{Reading 2: the dust is made by the potential.} Book~I showed that inflation dilutes
-any dust present before it, and that the dust of the clock can be created afterwards by its
-potential, with an adiabatic spectrum. On this reading the state before inflation can be a
-no-boundary state, and Proposition~\ref{prop:cfp-cap} says what it must contain: no clock dust
-at all. With the no-boundary sign, Proposition~\ref{prop:cfp-price} suppresses any primordial
-dust by $e^{-\pi\ell\mathcal C/\hbar c}$; with the tunnelling sign it would favour it, up to the
-threshold where the barrier disappears and Reading~1 takes over.
+\paragraph{If the potential supplies the dust.} With a varying potential
+the comoving dust energy can change. The late abundance then need not be
+the one entering a primordial calculation. Such a history requires its
+own field equations and boundary conditions.
 
 \begin{keyresult}
-\textbf{The clock and the creation of the universe$^\dag$.} Either the dust of the clock is
-primordial, and the universe has no Euclidean past, so the sign left open by the conformal factor
-problem plays no role; or the universe was created from a no-boundary state, which then contains
-no clock dust, and all the dark matter of the clock must be made later by its potential. The two
-readings are the two possibilities for the origin of the dust that Book~I left open, and the
-second one is the one that Book~I found consistent with the isocurvature bounds.
+\textbf{Two questions about the origin of the clock$^\dag$.} Smooth closure
+of the real homogeneous metric requires zero conserved dust. Disappearance
+of the forbidden interval requires a finite critical energy. Between the
+two limits a barrier and a small Lorentzian branch coexist. The clock
+distinguishes these statements without choosing the initial state.
 \end{keyresult}
 
 % -----------------------------------------------------------------------------
 \section{What this does not do}\label{sec:cfp-limits}
 
 \begin{itemize}
-\item \textbf{Flatness.} In a flat universe the energy $\mathcal C$ is not a physical
-  number: it can be absorbed in the normalisation of the scale factor. The statements above need a
-  closed universe, however large, and they become statements about the ratio of the dust to the
-  curvature. This is why the limits are quoted with $\Omega_k$.
+\item \textbf{Flatness.} The closed slices provide a finite invariant volume.
+  A noncompact flat model would need a specified cell to define a total
+  dust energy. The curvature threshold above does not carry over.
 \item \textbf{Semiclassical.} The weights are leading-order WKB exponents in minisuperspace, the
   same approximation as the comparison of the no-boundary and tunnelling proposals they extend.
   Perturbations, and the stability question raised by Feldbrugge, Lehners and Turok, are not
   treated here.
 \item \textbf{No measure on $\Lambda$.} The cosmological constant is held fixed. What the clock
   changes in the measures on $\Lambda$ is the subject of Chapter~\ref{ch:measures}.
-\item \textbf{No ultraviolet.} Nothing here touches the divergences of gravity, which belong to
-  the graviton (Book~I).
+\item \textbf{Ultraviolet behaviour.} A homogeneous truncation cannot
+address the ultraviolet divergences of the field theory.
 \end{itemize}
 
 % -----------------------------------------------------------------------------
@@ -319,15 +308,11 @@ volume.
 \renewcommand{\arraystretch}{1.2}
 \begin{tabular}{@{}lp{0.62\textwidth}@{}}
 \toprule
-\textbf{Established} & the conformal factor problem; contour rotation, the Mazur--Mottola
-measure, the proper-time cure of Dasgupta and Loll; the Lorentzian path integral and the
-unresolved sign of the semiclassical exponent.\\
-\textbf{Elementary} & the Euclidean clock obeys the eikonal equation; the clock gauge is the
-proper-time gauge.\\
-\textbf{This book$^\dag$} & no smooth no-boundary cap with a clock of positive energy; the barrier
-exponent $B(\mathcal C) = 12\pi^2/\kappa\Lambda - \pi\ell\mathcal C/2 + o(\mathcal C)$, whose slope
-is the Euclidean clock time; no Euclidean region for a cosmological amount of clock dust; the
-two readings for the origin of the dust.\\
+\textbf{Established} & the Euclidean sign problem and alternative prescriptions.\\
+\textbf{Elementary} & local distance equation and proper-time gauge.\\
+\textbf{This book$^\dag$} & positive conserved dust obstructs a smooth real
+cap, $B'(0^+)=-\pi\ell/2$, and the double root separates histories with
+and without an open forbidden interval in closed dust--$\Lambda$ cosmology.\\
 \textbf{Not done} & perturbations; flat universes; measures on $\Lambda$.\\
 \bottomrule
 \end{tabular}}

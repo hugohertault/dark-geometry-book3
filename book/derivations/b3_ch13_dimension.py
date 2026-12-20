@@ -25,7 +25,7 @@ for s in (1e-4,1.0,1e4):
 rs=np.logspace(0,6,7); thm=1e9
 V=[ (4*math.pi*r**2/thm)*(1-((9*r/(4*thm**2))**(1/3)/r)**1.5/2) for r in rs]
 slope=np.polyfit(np.log(rs),np.log(V),1)[0]; print('   clock ball at limiting curvature: V ~ r_s^%.4f'%slope)
-ok(abs(slope-2)<1e-3,'the compressed clock ball scales as r_s^2 (spatial volume 3 -> 2), not as a spectral 4 -> 2')
+ok(abs(slope-2)<1e-3,'shell sum scales approximately as r_s^2 over the sampled range, independent of the heat kernel')
 # 4. Ehrenfest: stable circular orbits for force ~ r^{1-D}: L_eff'' > 0 iff D < 4
 stab=[D for D in range(2,7) if (3-(D-1))>0]   # stability condition for F ~ r^{-n}: n < 3, here n = D-1
 print('   stable Newtonian orbits for D in',stab)

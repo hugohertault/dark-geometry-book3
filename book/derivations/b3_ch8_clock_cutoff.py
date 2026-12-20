@@ -30,25 +30,37 @@ def solveA(h,omc,phi0):
     return math.exp(brentq(f,math.log(1e-6*phi0**2*0.3),math.log(10*phi0**2*0.5+1e-300)+5,xtol=1e-12))
 def chi2(h,omc,phi0):
     A=solveA(h,omc,phi0); H,t,Rc,V=evolve(A,omc,phi0)
-    o=like.observables(lna,H[:,None],OB,Rc[-1]*0+omc+OB)   # CMB prior uses early omega_m (Rc frozen before z~10)
+    o=like.observables(lna,H[:,None],OB,omc+OB)   # CMB prior uses early omega_m (Rc frozen before z~10)
     return float(o['cmb'][0]+o['bao'][0]+o['sn'][0]),A,H,t,Rc,V
 # sanity: phi0 huge -> LCDM (1422.03)
 c_l=chi2(0.6831,0.1197,1e9)[0]
 ok(abs(c_l-1422.03)<0.1,'phi0 -> infinity reproduces LCDM: chi2=%.2f'%c_l)
+def reference(p):
+    h,omc=p
+    H=like.H_w0wa(lna,h,omc,OB)
+    o=like.observables(lna,H[:,None],OB,omc+OB)
+    return float((o['cmb']+o['bao']+o['sn'])[0])
+base=minimize(reference,[0.68,0.119],method='Nelder-Mead',options={'xatol':1e-7,'fatol':1e-6})
+assert base.success
+ref=float(base.fun)
 res=[]
 for lphi in [3.5,3.75,4.0,4.25,4.5,5.0,6.0]:
     phi0=10**lphi
     r=minimize(lambda p: chi2(p[0],p[1],phi0)[0] if 0.6<p[0]<0.8 and 0.08<p[1]<0.16 else 1e9,[0.68,0.12],method='Nelder-Mead',options=dict(xatol=1e-5,fatol=1e-3))
     X,A,H,t,Rc,V=chi2(r.x[0],r.x[1],phi0)
-    t0=t[-1]; n=math.sqrt(A/3)  # V = 3 n^2 M^2/L^2 -> in these units 3 M^2 H^2 = rho C^2 H^2... n^2 = A/(3 C^2)
-    n=math.sqrt(A)/(math.sqrt(3)*C)
-    # effective w of the "dark energy" in an LCDM split: rho_DE,eff = rho_tot - (omc_early a^-3 + ...)
-    i=np.argmin(abs(a-0.1)); omc_eff=Rc[i]
-    rde=V+(Rc-omc_eff)*a**-3
-    wde=-1-np.gradient(np.log(rde),lna)/3
-    res.append(dict(log10_phi0_Mpc=lphi,chi2=X,dchi2=X-1422.03,h=r.x[0],omc=r.x[1],n=n,phi0_over_t0=phi0/t0,w0_eff=float(wde[-1]),dust_gain=float(Rc[-1]/Rc[0]-1)))
-    print('   phi0=10^%.2f Mpc (phi0/t0=%.2f)  chi2=%.2f (d=%+.2f)  n=%.3f  w_eff(0)=%.3f  dust gained since early times=%.1f%%'%(lphi,phi0/t0,X,X-1422.03,n,wde[-1],100*(Rc[-1]/Rc[0]-1)))
+    assert r.success
+    # rho_unit = 3 Mred^2 (100 km/s/Mpc)^2, C=c/(100 km/s/Mpc).
+    # Hence V/rho_unit = n^2 C^2/(t+phi0)^2 with both lengths in Mpc.
+    t0=t[-1]; n=math.sqrt(A)/C
+    assert np.max(np.abs((n*C/(t+phi0))**2/V-1))<1e-12
+    # Subtract the initial conserved dust reference at all epochs.
+    # Total dark pressure is -V. The analytic split avoids log of a negative residual.
+    rde=V+(Rc-Rc[0])*a**-3
+    assert (rde>0).all() and np.min(np.diff(Rc))>-1.e-11
+    wde=-V/rde
+    res.append(dict(log10_phi0_Mpc=lphi,chi2=X,dchi2=X-ref,h=r.x[0],omc=r.x[1],n=n,phi0_over_t0=phi0/t0,w0_eff=float(wde[-1]),dust_gain=float(Rc[-1]/Rc[0]-1)))
+    print('   phi0=10^%.2f Mpc (phi0/t0=%.2f)  chi2=%.2f (d=%+.2f)  n=%.3f  w_eff(0)=%.3f  dust gained since early times=%.1f%%'%(lphi,phi0/t0,X,X-ref,n,wde[-1],100*(Rc[-1]/Rc[0]-1)))
 best=min(res,key=lambda d:d['chi2'])
-ok(best['dchi2']>-4,'the clock cutoff V=3n^2M^2/(t+phi0)^2 gives no significant improvement over LCDM (best d chi2=%+.2f)'%best['dchi2'])
-ok(all(r['w0_eff']>-1 for r in res),'it is quintessence-like (w_eff>-1): it cannot produce the phantom crossing preferred by DESI')
+ok(best['dchi2']>-4,'the smallest sampled cost differs from LCDM by less than 4 on the improving side (best d chi2=%+.2f)'%best['dchi2'])
+ok(all(r['w0_eff']>-1 for r in res),'w_eff(0)>-1 for the initial-dust split on the seven sampled profiles')
 json.dump(res,open(HERE+'b3_ch8_clock_cutoff.json','w'),indent=1)

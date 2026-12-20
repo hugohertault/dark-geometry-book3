@@ -36,5 +36,5 @@ ok(abs(fw-7/3)<1e-12 and abs(cw-13/12)<1e-12,'light cone, window equal to the ag
 # 6. the Hubble sphere of a flat Friedmann universe, a ~ t^n: proper radius R = 1/H = t/n, comoving observers at R move at H R = 1,
 #    so the sphere moves at v = |dR/dt - 1| = |1/n - 1| = |q| relative to them
 for name,n,q in (('dust',2/3,0.5),('radiation',0.5,1.0)):
-    ok(abs(abs(1/n-1)-q)<1e-12,'Hubble sphere, %s: speed of the cut = |q| = %.2f (not null)'%(name,q))
+    ok(abs(abs(1/n-1)-q)<1e-12,'Hubble sphere, %s: speed of the cut = |q| = %.2f (%s)'%(name,q,'null' if q==1 else 'timelike'))
 print('   de Sitter: R = 1/H constant, comoving observers cross it at the speed of light: |q| = 1, null')

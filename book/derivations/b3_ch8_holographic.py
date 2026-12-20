@@ -22,17 +22,6 @@ print('   rho_crit^(1/4) = %.2f meV ; rho_Lambda^(1/4) = %.2f meV'%(E4(rhoc),E4(
 # CKN saturation with L = Hubble radius is the Friedmann equation: rho_max = 3 c^2/(8 pi G L^2) * (c^2) = rho_crit
 ok(abs(3*c**2/(8*math.pi*G*(c/H0)**2)*c**2/rhoc-1)<1e-12,'CKN bound with L = c/H is the critical density (Friedmann): no prediction without a choice of L')
 # --- 1. Li HDE: rho_DE = 3 cH^2 M^2 / R_E^2 ; w_DE = -1/3 - 2 sqrt(Om_DE)/(3 cH)
-def H_hde(h,omc,cH):
-    om=(omc+OB)/h**2; orr=OMR/h**2; od0=1-om-orr
-    def rhs(x,y):
-        lnH,lnOd=y; Od=math.exp(lnOd); a=math.exp(x)
-        Or=orr*a**-4*math.exp(-2*lnH)
-        wde=-1/3-2*math.sqrt(Od)/(3*cH); wt=Or/3+wde*Od
-        return [-1.5*(1+wt), -3*(1+wde)+3*(1+wt)]
-    s=solve_ivp(rhs,[0,lna[0]],[0,math.log(od0)],t_eval=lna[::-1],rtol=1e-8,atol=1e-10)
-    lnH=s.y[0][::-1]; Od=np.exp(s.y[1][::-1])
-    return h*np.exp(lnH)/C*100/100, Od   # H in 1/Mpc: h*100 km/s/Mpc / c ; C = c in km/s /100? check below
-# calibrate unit: like.H_w0wa returns sqrt(..)/C with omegas (h^2 units), so H0 = h/C
 def Hcurve(h,omc,cH):
     om=(omc+OB); orr=OMR
     def rhs(x,y):
@@ -66,7 +55,7 @@ H,Od=Hcurve(h,omc,cH); a=np.exp(lna)
 wde=-1/3-2*np.sqrt(Od)/(3*cH)
 for z in (0,0.5,1,2):
     i=np.argmin(abs(lna+math.log1p(z))); print('   z=%.1f  Om_DE=%.3f  w_DE=%.3f'%(z,Od[i],wde[i]))
-ok(wde[-1]<-1,'best-fit HDE crosses into the phantom regime today (c<1): w_DE(0)=%.3f'%wde[-1])
+ok(wde[-1]<-1,'best-fit HDE crosses into the phantom regime today (n<sqrt(Omega_DE0)): w_DE(0)=%.3f'%wde[-1])
 # --- 2. clock reading: V = -w rho_DE, eps = rho_c + (1+w) rho_DE (as Ch.2); restricted monotonicity bound
 E2=(H*C/h)**2
 rde=Od*E2                         # units rho_crit0 (h-free)
@@ -79,13 +68,20 @@ m=a>0.2
 viol=m&(dV<bound)
 zz=1/a-1
 print('   min eps/rho_c over z<4: %.3f'%(eps[m]/(oc*a[m]**-3)).min())
-ok((eps[m]>0).all(),'clock dust stays positive for z<4')
+ok((eps[m]>0).all(),'clock dust stays positive for 0<=z<4 on the grid')
 if viol.any(): print('   restricted monotonicity bound violated for z in (%.2f, %.2f)'%(zz[viol].min(),zz[viol].max()))
-else: print('   restricted monotonicity bound respected for z<4')
-ok(not viol.any(),'HDE read as a clock respects the restricted monotonicity bound (Book I) for z<4')
+else: print('   restricted monotonicity bound respected for 0<=z<4 on the grid')
+ok(not viol.any(),'HDE read as a clock respects the restricted monotonicity bound (Book I) for 0<=z<4 on the grid')
 # phantom: (1+w)<0 means eps < CDM today: dust deficit
 print('   dust today / CDM = %.3f ; V(0)/rho_DE0 = %.3f'%(eps[-1]/oc,V[-1]/rde[-1]))
 # --- 3. Hubble-scale cutoff (Hsu 2004): rho_DE = 3c^2 M^2 H^2 -> Om_DE constant; with exchange (clock): Om_DE = c^2 at all times
-print('   Hubble cutoff: Om_DE = const = 0.69 at all z  ->  BBN/CMB need Om_DE(z=1100) < ~0.02: excluded with or without exchange')
+# Direct profiles with cH fixed. Vary h and omc.
+profiles=[]
+for fixed in (0.6,0.8):
+    fit=minimize(lambda p:chi2_hde([p[0],p[1],fixed]),[0.68,0.119],method="Nelder-Mead",options=dict(xatol=1e-7,fatol=1e-6))
+    assert fit.success
+    profiles.append(dict(n=fixed,h=fit.x[0],omc=fit.x[1],chi2=fit.fun))
+    print('   fixed n %.2f: chi2 %.6f  difference %+.6f'%(fixed,fit.fun,fit.fun-rl.fun))
+ok(rl.success and best.success and min(r['chi2'] for r in profiles)>best.fun,'profile costs at n=.6 and .8 exceed free fit')
 json.dump(dict(lcdm=dict(chi2=rl.fun,h=rl.x[0],omc=rl.x[1]),hde=dict(chi2=best.fun,h=h,omc=omc,c=cH,w0=float(wde[-1])),
-  second_law_violated=bool(viol.any())),open(HERE+'b3_ch8_holographic.json','w'),indent=1)
+  profiles=profiles,restricted_violation_on_grid=bool(viol.any())),open(HERE+'b3_ch8_holographic.json','w'),indent=1)

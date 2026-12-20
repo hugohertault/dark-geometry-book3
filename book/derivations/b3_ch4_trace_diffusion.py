@@ -40,18 +40,21 @@ def chi2(omc,x,**kw):
     o=like.observables(lna,H[:,None],OB,omc+OB)
     tot=float(o['cmb'][0]+o['bao'][0]+o['sn'][0])
     return tot,dict(h=float(o['h'][0]),OmL=float(rL/(o['h'][0])**2),omc0=float(rc))
+ok=lambda c,m: print(('PASS ' if c else 'FAIL ')+m)
 out={}
 # 0. LCDM reference with this integrator (x=0, L0 free)
 def lc(p):
     H=np.sqrt(((p[1])*a**-3+OB*a**-3+OMR*a**-4+p[0]))/C
     o=like.observables(lna,H[:,None],OB,p[1]+OB); return float(o['cmb'][0]+o['bao'][0]+o['sn'][0])
 r=minimize(lc,[0.32,0.12],method='Nelder-Mead',options=dict(xatol=1e-6,fatol=1e-4,maxiter=4000))
+assert r.success
 out['lcdm']=dict(chi2=r.fun,omL=r.x[0],omc=r.x[1]); print('LCDM chi2 = %.2f (reference 1422.03)'%r.fun)
 # 1. Trace-weighted feeding, Lambda_0 = 0 (predictive)
 best=None
 for lx0 in (-6.5,-6.2,-5.9):
     r=minimize(lambda p: chi2(p[0],10**p[1])[0],[0.12,lx0],method='Nelder-Mead',options=dict(xatol=1e-6,fatol=1e-3,maxiter=3000))
     if best is None or r.fun<best.fun: best=r
+assert best.success
 best.x=np.array([best.x[0],10**best.x[1]])
 c,info=chi2(*best.x); out['trace_L0zero']=dict(chi2=c,dchi2=c-out['lcdm']['chi2'],omc=best.x[0],x=best.x[1],**info)
 print('trace-weighted, Lambda0=0 : chi2=%.2f  dchi2=%+.1f  x=%.4e (xi/H0=%.3e) h=%.4f'%(c,c-out['lcdm']['chi2'],best.x[1],best.x[1]/info['h'],info['h']))
@@ -67,6 +70,7 @@ print('   radiation era: rho_L gained per e-fold = %.3e (omega units), i.e. Lamb
 out['trace_L0zero']['per_efold_rad']=src
 # 2. Trace-weighted feeding with Lambda_0 free
 r=minimize(lambda p: chi2(p[0],abs(p[1])*1e-6,L0=p[2])[0] if p[2]>=0 else 1e9,[0.12,0.1,0.3],method='Nelder-Mead',options=dict(xatol=1e-7,fatol=1e-3,maxiter=4000))
+assert r.success
 r.x=np.array([r.x[0],abs(r.x[1])*1e-6,r.x[2]])
 c,info=chi2(r.x[0],r.x[1],L0=r.x[2]); out['trace_L0free']=dict(chi2=c,dchi2=c-out['lcdm']['chi2'],omc=r.x[0],x=r.x[1],L0=r.x[2],**info)
 print('trace-weighted, Lambda0 free: chi2=%.2f dchi2=%+.1f x=%.4e (xi/H0=%.3e), fed fraction of Lambda = %.2f'%(c,c-out['lcdm']['chi2'],r.x[1],r.x[1]/info['h'],1-r.x[2]/(info['OmL']*info['h']**2)))
@@ -79,4 +83,7 @@ def needed_x(weight,ai=None):
 for ai in (1e-6,1e-4,1e-3):
     xc=needed_x('const',ai); print('   constant rate from a_i=%g : x needed = %.3e'%(ai,xc))
     out.setdefault('const_ai',{})[str(ai)]=xc
+ok(abs(out['lcdm']['chi2']-1422.0256)<0.01,'distance likelihood matches the reference')
+ok(abs(out['trace_L0zero']['dchi2'])<0.01 and abs(out['trace_L0free']['dchi2'])<0.01,'trace-weighted comparisons have |delta chi2| < .01')
+ok(src>0 and all(abs(v+1)<2e-6 for v in out['trace_L0zero']['w'].values()),'early source and four low-redshift samples')
 json.dump(out,open(HERE+'b3_ch4_trace_diffusion.json','w'),indent=1)

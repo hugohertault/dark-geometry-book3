@@ -18,6 +18,12 @@
 \tcbset{breakable,enhanced jigsaw}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage{xurl}
+\hypersetup{pdftitle={Dark Geometry, Book Three - Quantum Geometry},pdfauthor={Hugo Hertault},pdfsubject={The Clock and Quantum Gravity},pdfdisplaydoctitle=true}
+\setlength{\headheight}{14pt}
+\makeatletter
+\renewcommand{\cleardoublepage}{\clearpage\if@twoside\ifodd\c@page\else
+\hbox{}\thispagestyle{empty}\newpage\fi\fi}
+\makeatother
 \sloppy
 \usepackage{needspace}
 \usepackage{longtable}
@@ -66,14 +72,14 @@ the Dark Geometry series, after \textit{Book Zero}, \textit{Book One} and \texti
 \noindent\copyright\ Hugo Hertault, 2026. Tahiti, French Polynesia.\\[1em]
 \noindent The text, sources and scripts of this book are released under the MIT
 License.\\[1em]
-\noindent Code, data and the sources of this book:\\
+\noindent Author's code repositories\\
 \url{https://github.com/hugohertault}\\[0.6em]
-\noindent The Dark Geometry series on Zenodo:\\ \url{https://zenodo.org/communities/dark_geometry}
+\noindent The Dark Geometry series on Zenodo\\ \url{https://zenodo.org/communities/dark_geometry}
 \vspace*{2cm}
 \normalsize
 \cleardoublepage
 \input{00_frontmatter}
-\tableofcontents
+{\small\tableofcontents\clearpage}
 \mainmatter
 \part{The Conformal Mode in Quantum Gravity}
 \partintro{The conformal mode is the one part of the metric that quantum gravity has never known
@@ -93,9 +99,10 @@ unimodular gravity, and in the quantisation of volume.}
 \input{12_chapitre12}
 \input{13_chapitre13}
 \input{14_chapitre14}
-\input{92_epilogue}
+\cleardoublepage\input{92_epilogue}
 \appendix
 \input{90_appendix}
 \backmatter
 \input{99_bibliography}
+\cleardoublepage
 \end{document}

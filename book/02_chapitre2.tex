@@ -2,7 +2,7 @@
 % Dark Geometry — Book III — Quantum Geometry
 % Chapter 2: Unimodular Gravity and the Clock
 % (c) Hugo Hertault 2026, MIT License
-% Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
+% Symbols indicate developments and hypotheses (dagger) or numerical coincidences (star). See front matter.
 % Checks: derivations/b3_ch2_unimodular_clock.py, derivations/b3_ch2_time_equation.py.
 % =============================================================================
 
@@ -19,18 +19,16 @@ is a momentum waiting for its time.''
 Chapter~\ref{ch:cfp} ended on a pair: the energy of the dust of the clock and the time it
 reads are conjugate. The cosmological constant has the same structure in unimodular
 gravity, where it is conjugate to the four-volume. This chapter puts the two side by side.
-Unimodular gravity is the oldest and the most conservative way of treating the conformal
-mode differently from the rest of the metric, and its modern extension, in which the
-cosmological ``constant'' absorbs energy that matter fails to conserve, turns out to be the
-dark clock under another name.
+In one extension of unimodular gravity an effective cosmological term
+exchanges energy with matter. We will identify a sector whose local field
+equations also describe a dark clock.
 
-\begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
+\begin{tcolorbox}[colback=gray!5,colframe=gray!70!black,coltitle=white,boxrule=0.5pt,
   title={\bfseries Status of this chapter}]
 Sections~\ref{sec:um-classic} and~\ref{sec:um-HT} review published results. The comparison of
-Section~\ref{sec:um-local} is elementary. The identity of Section~\ref{sec:um-diffusion}, between
-the dark clock with a potential and nonconservative unimodular gravity, is to our knowledge
-a result of this book$^\dag$ (after a targeted search), and so are its consequences and the time equation of
-Section~\ref{sec:um-timeeq}. Checks: \texttt{derivations/b3\_ch2\_unimodular\_clock.py} and
+Section~\ref{sec:um-local} is elementary. Sections~\ref{sec:um-diffusion}
+and~\ref{sec:um-timeeq} develop the correspondence and its limitations$^\dag$.
+Checks are in \texttt{derivations/b3\_ch2\_unimodular\_clock.py} and
 \texttt{b3\_ch2\_time\_equation.py}.
 \end{tcolorbox}
 
@@ -48,12 +46,11 @@ Taking the divergence and using the Bianchi identity and $\nabla^\mu T_{\mu\nu} 
 $\partial_\nu(R + \kappa T) = 0$, so $R + \kappa T = 4\Lambda$ with $\Lambda$ a constant of
 integration. Substituted back, this is Einstein's equation with a cosmological
 constant~\cite{Weinberg1989,Ellis2011}. Two features matter here. A constant vacuum energy
-$T_{\mu\nu} = -\rho_{\rm vac}g_{\mu\nu}$ drops out of~\eqref{eq:um-tracefree} entirely: it does
-not gravitate, whatever its size. And $\Lambda$ is not a parameter of the action but a property
-of the solution, fixed by initial data. The problem of the cosmological constant becomes the
-problem of why this integration constant is small, which is a change of the question and not an
-answer to it. Book~I recalled that the perturbative quantum theories of unimodular gravity and
-general relativity agree in the ultraviolet.
+$T_{\mu\nu}=-\rho_{\rm vac}g_{\mu\nu}$ drops out of the trace-free
+equation. In the reconstructed equation the combination that fixes the
+curvature is $\Lambda+\kappa\rho_{\rm vac}$. A constant shift can be
+absorbed by changing the integration constant. This observation leaves
+the observed small value of the combination unexplained.
 
 % -----------------------------------------------------------------------------
 \section{The cosmological constant as a momentum}\label{sec:um-HT}
@@ -66,14 +63,14 @@ $\mathcal T^\mu$ and promoting $\Lambda$ to a field~\cite{HenneauxTeitelboim1989
 \end{equation}
 Variation with respect to $\mathcal T^\mu$ makes $\Lambda$ constant; variation with respect to
 $\Lambda$ gives $\partial_\mu\mathcal T^\mu = \sqrt{-g}$, so that
-$T_\Lambda = \int d^3x\,\mathcal T^0$ is the four-volume to the past of a slice. In the Hamiltonian
+$T_\Lambda=\int d^3x\,\mathcal T^0$ changes by the intervening four-volume
+if the spatial boundary flux vanishes. Its zero is conventional. In the Hamiltonian
 form, $\Lambda/\kappa$ and $T_\Lambda$ are canonically conjugate. Unruh proposed to use
 $T_\Lambda$ as the time of quantum gravity, with a Schr\"odinger equation in place of the
 Wheeler--DeWitt equation~\cite{Unruh1989}, and a wave function of fixed $\Lambda$ becomes a
-stationary state of this time. The construction generalises: every constant of nature that is
-promoted to an integration constant has a conjugate time~\cite{Magueijo2021}. For the cosmological
-constant it is the four-volume, for dust it is proper time, for radiation conformal time. The
-first and the second will matter in this book.
+stationary state in this representation. Related choices of conjugate
+times exist for other constants promoted to canonical momenta, including
+dust proper time in homogeneous models~\cite{Magueijo2021}.
 
 \paragraph{Kucha\v{r}'s objection.} Kucha\v{r} showed why unimodular time does not solve the
 problem of time~\cite{Kuchar1991}. The four-volume labels only equivalence classes of
@@ -86,12 +83,12 @@ and of general relativity differ only by a boundary phase and the conservation o
 $\Lambda$~\cite{BuchmullerDragon2022}: the reformulation does not by itself make $\Lambda$ small.
 
 % -----------------------------------------------------------------------------
-\section{The clock is the local version}\label{sec:um-local}
+\section{A local clock and a global volume}\label{sec:um-local}
 
-The dark clock answers Kucha\v{r}'s objection, and the answer is in fact his own: a few years
-later, with Brown, he proposed a dust whose proper time provides exactly the hypertime that
-unimodular time lacks~\cite{BrownKuchar1995}. Book~0 showed that this dust is the conformal mode
-released by the mimetic constraint. Side by side:
+Brown and Kucha\v{r} introduced dust with local proper times and independent
+spatial labels~\cite{BrownKuchar1995}. A mimetic scalar supplies one
+irrotational time function before caustics. The comparison is useful even
+without the extra spatial reference fields.
 
 \begin{center}
 \renewcommand{\arraystretch}{1.25}
@@ -99,27 +96,28 @@ released by the mimetic constraint. Side by side:
 \toprule
  & \textbf{Unimodular gravity} & \textbf{Dark clock (no potential)}\\
 \midrule
-Equation dropped & trace of Einstein's equations & trace, solved for the dust density\\
+Trace & reconstructed by integration & can determine dust density\\
 Integration constant & one number, $\Lambda$ & a function $\mathcal C(\vec x)$ on the
 comoving slices\\
 Conjugate time & four-volume $T_\Lambda$ (global) & proper time $\varphi(x)$ (local)\\
-Tensor it adds & $-\Lambda g_{\mu\nu}$ & $\varepsilon\,u_\mu u_\nu$, $\varepsilon a^3 = \mathcal C$\\
-Hypertime & no (Kucha\v{r}) & yes (Brown--Kucha\v{r})\\
+Effective source & $-(\Lambda/\kappa)g_{\mu\nu}$ & $\varepsilon u_\mu u_\nu$\\
+Time labels & one global number & local scalar, no dust rods\\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \noindent
-Both theories treat the trace of Einstein's equations as something other than a field equation.
-Unimodular gravity integrates it into a constant in spacetime; the clock integrates it along its
-own worldlines. The two can coexist: a clock in a unimodular theory has both a global $\Lambda$ and
-a local $\mathcal C(\vec x)$. The two constants should not be confused. In the mimetic action the
-constant part $V_0$ of the potential is a parameter; $\Lambda$ is a constant of integration only in the
-unimodular formulation. In the field equations the two are degenerate (Book~0), and in the combined
-theory their sum is the Henneaux--Teitelboim momentum.
+For smooth irrotational dust in synchronous comoving coordinates
+$\partial_\varphi(\sqrt{\gamma}\,\varepsilon)=0$, where $\gamma$ is
+the spatial metric determinant. The conserved density
+$\mathcal C(\vec x)$ reduces to $a^3\varepsilon$ per unit comoving volume
+in the homogeneous case. A global $\Lambda$ and this local dust can coexist.
+A constant $V_0$ in the potential shifts the effective curvature by
+$\kappa V_0$. In the displayed action the momentum conjugate to
+$T_\Lambda$ remains $\Lambda/\kappa$.
 
 % -----------------------------------------------------------------------------
-\section{Nonconservative unimodular gravity is the dark clock$^\dag$}\label{sec:um-diffusion}
+\section{The clock sector of unimodular diffusion\texorpdfstring{$^\dag$}{}}\label{sec:um-diffusion}
 
 \paragraph{The proposal.} Josset, Perez and Sudarsky observed that unimodular gravity tolerates
 a violation of energy conservation~\cite{JPS2017}. Since only the trace-free equations hold, the
@@ -131,7 +129,8 @@ divergence of the trace-free part gives
 \end{gathered}
   \label{eq:um-JPS}
 \end{equation}
-consistent provided the current is closed, $dJ = 0$. Energy lost by matter is stored in an
+consistent locally when $dJ=0$. A single global $Q$ requires exactness.
+Energy exchanged with matter enters an
 effective cosmological term $\Lambda_{\rm eff} = \Lambda_0 + \kappa Q$. They estimated the size of
 the effect for collapse models and for the diffusion expected from a discrete
 spacetime~\cite{JPS2017,PerezSudarsky2019}, and the cosmology of such diffusion has been fitted
@@ -152,15 +151,18 @@ This is~\eqref{eq:um-JPS} with $Q = V(\varphi)$ and the non-conserved matter bei
 clock.
 
 \begin{proposition}[Diffusion as a clock$^\dag$]\label{prop:um-diffusion}
-The dark clock with potential $V$ is nonconservative unimodular gravity in which the energy
-that is not conserved is that of the clock dust and $Q = V(\varphi)$. Conversely, a
-nonconservative unimodular model in which the violation is carried by a pressureless geodesic
-component, and $Q$ is constant on the slices of its proper time, is a dark clock with potential
-$V = Q$.
+At the level of local field equations, the clock is a solution of the
+exchange model with $Q=V(\varphi)$, all other matter separately conserved.
+Conversely, suppose the exchanging dust has a smooth unit velocity
+$u_\mu=-\partial_\mu\varphi$ before caustics and $Q$ is constant on each
+connected proper-time slice. Locally $Q=V(\varphi)$, and contraction of
+the exchange equation gives $\nabla_\mu(\varepsilon u^\mu)=-V'(\varphi)$,
+the clock equation. Equivalence of actions, state spaces or arbitrary
+diffusion currents does not follow.
 \end{proposition}
 
 \noindent
-The identity answers the two choices left open, and adds three statements.
+This choice of sector has five consequences.
 \begin{enumerate}
 \item \textbf{The current is closed automatically.} $J_\nu = V'(\varphi)\,\partial_\nu\varphi$ is a
   gradient; no condition has to be imposed.
@@ -170,11 +172,11 @@ The identity answers the two choices left open, and adds three statements.
 \item \textbf{Only the dark dust diffuses.} Baryons are not the clock. In the parametrisation of
   Ref.~\cite{Landau2023}, the fraction of the energy taken from ordinary matter must vanish.
 \item \textbf{One direction would be bounded.} Book~I conjectures that the share of the clock in the
-  trace ratio of the Hubble diamond, $\mathcal I_{\rm clock} = (\varepsilon+4V)/10\rho_{\rm tot}$, never
+  trace ratio of the chosen Hubble region, $\mathcal I_{\rm clock}=(\varepsilon+4V)/(10\rho_{\rm tot})$, never
   decreases (the monotonicity conjecture$^\dag$ in its restricted form). If it holds, it bounds how fast the
-  potential may fall, $\dot V \ge -H[w_{\rm tot}\varepsilon + 4(1+w_{\rm tot})V]$: energy may flow
-  from the dust into $\Lambda_{\rm eff}$ at any rate, but back from $\Lambda_{\rm eff}$ into the
-  dust only slowly.
+  potential may fall, $\dot V \ge -H[w_{\rm tot}\varepsilon + 4(1+w_{\rm tot})V]$,
+  by total conservation. This is a one-sided condition, subject also to
+  nonnegative dust density.
 \item \textbf{$\Lambda_{\rm eff}$ is a function of the clock.} It is constant on the slices of the
   clock and varies only from one slice to the next. A $\Lambda_{\rm eff}$ that varies along a slice
   is outside the clock.
@@ -187,61 +189,68 @@ distance priors: $w_0 = -0.849$, $w_a = -0.56$, $h = 0.6776$, $\chi^2 = 1413.50$
 dark sector as a clock: $V = -w\rho_{\rm DE}$ and $\varepsilon = \rho_{\rm c} + (1+w)\rho_{\rm DE}$, with
 $\rho_c\propto a^{-3}$ the conserved reference dust of that fit. The script finds:
 \begin{itemize}
-\item $\Lambda_{\rm eff} = \kappa V$ rises from $z = 3$ to a maximum at $z = 0.783$ ($0.786$ with the rounded parameters above), taking from
-  the dust an energy equal to $31\%$ of the dark energy of today, then falls, returning $28\%$;
-\item the dust density is $4\%$ below the reference dust at $z = 1$ and $39\%$ above it today; it
-  stays positive;
-\item the bound of item~4 is satisfied at every redshift $z\ge0$. This is a statement about the best
-  fit. On posterior chains of the CPL form about a quarter of the samples violate the bound, always at
-  $z = 0$ (Book~I), and the CPL form extrapolated into the future violates it.
+\item For $\Lambda_0=0$, $V$ peaks at $z=0.786$ with the rounded parameters.
+Its rise from $z=3$ is $31\%$ of today's dark energy density and its later
+fall is $28\%$. These are density changes. The corresponding change in
+comoving dust energy per unit coordinate volume is $-\int a^3\,dV$.
+\item The clock dust density lies about $4\%$ below the reference dust at
+$z=1$ and $39\%$ above it today. It is positive on the sampled grid.
+\item The proposed bound in item~4 holds at the interior grid points
+tested over $0<z<4$. This check concerns one reconstructed history.
 \end{itemize}
 Diffusion models in which the matter only ever loses energy, as those motivated by
-discreteness~\cite{PerezSudarsky2019}, cannot produce the late fall. All of this concerns the
-background. The dust released by the potential clusters like the rest, and Book~0 computes what
-follows: at this fixed expansion history the growth rate $f\sigma_8$ differs from that of an
-uncoupled CPL dark energy by less than one per cent, and the abundance of massive clusters by a few
-per cent. The CPL form is used here only as a familiar shape; the clock does not single it out, and
-the fits of the clock itself are those of Book~0.
+discreteness~\cite{PerezSudarsky2019}, cannot reproduce this late fall.
+A background reallocation does not establish perturbative equivalence.
+The fit quoted above is a reference from the series. Here we recalculate
+the reconstruction, without refitting the CPL parameters.
 
 % -----------------------------------------------------------------------------
 \section{How quantum is the cosmological constant?}\label{sec:um-quantum}
 
-In the Henneaux--Teitelboim theory, $\Lambda$ and the four-volume obey an uncertainty relation,
-$\Delta\rho_\Lambda\,\Delta T_\Lambda\gtrsim\hbar$. The four-volume of the past light cone of an
-observer today is $V_4\simeq4.6\times10^{103}$~m$^4$ (from $\Lambda\sqrt{V_4} = 0.74$ in Planck
-units for the best-fit $\Lambda$CDM). The minimal spread is
-$\hbar c/V_4 \simeq 7\times10^{-130}$~J\,m$^{-3}$, or $10^{-120}\rho_\Lambda$. The cosmological
-constant, like the entanglement coefficient of the horizon in Book~II, is a classical number to this precision. A
-quantum origin for its \emph{value} has to come from elsewhere: Sorkin's argument, which uses the
-same conjugate pair with a discrete four-volume and gives $\rho_\Lambda\sim\hbar/\sqrt{V_4}$ in
-Planck units, is the subject of Chapter~\ref{ch:sorkin}.
+In a canonical representation with compatible domains,
+$\Delta(\Lambda/\kappa)\,\Delta T_\Lambda\ge\hbar/2$.
+In SI units with four-volume measured in m$^4$ the right side is
+$\hbar c/2$ for a conjugate energy density. To get a scale, consider the
+past-cone volume $V_4\simeq4.6\times10^{103}$~m$^4$ from
+$\Lambda\sqrt{V_4}\simeq0.74$. Then $\hbar c/V_4\simeq
+7\times10^{-130}$~J\,m$^{-3}$, about $10^{-120}\rho_\Lambda$.
+An accumulated volume is neither a quantum standard deviation nor
+automatically the global volume of the canonical construction. Even
+setting $\Delta T_\Lambda=V_4$ would give only a lower bound, half this
+scale. Chapter~\ref{ch:sorkin} considers a separate fluctuation hypothesis.
 
 % -----------------------------------------------------------------------------
-\section{The time equation and $\Lambda$ as an eigenvalue$^\dag$}\label{sec:um-timeeq}
+\section{The clock equation and the value of \texorpdfstring{$\Lambda^\dag$}{Lambda}}\label{sec:um-timeeq}
 
-With the clock as time, the Hamiltonian constraint of the minisuperspace is linear in the clock's momentum,
-$p_T=\mathcal C$, and the Wheeler--DeWitt equation becomes a Schr\"odinger equation (Book~I):
+Write the homogeneous constraint as
+$p_T+H_{\rm rest}=p_T-h=0$, with
+$H_{\rm rest}=H_{\rm grav}(a,p_a;\Lambda_0)+\mathcal V_3(a)V(T)$
+in the absence of other matter. Here $\mathcal V_3=2\pi^2a^3$ on the
+closed slice. With $p_T=-i\hbar\partial_T$ we obtain formally
 \begin{equation}
-i\hbar\,\frac{\partial\Psi}{\partial T} = \hat H_{\rm grav}(a,p_a;\Lambda)\,\Psi .
+ i\hbar\,\partial_T\Psi=\widehat H_{\rm rest}\Psi=-\hat h\Psi .
 \end{equation}
-The cosmological constant also enters $\hat H_{\rm grav}$ linearly, multiplied by the three-volume, which makes it the momentum of
-unimodular time. With a potential, $\Lambda_{\rm eff}=\kappa V(T)$ and the Hamiltonian depends on the time. This is the equation
-of time of the dark clock. Three statements follow from it.
+For $\dot T=1$, $\dot p_T=-\mathcal V_3 V'(T)$.
+The effective term is $\Lambda_0+\kappa V(T)$.
 \begin{enumerate}
-\item \emph{$\Lambda$ is an eigenvalue, not a prediction.} Like the energy of any Schr\"odinger equation, its value is fixed by
-  the state, not by the equation.
-\item \emph{The states this book has met do not select the observed value.} The no-boundary weight $e^{+24\pi^2/\hbar\kappa\Lambda}$
-  and the maximal-entropy weight $e^{S_{\rm dS}}$ of Chapter~\ref{ch:ds} increase monotonically as $\Lambda\to0^+$; the tunnelling
-  weight favours large $\Lambda$. Only a measure over observers (Chapter~\ref{ch:measures}) brings the observed order of
-  magnitude.
-\item \emph{The dark energy has a holographic quantum spread.} Since $T$ and $\mathcal C$ are conjugate, a potential that changes in
-  clock time cannot be sharper than $\Delta V\ge|dV/dT|\,\hbar/2\Delta\mathcal C$. With $\Delta\mathcal C$ at most the dust energy
-  of a Hubble volume, $2\times10^{69}$~J, and $|d\ln V/dT|$ of order $H_0$ as in the CPL reading above,
-  $\Delta V/V\gtrsim10^{-121.6}$, of the order of $1/S_{\rm dS}=10^{-122.5}$.
+\item \emph{A parameter or a momentum.} At fixed $\Lambda_0$ the equation
+is a family of evolution equations. Promoting $\Lambda_0/\kappa$ to a
+momentum requires the enlarged unimodular system. Neither case selects a value.
+\item \emph{Weights need a prescription.} The formal factors
+$e^{24\pi^2/(\hbar\kappa\Lambda)}$ and $e^{S_{\rm dS}}$ favour
+$\Lambda\to0^+$, whereas reversing the sign favours larger values. None
+of these factors by itself defines a probability distribution.
+\item \emph{A conditional scale.} On a kinematical domain with canonical
+$T,p_T$, Robertson's inequality gives
+$\Delta V\,\Delta p_T\ge(\hbar/2)|\langle V'(T)\rangle|$.
+For a packet sampling a slope of order $H_0V$ and an assumed
+$\Delta p_T$ of order $2.15\times10^{69}$~J the right-hand scale for
+$\Delta V/V$ is $2.7\times10^{-122}$. Neither that energy spread nor
+saturation has been derived. After reduction $T$ labels the evolution,
+so an operator uncertainty for time would need a separate construction.
 \end{enumerate}
-The third point gives the same order as the Henneaux--Teitelboim spread of the previous section, by a different conjugate pair: in both cases the
-cosmological constant is classical to one part in the entropy of the horizon. A quantum derivation of its value would need a
-condition on the state of the universe that this book has not found. Checks: \texttt{derivations/b3\_ch2\_time\_equation.py}.
+The two small reference scales cannot establish classicality or a
+holographic law for the spread.
 
 % -----------------------------------------------------------------------------
 \section{What this does not do}\label{sec:um-limits}
@@ -252,17 +261,14 @@ condition on the state of the universe that this book has not found. Checks: \te
   and back.
 \item The CPL reading is at the level of the background, with a parametrisation that the clock
   does not single out.
-\item Neither unimodular gravity nor the clock makes $\Lambda$ small. Both make it an integration
-  constant.
+\item Neither description predicts a small effective cosmological term.
 \end{itemize}
 
 % -----------------------------------------------------------------------------
 \section{Where this leads}\label{sec:um-next}
 
-Unimodular gravity fixes the volume element by hand, and the clock releases it under a
-constraint. Chapter~\ref{ch:quanta} asks whether either has an origin in a quantum structure of
-spacetime: in the quantisation of volume proposed by Chamseddine, Connes and Mukhanov, the
-mimetic constraint is not imposed but derived.
+Chapter~\ref{ch:quanta} examines how a unit clock constraint can enter
+a proposal for quantised volume and what extra assumptions it requires.
 
 \headedtable{\section*{Summary}}{%
 \renewcommand{\arraystretch}{1.2}
@@ -271,13 +277,9 @@ mimetic constraint is not imposed but derived.
 \textbf{Established} & unimodular gravity and $\Lambda$ as an integration constant; the
 Henneaux--Teitelboim form and unimodular time; Kucha\v{r}'s objection; constants of nature and
 their conjugate times; nonconservative unimodular gravity.\\
-\textbf{Elementary} & the clock is the local version of unimodular gravity: a field of
-integration constants $\mathcal C(\vec x)$ conjugate to a hypertime.\\
-\textbf{This book$^\dag$} & the dark clock with potential is nonconservative unimodular gravity with
-$Q = V(\varphi)$; the current is closed automatically, carries no momentum and comes from the dark dust
-only; its return flow is bounded if the restricted monotonicity conjecture holds; a CPL background read
-as a two-way diffusion; the time equation, with $\Lambda$ as an eigenvalue and a spread of the dark energy
-of order $1/S_{\rm dS}$.\\
-\textbf{Classical} & the Henneaux--Teitelboim spread of $\rho_\Lambda$ today, $10^{-120}\rho_\Lambda$.\\
+\textbf{Comparison} & global volume versus local dust proper time.\\
+\textbf{This book$^\dag$} & local exchange map $Q=V(\varphi)$, a
+reconstructed CPL history and a conditional monotonicity bound.\\
+\textbf{Open} & state selection, physical domains and actual quantum spreads.\\
 \bottomrule
 \end{tabular}}

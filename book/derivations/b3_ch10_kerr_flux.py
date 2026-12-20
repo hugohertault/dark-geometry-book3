@@ -1,6 +1,6 @@
 # Dark Geometry, Book III, Chapter 10. (c) Hugo Hertault 2026, MIT License.
 # the clock flux through the Kerr(-Newman) horizon. Doran (2000) form of Kerr: t is the proper time of observers
-# falling from rest at infinity with zero angular momentum. (Kerr has no conformally flat slices; the slice volume is computed exactly.)
+# falling from rest at infinity with zero angular momentum. (The Doran volume element is computed from the induced metric.)
 import sympy as sp
 ok=lambda c,m: print(('PASS ' if c else 'FAIL ')+m)
 t,r,th,ph=sp.symbols('t r theta phi',real=True); M,a,Q=sp.symbols('M a Q',positive=True)
@@ -33,4 +33,4 @@ for name,F in (('Kerr',2*M*r),('Kerr-Newman',2*M*r-Q**2)):
     flux=sp.integrate(sp.integrate(integrand,(th,0,sp.pi)),(ph,0,2*sp.pi))
     rp=sp.solve(sp.Eq(R2-F,0),r); rp=[x for x in rp if x.is_positive is not False][-1]
     A=4*sp.pi*(rp**2+a**2)
-    ok(sp.simplify(flux.subs(r,rp)-A)==0,'%s: clock-volume flux through the horizon per unit clock time = A = 4 pi (r+^2 + a^2), for every spin'%name)
+    ok(sp.simplify(flux.subs(r,rp)-A)==0,'%s: clock-volume flux through the horizon per unit clock time = A = 4 pi (r+^2 + a^2), for parameters admitting a horizon'%name)

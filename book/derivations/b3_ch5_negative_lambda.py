@@ -8,10 +8,8 @@ import numpy as np, json, math, importlib.util, sys
 from scipy.integrate import solve_ivp
 from scipy.special import erfc
 ok=lambda c,m: print(('PASS ' if c else 'FAIL ')+m)
-spec=importlib.util.spec_from_file_location('m5',HERE+'b3_ch5_diamond_measure.py')
-src=open(HERE+'b3_ch5_diamond_measure.py').read().split('out=[]')[0]
-g={'__file__':HERE+'b3_ch5_diamond_measure.py'}; exec(src,g)
-sigM,Om,OL,H0,Dnow=g['sigM'],g['Om'],g['OL'],g['H0'],g['Dnow']
+sys.path.insert(0,HERE)
+from b3_ch5_diamond_measure import sigM,Om,OL,H0,Dnow,trapweights
 def hist_t(s,tmax=400.0):
     """y = [a, adot, D, Ddot, eta] in Gyr units; matter + s*OL vacuum (flat)."""
     a0=1e-3; t0=2/(3*H0*math.sqrt(Om))*a0**1.5
@@ -23,39 +21,49 @@ def hist_t(s,tmax=400.0):
     big=lambda t,y: y[0]-1e4; big.terminal=True; big.direction=1     # de Sitter tail: growth frozen, stop
     sol=solve_ivp(f,(t0,tmax),y0,events=[crunch,big],max_step=0.05,rtol=1e-8,atol=1e-12,dense_output=True)
     return sol
-def weights(region,Mth=1e12,delay=3.0,dc=1.686):
-    sg0=sigM(Mth); tg=np.linspace(0.05,400,8000)
-    rows=[]
-    for sign in (+1,-1):
-        for s_abs in np.logspace(-2.5,2.5,160):
-            s=sign*s_abs; sol=hist_t(s); tend=sol.t[-1]
-            m=tg<tend; t=tg[m]; Y=sol.sol(t); a,ad,D,Dd,eta=Y
-            H=ad/a; OLz=s*OL/(Om/a**3+s*OL)
-            F=erfc(dc/(np.sqrt(2)*sg0*np.maximum(D,1e-30)/Dnow)); F=np.maximum.accumulate(F)
-            dF=np.gradient(F,t) if len(t)>2 else np.zeros_like(t)
-            sfr=np.interp(t-delay,t,dF,left=0)
-            if region=='comoving': r=np.ones_like(t)
-            elif region=='diamond':
-                eta_end=eta[-1] if s<0 else eta[-1]+1/(a[-1]*H0*math.sqrt(s*OL))
-                if s<0: eta_end=sol.y[4,-1]
-                r=np.minimum(eta,eta_end-eta)
-            else:  # Hubble sphere, intersected with the causal past
-                r=np.minimum(1/(a*np.maximum(np.abs(H),1e-12)),eta)
-            rate=sfr*r**3; Wtot=np.trapezoid(rate,t)*s_abs     # flat prior: dP ~ d s = |s| dln|s|
-            rows.append((s,Wtot,OLz,rate*s_abs,t))
-    return rows
+def weights(Mth=1e12,delay=3.0,dc=1.686):
+    sg0=sigM(Mth)
+    # The prior is uniform in s on two finite intervals. Reuse the same ODE for all regions.
+    lns=np.linspace(-2.5,2.5,160)*np.log(10.)
+    output={k:[] for k in ('comoving','diamond','hubble')}
+    for sign in (1,-1):
+        for x in np.exp(lns):
+            s=sign*x
+            # Matter + negative vacuum has t_crunch=2pi/(3H_Lambda).
+            # Integrate to a0 on the returning branch even when it is later than 400 Gyr.
+            tc=2*np.pi/(3*H0*np.sqrt(x*OL)) if s<0 else 0.
+            sol=hist_t(s,max(400.,tc))
+            assert sol.success
+            if s<0:assert abs(sol.t[-1]-tc)<.01
+            t=np.arange(.05, min(400.00001,sol.t[-1]),.05)
+            if len(t)<3: raise ValueError('time grid')
+            a,ad,D,Dd,eta=sol.sol(t); H=ad/a
+            F=erfc(dc/(np.sqrt(2)*sg0*np.maximum(D,1e-30)/Dnow))
+            sfr=np.interp(t-delay,t,np.gradient(np.maximum.accumulate(F),t),left=0)
+            eta_end=sol.y[4,-1]
+            if s>0: eta_end+=1/(sol.y[0,-1]*H0*math.sqrt(s*OL))
+            # Endpoints on both sides are cut off at finite scale factor.
+            radii=dict(comoving=1.,diamond=np.minimum(eta,np.maximum(eta_end-eta,0.)),
+                       hubble=np.minimum(1/(a*np.maximum(np.abs(H),1.e-12)),eta))
+            for region,r in radii.items():
+                integral=trapweights(t)*sfr*r**3*x
+                prob69=integral.sum() if s<0 else integral[(s*OL/(Om/a**3+s*OL))<.69].sum()
+                output[region].append([integral.sum(),prob69])
+    return output,lns
 out={}
-for region in ('comoving','diamond','hubble'):
-    rows=weights(region)
-    lns=np.log(np.logspace(-2.5,2.5,160)); dl=lns[1]-lns[0]
-    Wp=sum(r[1] for r in rows if r[0]>0)*dl; Wm=sum(r[1] for r in rows if r[0]<0)*dl
-    Wpos=[r[1] for r in rows if r[0]>0]; cdf=np.cumsum(Wpos)/np.sum(Wpos)
-    P_lt1_pos=float(np.interp(0,lns,cdf))
-    # distribution of Omega_L seen, over both signs
-    OLall=np.concatenate([r[2] for r in rows]); Wt=np.concatenate([r[3]*np.gradient(r[4]) for r in rows])
-    o=np.argsort(OLall); c=np.cumsum(Wt[o]); c/=c[-1]
-    Pneg=float(np.interp(0,OLall[o],c)); P069=float(np.interp(0.69,OLall[o],c))
-    out[region]=dict(frac_negative_Lambda=Wm/(Wm+Wp),P_Lambda_lt_obs_given_pos=P_lt1_pos,P_OmL_seen_lt0=Pneg,P_OmL_seen_lt069=P069)
-    print('%-9s: observers in Lambda<0 universes = %.2f ; P(Omega_L seen < 0) = %.2f ; P(Omega_L seen < 0.69) = %.2f ; P(rhoL<obs | Lambda>0) = %.2f'%(region,Wm/(Wm+Wp),Pneg,P069,P_lt1_pos))
+samples,lns=weights()
+for region,values in samples.items():
+    vals=np.array(values).reshape(2,len(lns),2)
+    W=vals[:,:,0]@trapweights(lns)
+    frac=float(W[1]/W.sum())
+    wp=vals[0,:,0]
+    cdf=np.r_[0.,np.cumsum((wp[1:]+wp[:-1])*np.diff(lns)/2)]/W[0]
+    lt=float(np.interp(0.,lns,cdf))
+    signed=float(frac+(1-frac)*lt)
+    p69=float(np.sum(vals[:,:,1]@trapweights(lns))/W.sum())
+    out[region]=dict(frac_negative_Lambda=frac,P_Lambda_lt_obs_given_pos=lt,P_OmL_seen_lt0=frac,
+                     P_OmL_seen_lt069=p69,P_signed_Lambda_lt_obs=signed)
+    print(region,out[region])
+    ok(0<frac<signed<1 and 0<lt<1 and 0<p69<1,region+' fractions and signed percentile')
 json.dump(out,open(HERE+'b3_ch5_negative_lambda.json','w'),indent=1)
-ok(abs(out['hubble']['P_Lambda_lt_obs_given_pos']-0.55)<0.1,'Lambda>0 branch reproduces the ln-a computation for the Hubble sphere (0.55)')
+ok(abs(out['hubble']['P_Lambda_lt_obs_given_pos']-0.55)<0.1,'positive branch close to the ln-a calculation, Hubble weighting')

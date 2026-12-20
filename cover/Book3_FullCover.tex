@@ -1,12 +1,13 @@
+\RequirePackage{fix-cm}
 \documentclass[12pt]{article}
 % (c) Hugo Hertault 2026, MIT License
 % ============================================================
 %  FULL COVER — Dark Geometry, Book Three: Quantum Geometry
-%  157 pages, printed as 158 (KDP colour interior, 0.002347 in/page) => spine 0.3708"
-%  Total width = 0.125 + 6 + 0.3708 + 6 + 0.125 = 12.6208"
+%  142 pages (assumed colour interior, 0.002347 in/page) => spine 0.333274"
+%  Total width = 0.125 + 6 + 0.333274 + 6 + 0.125 = 12.583274"
 %  Total height = 9 + 2*0.125 = 9.25"
 % ============================================================
-\usepackage[paperwidth=12.6208in, paperheight=9.25in, margin=0pt]{geometry}
+\usepackage[paperwidth=12.583274in, paperheight=9.25in, margin=0pt]{geometry}
 \usepackage{tikz}
 \usetikzlibrary{calc}
 \usepackage{amsmath, amssymb}
@@ -24,11 +25,12 @@
 
 \begin{document}
 \noindent%
-\begin{tikzpicture}[x=1cm, y=1cm]
+\begin{tikzpicture}[remember picture,overlay,x=1cm, y=1cm]
+\begin{scope}[shift={(current page.south west)}]
 
-\pgfmathsetmacro{\PW}{12.6208*2.54}
+\pgfmathsetmacro{\PW}{12.583274*2.54}
 \pgfmathsetmacro{\PH}{9.25*2.54}
-\pgfmathsetmacro{\spW}{0.3708*2.54}
+\pgfmathsetmacro{\spW}{0.333274*2.54}
 \pgfmathsetmacro{\pgW}{6*2.54}
 \pgfmathsetmacro{\bl}{0.125*2.54}
 
@@ -108,43 +110,39 @@
 
 \node[text=silvergray, font=\fontsize{9}{13}\selectfont, text width=12cm, align=justify]
   at (\BCX, {0.725*\PH}) {%
-General relativity has no time; quantum mechanics cannot do without one.
-Every programme that quantises gravity puts a time back, often a field of
-dust, often a preferred foliation. \textcolor{lightgold}{\textbf{The dark clock}}
-of this series is such a field: its gradient has unit norm, its dust behaves
-as cold dark matter, its potential as dark energy. This book asks whether it
-can be the time that quantum gravity is missing.
+What does a clock measure when it falls into a black hole? For a family of
+freely falling observers, the volume inside a stationary Schwarzschild horizon
+stays constant. Yet a volume crosses the horizon every second. How can both
+statements be true?
 };
 
 \node[text=silvergray, font=\fontsize{9}{13}\selectfont, text width=12cm, align=justify]
   at (\BCX, {0.570*\PH}) {%
-It follows the clock through the conformal factor problem, unimodular gravity,
-the quantisation of volume, causal sets, measures on $\Lambda$, tensor networks,
-the algebra of de Sitter space, holographic bounds, black hole interiors, the
-information problem, the times of canonical gravity and dimensional reduction,
-and finds it already at work, under other names, in several of them.
+In Dark Geometry a scalar field measures proper time along its flow. Its dust
+and potential are candidates for dark matter and dark energy. This volume
+follows the clock from the first moments of a closed universe to de Sitter
+space and the interior of a black hole. Along the way it compares different
+choices of time in quantum gravity and tests selected cosmological histories
+against distance data.
 };
 
 \node[text=silvergray, font=\fontsize{9}{13}\selectfont, text width=12cm, align=justify]
   at (\BCX, {0.405*\PH}) {%
-In de Sitter space the clock is the observer whose positive energy gives the
-static patch a state of maximal entropy$^\dagger$. Inside a black hole its
-slices keep a constant volume, and across every horizon it carries a volume
-equal to the area in each unit of its time. It fixes no scale: the fluctuating
-$\Lambda$ of causal sets, holographic dark energy and the clock's own time as a
-cutoff all fail against the data, and the factor $1/4$ of horizons is reduced
-to one relation, not derived. Every result of the book is checked by open code.
+The simplest result is local. A smooth clock with a unit timelike gradient
+measures a volume flux across a null surface equal to the area of the cut
+times the speed of light. Could counting units of that volume explain the
+entropy of a horizon? The answer depends on what counts as a state, which
+volume is elementary and how much time a count represents.
 };
 
 \node[text=lightgold, font=\fontsize{9.5}{13}\selectfont]
   at (\BCX, {0.262*\PH}) {$\displaystyle
-  \varepsilon\ge0 \Rightarrow \mathrm{II}_1\,,\quad
-  dV = d\varphi\,dA\,,\quad
-  V_{\rm final} = \frac{A}{\theta_{\max}}$};
+  |dV_{\rm flux}| = c\,dA\,dt\,, \qquad
+  \sigma\tau_* = \frac{v_q\ell^3}{4c\,\ell_P^2}$};
 
 \node[text=dimgold, font=\fontsize{8.5}{12}\selectfont\itshape, text width=12cm, align=center]
   at (\BCX, {0.185*\PH}) {%
-``The clock was already there. We only asked it what time it was.''
+``What would it take to turn a volume flux into a count of states?''
 };
 
 % Separator (left half only: right half clear for the KDP barcode)
@@ -155,5 +153,6 @@ to one relation, not derived. Every result of the book is checked by open code.
 
 \draw[gold, line width=0.4pt] (\BL, {0.04*\PH}) -- ({\BCX-1.5},{0.04*\PH});
 
+\end{scope}
 \end{tikzpicture}
 \end{document}

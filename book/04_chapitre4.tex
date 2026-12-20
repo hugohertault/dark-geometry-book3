@@ -2,11 +2,11 @@
 % Dark Geometry — Book III — Quantum Geometry
 % Chapter 4: Causal Sets and the Fluctuating Lambda
 % (c) Hugo Hertault 2026, MIT License
-% Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
+% Symbols indicate developments and hypotheses (dagger) or numerical coincidences (star). See front matter.
 % Checks: derivations/b3_ch4_sorkin_checks.py, derivations/b3_ch4_trace_diffusion.py.
 % =============================================================================
 
-\part{Counting Volume}
+\cleardoublepage\part{Counting Volume}
 \partintro{If spacetime is made of elements, its volume is a number and the cosmological constant
 can fluctuate. This part tests the most famous prediction of discrete quantum gravity against the
 data, and asks what an observer and a clock change in the measures on the cosmological constant.}
@@ -21,38 +21,41 @@ The number is the conformal mode.''
 \bigskip
 
 \noindent
-Causal set theory is the one approach to quantum gravity that predicted the order of magnitude of
-the cosmological constant before it was measured. Its argument uses exactly the conjugate pair of
-Chapter~\ref{ch:unimod}, the cosmological constant and the four-volume, and adds one assumption:
-the four-volume is a number of elements, with Poisson fluctuations. This chapter reviews the idea,
+Sorkin proposed an estimate of the scale of the cosmological
+constant before the discovery of accelerated expansion. The argument
+combines a volume--$\Lambda$ uncertainty estimate with Poisson counting.
+This chapter reviews the idea,
 reports the tests of the series against DESI, supernovae and the CMB, and asks
 whether the clock or the trace ratio of the Hubble diamond can supply what the idea lacks.
 
-\begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
+\begin{tcolorbox}[colback=gray!5,colframe=gray!70!black,coltitle=white,boxrule=0.5pt,
   title={\bfseries Status of this chapter}]
 Sections~\ref{sec:cs-order} and~\ref{sec:cs-ever} review published results. The tests of
-Section~\ref{sec:cs-tests} are those of the first paper of the series~\cite{HertaultClock}; their
-numbers are re-read from the stored results by \texttt{derivations/b3\_ch4\_sorkin\_checks.py}. The
-test of a diffusion weighted by the trace as the missing late scale (Section~\ref{sec:cs-trace}) and the
+Section~\ref{sec:cs-tests} are reported in~\cite{HertaultClock}.
+The supplied summaries cover the power-law scan, smoothing and
+delayed switch-on. \texttt{b3\_ch4\_sorkin\_checks.py} reads them.
+The test of a diffusion weighted by the trace as the missing late scale (Section~\ref{sec:cs-trace}) and the
 estimate from three-volume counting (Section~\ref{sec:cs-counting}) are results of this book$^\dag$.
 \end{tcolorbox}
 
 % -----------------------------------------------------------------------------
 \section{Order and number}\label{sec:cs-order}
 
-A theorem of Hawking, King and McCarthy, extended by Malament, states that the causal order of a
-spacetime, the knowledge of which events can influence which, determines its metric up to a conformal
-factor~\cite{HKM1976,Malament1977}. What the order leaves out is precisely the conformal mode: the
+For past- and future-distinguishing spacetimes in four dimensions,
+the chronological relation determines the conformal geometry
+under the usual causality hypotheses~\cite{HKM1976,Malament1977}.
+The missing information is the
 local scale of volumes. Causal set theory supplies it by counting. Spacetime is a locally finite
-partial order, and the volume of a region is the number of its elements in Planck units: ``order plus
-number equals geometry''~\cite{BLMS1987}. In this approach the conformal mode is not a field to be
+partial order, and a continuum volume is estimated by counting at a chosen density. The phrase ``order plus
+number equals geometry'' summarises this idea~\cite{BLMS1987}. In this approach the conformal mode is not a field to be
 quantised; it is a count.
 
-A continuum spacetime is approximated by a causal set through a Poisson sprinkling, which places
-elements at random with unit density. The randomness is essential: a Poisson process is the only way
-to discretise a Lorentzian manifold without picking a frame, and no regular lattice can
-do it~\cite{BHS2009}. The dimension of a causal set can be estimated from its order alone, and its
-spectral dimension falls to two at small scales, as in several other approaches~\cite{EichhornMizera2014}.
+A Poisson sprinkling at fixed density has a Lorentz-invariant law
+in Minkowski space. No measurable equivariant choice of a preferred
+timelike direction can be made from such a sprinkling~\cite{BHS2009}.
+This is no uniqueness theorem for point processes.
+Even the short-scale spectral dimension depends on the probe.
+The link walk of~\cite{EichhornMizera2014} can show an increase.
 Dynamics is the open problem: a classical sequential growth process~\cite{RideoutSorkin2000} and a
 discrete Einstein--Hilbert action~\cite{BenincasaDowker2010} exist, but no derivation of the continuum
 from a sum over causal sets has yet been given~\cite{Surya2019}.
@@ -60,29 +63,42 @@ from a sum over causal sets has yet been given~\cite{Surya2019}.
 % -----------------------------------------------------------------------------
 \section{Everpresent \texorpdfstring{$\Lambda$}{Lambda}}\label{sec:cs-ever}
 
-In unimodular gravity $\Lambda$ is conjugate to the four-volume (Chapter~\ref{ch:unimod}). If the
-four-volume is a number $N$ of elements with Poisson fluctuations $\Delta N\sim\sqrt N$, then
-$\Delta\Lambda\sim1/\Delta V\sim1/\sqrt V$ in Planck units. With $V$ the four-volume of the past of an
-observer today, $N\sim10^{243}$, this gives $\Lambda\sim10^{-122}$: the observed value. Sorkin made
-the argument in 1990--1991, years before the acceleration was discovered~\cite{Sorkin1991,Sorkin1997}.
+In the Henneaux--Teitelboim description a suitably normalised
+$\Lambda$ is conjugate to a global volume time. For a Poisson
+sprinkling the count in a fixed volume has standard deviation
+$\sqrt N$. Interpreting this as uncertainty in the volume, and
+assuming an uncertainty product of order unity, gives
+$\Delta\Lambda\sim1/\sqrt V$ in Planck units up to convention-dependent
+factors. With $N\sim10^{243}$ the estimate is close in order of
+magnitude to the observed scale. Neither assumption follows from
+canonical conjugacy alone. The estimate predates the discovery of acceleration~\cite{Sorkin1991,Sorkin1997}.
 
-The argument has a price. The fluctuation is signed and has zero mean, and its size follows $1/\sqrt V$
-at every epoch, so $\Omega_\Lambda$ is of order one at all times. Ahmed, Dodelson, Greene and Sorkin
-turned it into stochastic models in which $\Lambda$ performs a random walk in the four-volume, and
-found that some histories look like ours~\cite{ADGS2004}. Later tests were less kind. Zwane, Afshordi
-and Sorkin found models compatible with the background data of the time~\cite{ZAS2018}; Das, Nasiri
-and Yazdi found that only $0.017\%$ of the histories fit the supernovae better than $\Lambda$CDM, and
-that the best history is worse than $\Lambda$CDM by $\Delta\chi^2\simeq157$ on the CMB, $\simeq20$ when
-the fluctuations are suppressed by hand around recombination~\cite{DNY2023a,DNY2023b}.
+A signed, centred fluctuation is one further model choice.
+If the characteristic volume is of order $H^{-4}$ the fluctuation
+can track the critical density in order of magnitude.
+Ahmed, Dodelson, Greene and Sorkin proposed stochastic histories
+involving a random walk of an action variable in four-volume.
+Some realisations show late acceleration~\cite{ADGS2004}. Later tests were less kind. Zwane, Afshordi
+and Sorkin found models compatible with the background data of the
+time~\cite{ZAS2018}. In a different test, Das, Nasiri and Yazdi found
+some successful supernova histories but reported a CMB penalty
+$\Delta\chi^2\simeq157$ for their best standard realisation before
+suppressing fluctuations around recombination~\cite{DNY2023a,DNY2023b}.
 
 % -----------------------------------------------------------------------------
 \section{The tests of the series}\label{sec:cs-tests}
 
 The likelihood is that of Book~0: DESI DR2 baryon acoustic oscillations, the Pantheon+ supernovae at
-$z>0.01$ without the Cepheid distances, and CMB distance priors. The reference values are $\chi^2 = 1422.03$
-for $\Lambda$CDM and $1413.50$ for the CPL form. In the best $\Lambda$CDM the four-volume of the past light
-cone gives $\Lambda_0\sqrt{V_0} = 0.744$ in Planck units: the order of magnitude of Sorkin is right. Every way
-of turning it into a history was then tried, on about $2.8$ million simulated cosmologies~\cite{HertaultClock}.
+$z_{\rm HD}>0.01$ without the Cepheid distances, and compressed
+CMB priors~\cite{ChenDistance2019,DESI2025,Pantheon2022}.
+With $\omega_b=0.02236$ the flat $\Lambda$CDM fit gives
+$\chi^2=1422.03$. Its rounded parameters give
+$\Lambda_0\sqrt{V_0}=0.744$. The following comparisons are
+taken from the series~\cite{HertaultClock}. The first three rows
+include checks on the supplied records. The other rows quote
+earlier work. Minima among draws depend on the discretisation,
+parameter ranges and sample sizes. They do not constitute
+marginal likelihoods for stochastic models.
 
 \begin{center}
 \renewcommand{\arraystretch}{1.2}
@@ -90,8 +106,8 @@ of turning it into a history was then tried, on about $2.8$ million simulated co
 \toprule
 \textbf{Model} & \textbf{Result}\\
 \midrule
-Raw everpresent $\Lambda$ & best $\Delta\chi^2 = +664$; $+279$ if $\Lambda$ is switched off before $z = 10$\\
-Mean value, $\Lambda = KV^{-p}$, self-consistent & $p = 0.003\pm0.009$; $p = \tfrac12$ gives $\Delta\chi^2>10^5$\\
+Raw everpresent $\Lambda$ & reported $+664$. Best archived delayed switch-on ($z=10$) gives $+279$\\
+Mean, $\Lambda=KV^{-p}$ & $p_{\rm best}=0.0034$. Stored $p=\tfrac12$ example gives $\Delta\chi^2>10^5$\\
 Noise smoothed by a causal memory & best $\Delta\chi^2 = +573$\\
 Anti-correlated noise (Hurst $H<\tfrac12$) & $\Delta\chi^2>3\times10^5$: the spread grows towards the past\\
 Persistent noise ($H\ge0.8$) & rare acceptable draws, with an amplitude tuned to $10^{-73}$--$10^{-109}$\\
@@ -107,11 +123,13 @@ of the table; we do not claim that they exhaust every functional of the noise.
 \item The scale $1/\sqrt N$ belongs to a quantity whose leading term is \emph{linear} in $\Delta N/N$. A quantity
   whose leading term is quadratic, such as an energy of the noise, is of order $1/N\sim10^{-243}$ in Planck units
   instead of $10^{-122}$.
-\item A signed quantity smoothed linearly has zero mean, and smoothing over the past does not reduce its spread:
-  at a fixed history, a causal memory of width $\delta$ multiplies the variance by $2/(2-\delta)$, because the
-  earlier values of $\Lambda$ are larger.
-\item The typical size $|\Delta N|/V$ scales as $1/\sqrt V\propto H^2$, so it tracks the critical density in
-  each era, $\Lambda/H^2 = 9(1+w)^2/4$, and $\Omega_\Lambda$ is the same at all epochs. The data do not allow this.
+\item A prescribed linear filter of centred noise has zero mean.
+  Its variance depends on the kernel and covariance. Past epochs of
+  larger amplitude can dominate a causal average.
+\item For $a\propto t^p$ with $p>0$, a past cone from a big bang
+  has $V_4=C(p)t^4$. Then $V_4^{-1/2}/H^2=1/(p^2\sqrt{C(p)})$.
+  The coefficient depends on the expansion law. Neither a constant
+  fractional density in every era nor a late switch follows.
 \item An integrated source is smooth and compatible, but its size is set by a rate and a starting
   epoch that are free.
 \end{enumerate}
@@ -120,32 +138,38 @@ the present one. Such a scale is the coincidence problem itself.
 
 \paragraph{The order-one value restates the coincidence.} The script computes
 $\Lambda\sqrt{V_4}$ along the $\Lambda$CDM history: $6\times10^{-10}$ at recombination, $0.14$ at
-$z = 1$, $0.74$ today, $2.1$ at $z = -0.5$, growing as $t^{1.9}$ today. It is a monotonic function of the
-epoch, and it passes through one when $\Lambda$ starts to dominate. The success of the estimate is therefore
-not independent of the coincidence problem; it is the same fact, read in Planck units~\cite{HertaultClock}.
+$z=1$, $0.74$ today and $2.1$ at $z=-0.5$. The local logarithmic
+slope with respect to age is $1.86$ today. With constant positive
+$\Lambda$ and growing past volume the product crosses one in the
+future in this example. This comparison does not predict the epoch
+of matter--vacuum equality.
 
 % -----------------------------------------------------------------------------
 \section{Is the trace the missing late scale?\texorpdfstring{$^\dag$}{}}\label{sec:cs-trace}
 
-The series has a quantity that switches on late. The trace ratio of the Hubble diamond,
-$\mathcal I = (1-3w_{\rm tot})/10$ (Book~I), vanishes in the radiation era, where the stress tensor has no trace, and
-is $1/10$ in the matter era. Chapter~\ref{ch:unimod} showed that the clock with a potential is unimodular
-diffusion fed by the dust. Combining the two gives a natural candidate for the late scale: a diffusion
-current proportional to the trace,
+The trace ratio of a comoving ball evaluated at the Hubble
+scale is $\mathcal I=(1-3w_{\rm tot})/10$ (Book~I).
+Ideal radiation gives zero, pressureless matter $1/10$.
+The thermal trace of Book~II is neglected in the following
+idealised background. As an example of the exchange in
+Chapter~\ref{ch:unimod}, choose
 \begin{equation}
   \dot\rho_\Lambda = \xi\,(1-3w_{\rm tot})\,\rho_c,\qquad
   \dot\rho_c + 3H\rho_c = -\xi\,(1-3w_{\rm tot})\,\rho_c ,
 \end{equation}
-with no bare cosmological constant at all. The script \texttt{b3\_ch4\_trace\_diffusion.py} fits it to
-the same data.
+where $\rho_c$ is the exchanging cold component. The first fit
+starts at $a_i=10^{-8}$ with $\rho_\Lambda(a_i)=0$. An alternative
+fit frees the initial density. The script is
+\texttt{b3\_ch4\_trace\_diffusion.py}.
 
 \begin{itemize}
 \item It fits as well as $\Lambda$CDM, $\Delta\chi^2 = 0.0$, with $\xi = 7.8\times10^{-7}H_0$ and the same
   $h = 0.683$.
 \item It does so for a reason that defeats its purpose. In the radiation era $1 - 3w_{\rm tot}\simeq\rho_m/\rho_r
   \propto a$, and the source per e-fold is constant: $\rho_\Lambda$ grows like $\ln a$ and is assembled
-  before equality. After equality the feeding is negligible, the effective equation of state is $-1.000$
-  at every observed redshift, and the model is $\Lambda$CDM with a constant set early.
+  predominantly before equality. The effective $w_\Lambda$
+  differs from $-1$ by less than $2\times10^{-6}$ at the four
+  sampled redshifts $0,0.5,1,2$ in the zero-initial-density fit.
 \item The value of $\Lambda$ depends logarithmically on the start of the integration, instead of as $1/a_i$
   for a constant rate (for which the required rate grows from $1.8\times10^{-8}$ to $5\times10^{-5}$ in
   units of $100$~km\,s$^{-1}$\,Mpc$^{-1}$ as $a_i$ goes from $10^{-6}$ to $10^{-3}$). This is an
@@ -153,10 +177,11 @@ the same data.
 \end{itemize}
 
 \begin{keyresult}
-\textbf{The trace is not Sorkin's late scale$^\dag$.} A diffusion into $\Lambda$ weighted by the trace
-builds the cosmological constant during the radiation era, logarithmically, and leaves it constant
-afterwards. It reproduces $\Lambda$CDM and explains nothing: the coincidence moves into the rate
-$\xi$.
+\textbf{What the trace supplies$^\dag$.} In this model the
+early source contributes across many logarithmic intervals of
+scale factor. Both fits match the reference to within $0.01$
+in $\chi^2$. The rate $\xi$ is fitted, and the starting epoch
+and radiation model affect the inferred vacuum density.
 \end{keyresult}
 
 % -----------------------------------------------------------------------------
@@ -164,14 +189,16 @@ $\xi$.
 
 Chapter~\ref{ch:quanta} found a different discreteness: in the Lorentzian quantisation of volume, what
 is counted is the three-volume of the slices of the clock, while the four-volume between slices is
-continuous. Suppose that the units are created at point events, and that the events are a Poisson process
-on the slices. The number of quanta $w$ on a slice then fluctuates by $\sqrt w$, and the four-volume conjugate
-to $\Lambda$ by $\Delta V_4\sim v_q\sqrt w\,T$, with $T$ the age. For the past light cone today,
+continuous. Assume Poisson scatter $\sqrt w$ for a slice count
+and suppose this fluctuation remains coherent for a time $T$
+comparable to the age. Then $\Delta V_4\sim v_q\sqrt w\,T$
+in the chosen units. For the past light cone today,
 $V_4 = 10^{242.8}$, this gives $\Delta V_4\sim10^{152}$ instead of Sorkin's $\sqrt{V_4}\sim10^{121}$, and a
 fluctuating $\Lambda\sim10^{-152}$ in Planck units, thirty orders of magnitude below the observed value.
-The estimate is heuristic, but its conclusion is robust to factors of order one: if space is counted on
-the slices of the clock, Sorkin's mechanism is absent, and $\Lambda$ is nothing but the Henneaux--Teitelboim
-integration constant.
+This estimate depends on the covariance between slices.
+Over $T/\tau$ independent intervals of duration $\tau$ one
+would obtain a factor $\sqrt{T\tau}$ instead of $T$ at fixed
+variance. A Poisson count on one slice does not decide between them.
 
 % -----------------------------------------------------------------------------
 \section{What this does not do}\label{sec:cs-limits}
@@ -182,8 +209,8 @@ integration constant.
 \item The everpresent models tested are those of Ahmed et al.\ and their generalisations; a dynamics of
   causal sets that produced a different law could escape the structural argument, but it would need the
   late scale that the argument identifies.
-\item The three-volume estimate assumes Poisson creation events. Chapter~\ref{ch:quanta} found no dynamical
-  law for them, and found that independent events violate the holographic bounds.
+\item The coherence time, statistics of creation and relation to
+  quantum uncertainty are separate assumptions.
 \end{itemize}
 
 % -----------------------------------------------------------------------------
@@ -197,13 +224,13 @@ anthropic measure, all need a time to count observers. Chapter~\ref{ch:measures}
 \renewcommand{\arraystretch}{1.2}
 \begin{tabular}{@{}lp{0.62\textwidth}@{}}
 \toprule
-\textbf{Established} & order determines the metric up to the conformal factor; counting supplies it;
-Poisson sprinkling and Lorentz invariance; Sorkin's estimate $\Lambda\sim1/\sqrt V$; the published tests
-of everpresent $\Lambda$.\\
-\textbf{Series} & seven families of models tested on DESI DR2, Pantheon+ and CMB distance priors: every
-fluctuating or tracking version is incompatible with the data, the integrated source is compatible but not
-predictive; $\Lambda\sqrt{V_4}\sim1$ is the coincidence problem restated~\cite{HertaultClock}.\\
-\textbf{This book$^\dag$} & a trace-weighted diffusion reproduces $\Lambda$CDM but builds $\Lambda$ in the radiation
-era; counting three-volume on the slices of the clock gives a fluctuating $\Lambda$ thirty orders too small.\\
+\textbf{Background} & causal reconstruction with causality conditions,
+Poisson sprinkling and Sorkin's fluctuation estimate.\\
+\textbf{Series} & large costs for several sampled stochastic histories
+and a competitive integrated source with free scale~\cite{HertaultClock}.\\
+\textbf{This book$^\dag$} & trace-weighted diffusion approaches
+a nearly constant late density. A fully time-correlated
+three-volume estimate undershoots the observed scale by about
+thirty orders of magnitude.\\
 \bottomrule
 \end{tabular}}

@@ -18,4 +18,4 @@ ok(abs(res['4 pi^2/3'][0]-0.5)<1e-12 and abs(res['2 pi^2'][0]-0.75)<1e-12,'one e
 ok(abs(res['4 pi^2/3'][1]-6/math.pi**2)<1e-12 and abs(res['2 pi^2'][1]-8/(3*math.pi**2))<1e-12,'the core then holds (4 v_4/v_q^2) S_BH = 0.608 or 0.270 S_BH, not S_BH')
 # what rule gives exactly S_BH?  N = A/4 -> theta_max = 4/vq ; cell = vq^2/4, in units of four-volume: vq^2/(4 v4)
 print('   N = S_BH requires one event per %.4f or %.4f units of four-volume'%(res['4 pi^2/3'][2],res['2 pi^2'][2]))
-ok(abs(res['4 pi^2/3'][2]-math.pi**2/6)<1e-12 and abs(res['2 pi^2'][2]-3*math.pi**2/8)<1e-12,'exactly S_BH needs one event per pi^2/6 = zeta(2) units of four-volume (*), or per 3 pi^2/8')
+ok(abs(res['4 pi^2/3'][2]-math.pi**2/6)<1e-12 and abs(res['2 pi^2'][2]-3*math.pi**2/8)<1e-12,'matching S_BH at leading order needs one event per pi^2/6 = zeta(2) units of four-volume (*), or per 3 pi^2/8')

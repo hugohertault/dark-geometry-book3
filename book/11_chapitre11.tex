@@ -2,7 +2,7 @@
 % Dark Geometry — Book III — Quantum Geometry
 % Chapter 11: The Information Problem and the Slice of the Clock
 % (c) Hugo Hertault 2026, MIT License
-% Markers: none = established, ^\dag = conjecture or result of this book, ^\ast = numerical coincidence.
+% Symbols indicate developments and hypotheses (dagger) or numerical coincidences (star). See front matter.
 % Checks: derivations/b3_ch11_information.py.
 % =============================================================================
 
@@ -16,18 +16,18 @@ It presupposes that we know which time.''
 \bigskip
 
 \noindent
-Hawking's calculation of 1975 implies that a black hole formed from a pure state evaporates into thermal
-radiation, and the information seems lost. Fifty years later the problem has been transformed: Page showed what
-a unitary evaporation must look like, and the ``island'' computations of 2019 reproduced the Page curve from the
-gravitational path integral. The original paradox was always formulated on a family of slices, the ``nice
-slices'', that capture both the infalling matter and the outgoing radiation. The dark clock supplies a family of
-slices without choice: those of Chapter~\ref{ch:bh}. This chapter asks what they say about the problem.
+Semiclassical Hawking radiation raises the question of what
+happens to the information in a pure collapsing state. Page's
+statistical model and gravitational island calculations sharpen
+the question. We ask what can be learned by using the free-fall
+slicing of Chapter~\ref{ch:bh}.
 
-\begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
+\begin{tcolorbox}[colback=gray!5,colframe=gray!70!black,coltitle=white,boxrule=0.5pt,
   title={\bfseries Status of this chapter}]
 Section~\ref{sec:info-review} reviews published work. The identification of the clock's slicing with that of
 Parikh and Wilczek is immediate from Chapter~\ref{ch:bh}. The capacity bound of Section~\ref{sec:info-capacity}
-and the reading of the clock core as a remnant are results of this book$^\dag$, conditional on a limiting curvature. Checks:
+and the possible interpretation of the shell sum as storage
+depend on additional assumptions about a remnant. Checks:
 \texttt{derivations/b3\_ch11\_information.py}.
 \end{tcolorbox}
 
@@ -35,34 +35,44 @@ and the reading of the clock core as a remnant are results of this book$^\dag$, 
 \section{The problem and its modern form}\label{sec:info-review}
 
 \paragraph{Hawking and Page.}
-A black hole of mass $M$ radiates at the Hawking temperature and evaporates in a time
-$t_{\rm evap} = 5120\pi G^2M^3/\hbar c^4$, $2\times10^{67}$~years for a solar mass~\cite{Hawking1975}. If the radiation
-is exactly thermal, a pure state evolves into a mixed one~\cite{Hawking1976}. Page~\cite{Page1993} showed that if the
-evaporation is unitary, the entanglement entropy of the radiation must rise and then fall, turning over at the
-Page time when it equals the entropy of the remaining black hole. The radiation carries more coarse-grained entropy
-than the hole loses: a factor $4/3$ for a black body in empty space (Zurek~\cite{Zurek1982}) and $1.4847$ for photons
+In a simple Schwarzschild blackbody estimate the evaporation
+time is $5120\pi G^2M^3/(\hbar c^4)$, about $2\times10^{67}$
+years for one solar mass~\cite{Hawking1975}. Greybody factors
+and the radiated species affect this coefficient. A final
+thermal mixed state of all the radiation with no other degrees
+of freedom would conflict with unitary evolution from a pure
+state~\cite{Hawking1976}. A thermal spectrum alone does not
+imply a mixed global state. Page's typical-state
+argument~\cite{Page1993} suggests a turnover of the radiation
+entropy. In an approximately thermal description the ratio
+$\beta$ of emitted coarse entropy to lost black-hole entropy
+is $4/3$ for a black body~\cite{Zurek1982} and about $1.4847$ for photons
 and gravitons, which puts the Page time at $0.5381\,t_{\rm evap}$ (Page~\cite{Page2013}).
 
 \paragraph{Nice slices and firewalls.}
 Lowe, Polchinski, Susskind, Thorlacius and Uglum~\cite{Lowe1995} formulated the paradox on ``nice slices'': smooth
 spacelike surfaces with small extrinsic curvature that stay away from the singularity, cross the horizon, and on
 which both the infalling matter and the late radiation are described by low-energy physics. After the Page time
-such a slice contains two copies of the information. Almheiri, Marolf, Polchinski and Sully~\cite{AMPS2013} sharpened
+such a description risks assigning independent copies to the
+interior and to the radiation. Almheiri, Marolf, Polchinski and Sully~\cite{AMPS2013} sharpened
 the conflict between unitarity, low-energy physics and a smooth horizon into the firewall argument.
 
 \paragraph{Islands.}
 Penington~\cite{Penington2019} and Almheiri, Engelhardt, Marolf and Maxfield~\cite{AEMM2019} computed the entropy of
-the radiation with the quantum extremal surface prescription and found that after the Page time a region inside
-the black hole, the island, belongs to the radiation. The Page curve follows; the replica derivation and many
+radiation in specific gravitational models using quantum extremal
+surfaces. An interior island can then enter the radiation
+entanglement wedge and give a Page curve. The replica derivation and many
 extensions are reviewed in~\cite{AHMST2021}. The island is part of the interior, but its location is fixed by an
 extremisation, not by a slicing.
 
 \paragraph{Tunnelling in free-fall coordinates.}
 Parikh and Wilczek~\cite{ParikhWilczek2000} derived Hawking radiation as tunnelling across the horizon, using the
-Painlev\'e--Gullstrand slicing. With energy conservation, the emission rate of a quantum of energy $\omega$ is
-$e^{\Delta S_{\rm BH}}$, slightly non-thermal. Zhang, Cai, Zhan and You~\cite{ZCZY2009} showed that the
-correlations between successive emissions make the total entropy of the radiation equal to the initial
-$S_{\rm BH}$, as unitarity requires.
+Painlev\'e--Gullstrand slicing. The semiclassical tunnelling
+factor is proportional to $e^{\Delta S_{\rm BH}}$.
+Zhang et al.~\cite{ZCZY2009,Zhang2011} discuss correlations.
+Along a sequence of masses the differences of area entropy
+telescope. This identity holds independent of the quantum state.
+It does not calculate a von Neumann entropy or establish unitarity.
 
 \paragraph{Remnants.}
 A black hole that stops evaporating near the Planck scale and keeps the information in a large interior is a
@@ -74,75 +84,64 @@ proposed that a bounce at Planckian density turns the black hole into a white ho
 % -----------------------------------------------------------------------------
 \section{The clock's slices are the tunnelling slices}\label{sec:info-pg}
 
-By Proposition~\ref{prop:bh-pg} the slices of the clock are the Painlev\'e--Gullstrand slices. Their trace of extrinsic
-curvature is $K=\theta=-\tfrac32\sqrt{r_s/r^3}$: at the horizon of a solar-mass black hole $|K|\ell_P=8\times10^{-39}$,
-so they are nice there, but they reach $r=0$, so they are not nice slices in the sense of Lowe et al. With a limiting
-curvature $|\theta|\le c/\ell_P$, the slices are nice everywhere except in a Planckian core, which they enter at
-$r_{\min}$.
-
-Two consequences follow. First, the derivation of Parikh and Wilczek is a calculation in the time of the clock; if the
-clock is physical, the non-thermal spectrum and the correlations of Zhang et al.\ are the natural form of the
-radiation, not a choice of coordinates. Second, the clock slices with a limiting curvature are exactly the
-slices on which the paradox is posed: they contain the infalling matter, compressed in the core, and the radiation
-outside.
+In the classical Schwarzschild example the time coordinate is
+the one used in the tunnelling calculation. With $K=\theta$
+and $c=1$, the trace of extrinsic curvature obeys
+$|K|\ell_P\simeq8\times10^{-39}$ at the horizon for one solar
+mass. It grows as $r^{-3/2}$. The slices approach the singularity
+and do not meet the full nice-slice criteria.
+Bounding the trace alone controls neither shear nor tidal
+curvature. A common coordinate choice also says nothing about
+the quantum state or the correlations of the outgoing modes.
 
 % -----------------------------------------------------------------------------
 \section{The capacity of the clock core}\label{sec:info-capacity}
 
-Chapter~\ref{ch:bh} found that the clock ball of a black hole, each worldline taken at its limiting curvature,
-ends with a volume $A_0/\theta_{\max}$, where $A_0$ is the area of the horizon when the ball was defined. This volume
-does not shrink as the black hole evaporates: it is made of worldlines that have already stopped. If each Planck
-volume of the core can hold one unit of information, the core can hold $A_0/(\theta_{\max}\ell_P^2)$ units.
+Consider a remnant hypothesis with four inputs. The leading
+shell sum of Chapter~\ref{ch:bh} becomes a simultaneous volume
+$V_{\rm core}\simeq cA_0/\theta_{\max}$. It survives evaporation.
+It holds one nat per Planck volume. Finally the remnant alone
+purifies radiation of fine-grained entropy $S_{\rm rad}=\gamma S_0$,
+where $S_0=A_0/(4\ell_P^2)$ and $\gamma>0$ is unspecified.
 
-At the end of the evaporation the radiation carries an entropy $\beta S_0$, with $S_0 = A_0/4\ell_P^2$ and $\beta$
-between $1$ and $1.48$. For the final state to be pure, the core must hold at least as much.
-
-\begin{proposition}[capacity of the core$^\dag$]\label{prop:info-cap}
-A clock core with limiting expansion $\theta_{\max}$ can purify the Hawking radiation of a black hole only if
+\begin{proposition}[conditional capacity$^\dag$]\label{prop:info-cap}
+Under these assumptions equal entropies of the two subsystems
+of a pure state require $\gamma S_0\le V_{\rm core}/\ell_P^3$.
+To leading order this gives
 \begin{equation}
-\theta_{\max} \le \frac{4}{\beta}\,\frac{c}{\ell_P}:\qquad
-4\ (\beta=1),\quad 3\ (\beta=4/3),\quad 2.69\ (\beta=1.4847).
+\theta_{\max}\le\frac{4c}{\gamma\ell_P}.
 \end{equation}
-The value $\theta_{\max}=4c/\ell_P$, which would make the core contain exactly $S_{\rm BH}$ Planck volumes, suffices
-only if the radiation carries the correlations of Parikh and Wilczek ($\beta=1$); for thermal radiation of photons and
-gravitons it falls short by $48\%$.
+Taking $\gamma=1,4/3,1.4847$ gives thresholds of
+$4,3,2.69$ in units of $c/\ell_P$, respectively.
 \end{proposition}
 
 \begin{keyresult}
-\textbf{The clock offers a definite remnant$^\dag$.} A dark clock with a limiting curvature produces, at the end of
-evaporation, a Planckian core whose volume is fixed by the initial area, $A_0/\theta_{\max}$: $10^{-27}$~m$^3$ for a
-solar mass, $10^{77.6}$ Planck volumes behind an exterior of Planck size. This is a large-interior remnant of the
-kind found by Christodoulou and De~Lorenzo, but its volume is set by the clock, and the condition that it purify the
-radiation becomes a numerical bound on the limiting curvature.
+\textbf{Which entropy matters?} Substituting the thermal
+coarse-grained ratio $\beta$ for $\gamma$ is an extra assumption.
+For $\gamma=1.4847$, a capacity of $S_0$ falls short by
+$0.4847S_0$, about $32.6\%$ of the requirement. If the full
+radiation is pure, $\gamma=0$ and no such capacity is needed.
 \end{keyresult}
 
-The bound turns a qualitative scenario into a test: a theory of the limiting curvature of the clock that predicts
-$\theta_{\max} > 2.7\,c/\ell_P$ cannot preserve information in the core of thermally evaporating black holes. In the
-model of Chamseddine and Mukhanov the limiting value is a free parameter; Chapter~\ref{ch:quanta} gave an independent
-Planckian scale, the minimal radius of a unit of volume, $0.87\,\ell_P$ or $\ell_P$ according to the normalisation of the unit.
-The condition of Proposition~\ref{prop:bh-nobit} fixes $\theta_{\max}=4/v_q$ in Planck units, $3/\pi^2$ or $2/\pi^2$, and gives
-in either case a core of exactly $S_0$ units: counted in units of volume, it purifies the radiation only if $\beta=1$, that is,
-only if the radiation carries the correlations of Parikh and Wilczek.
+For one solar mass the assumed volume at $\theta_{\max}=c/\ell_P$
+is $1.77\times10^{-27}$~m$^3$. A different convention of one
+nat per $v_q\ell_P^3$ gives the bound
+$\theta_{\max}\le4c/(\gamma v_q\ell_P)$.
+At the proposed saturation in Proposition~\ref{prop:bh-nobit}
+this requires $\gamma\le1$ to leading order. It gives no mechanism
+for storing or returning the state.
 
 % -----------------------------------------------------------------------------
-\section{Which picture the clock favours}\label{sec:info-which}
-
-The clock does not decide between the islands and the remnant. It does make three statements.
-\begin{enumerate}
-\item \emph{Without a limiting curvature} the clock slices reach the singularity, and the information that falls
-  in reaches it in a finite clock time, $\tfrac23 r_s/c$ after crossing. The clock then gives no place to keep it, and
-  unitarity requires that it come out with the radiation, as in the island computations.
-\item \emph{With a limiting curvature} the clock gives a core of definite volume and the remnant scenario follows,
-  with its known difficulties and the bound of Proposition~\ref{prop:info-cap}.
-\item \emph{In either case} the clock itself carries no information. It has no quanta of its own (Book~I); its
-  dust, if present, is a classical fluid determined by one constant. The clock is a reference frame for the
-  problem, not a participant in it.
-\end{enumerate}
-
-The third point connects with the relational view of time. In the Page--Wootters construction, unitarity is
-defined relative to a clock subsystem. The dark clock is a clock that does not interact except through gravity and
-does not radiate; it is the cleanest candidate for that role, and the question of unitarity of evaporation becomes
-the question of unitarity in $\varphi$.
+\section{What the slicing decides}\label{sec:info-which}
+The classical congruence reaches the Schwarzschild singularity
+in finite proper time. A limiting-curvature extension requires
+a new solution there. Neither choice calculates the late quantum
+state. Even a regular interior would need a Hilbert space,
+a coupling to the radiation and a dynamical explanation of
+persistence to act as a remnant. In a relational description
+one would also need to identify a quantum clock subsystem and
+the correlations defining conditional evolution. The present
+model supplies a possible time coordinate.
 
 % -----------------------------------------------------------------------------
 \section{What is not done}\label{sec:info-notdone}
@@ -166,11 +165,11 @@ clock.
 \renewcommand{\arraystretch}{1.2}
 \begin{tabular}{@{}lp{0.62\textwidth}@{}}
 \toprule
-\textbf{Established} & Hawking radiation and the Page curve; the entropy factors $4/3$ and $1.4847$; nice slices;
-firewalls; islands; tunnelling in Painlev\'e coordinates and its correlations; remnants and large interiors.\\
-\textbf{This book$^\dag$} & the clock's slices are those of Parikh and Wilczek; with a limiting curvature the clock gives a
-remnant core of volume $A_0/\theta_{\max}$; purity requires $\theta_{\max}\le 4c/\beta\ell_P$, $2.7\,c/\ell_P$
-for thermal radiation.\\
-\textbf{Not decided} & islands or remnant; the clock is a frame for the problem, not a carrier of information.\\
+\textbf{Background} & Hawking temperature, Page estimates,
+tunnelling and island calculations under their assumptions.\\
+\textbf{Conditional} & $\theta_{\max}\le4c/(\gamma\ell_P)$ for
+one nat per Planck volume and a persistent purifying core.\\
+\textbf{Open} & final state, remnant dynamics and the role of a
+quantum clock.\\
 \bottomrule
 \end{tabular}}

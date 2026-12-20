@@ -9,36 +9,35 @@
 \markboth{Author's Note}{Author's Note}
 
 \noindent
-\emph{Book Zero} of this series described the dark sector by one degree of freedom of the metric, its conformal mode,
-made into a clock. \emph{Book One} asked what constrains that mode, and found an identity for the causal diamonds of the
-cosmic expansion, the trace identity. \emph{Book Two} asked what matter puts into it. This volume asks the question that
-the first three postponed: what becomes of the clock in quantum gravity?
+\emph{Book Zero} explored a clock associated with the conformal sector
+of a constrained metric. \emph{Book One} studied a trace identity for
+a specified cosmological variation. \emph{Book Two} asked what matter
+puts into it. This volume asks what becomes of the clock in quantum gravity.
 
 \medskip
 \noindent
-The book does not propose a theory of quantum gravity. Each chapter takes a line of research that the great authors of
-the field have opened, the conformal factor problem of Gibbons, Hawking and Perry, unimodular gravity, the quantisation
-of volume of Chamseddine, Connes and Mukhanov, causal sets, the measures on $\Lambda$, tensor networks, the algebra of de
-Sitter space of Chandrasekaran, Longo, Penington and Witten, holographic bounds, black hole interiors, the information
-problem, the times of canonical gravity, dimensional reduction, and asks what the clock changes in it.
+I follow a question through several lines of work, from the
+conformal factor problem of Gibbons, Hawking and Perry to the
+algebra of a de Sitter observer. Can a physical clock give new
+meaning to the way we measure volume?
 
 \medskip
 \noindent
-Most of what is here belongs to them, and I have tried to say so in each chapter. What is mine is a set of calculations, a
-few connections, and a number of failures. The failures are in the main text: the fluctuating $\Lambda$ of causal sets
-does not work in seven forms, the measure of the Hubble diamond fails with both signs of $\Lambda$, holographic dark energy
-is excluded, a principle that would carry the factor $1/4$ to black holes fails for charged ones, and the clock fixes no
-scale. The positive results are of another kind. The clock turns out to be the time that several programmes already use
-and the observer that de Sitter space needs. Inside a black hole its slicing turns volume into area when stopped, and
-across every horizon it carries a volume equal to the area per unit of its time.
+Most of the ingredients belong to the authors cited in the
+chapters. My contribution is to put them to work on a common
+question and to say where a proposed connection fails. A counting
+rule that works to leading order for a neutral hole can fail once
+charge is introduced. A measure that seems successful for positive
+vacuum energy can change its answer when both signs are allowed.
 
 \medskip
 \noindent
-The series rests on one theorem and two conjectures, and this book keeps them apart as the others do. The theorem is the
-trace identity. The conjectures are the stationarity principle, which would read the identity as a statement about
-entanglement, and the monotonicity of the trace ratio. This volume adds two hypotheses of its own, on the counting of
-units of volume across horizons; they are stated as hypotheses in Chapter~\ref{ch:flux}, and what they would need in
-order to be true is listed there.
+The distinction I want to preserve throughout the series is the
+one between a trace identity and two conjectures, stationarity
+and monotonicity. Here there is a second distinction. Geometry
+gives a flux of volume across a smooth null surface. Turning
+that flux into a count of states requires the two hypotheses
+of Chapter~\ref{ch:flux}.
 
 \vspace{1.5em}
 \begin{flushright}
@@ -54,20 +53,20 @@ Papeete, Tahiti, 2026
 \markboth{Reading Conventions}{Reading Conventions}
 
 \noindent
-The conventions are those of the other books of the series. Every statement of substance carries, explicitly or by
-default, one of three statuses.
+Each statement is to be read with its stated assumptions and domain.
 
 \begin{center}
-\renewcommand{\arraystretch}{1.3}
+\renewcommand{\arraystretch}{1.18}
 \adjustbox{max width=\linewidth}{%
 \begin{tabular}{@{}cp{0.78\textwidth}@{}}
 \toprule
 \textbf{Mark} & \textbf{Meaning}\\
 \midrule
-(none) & \textbf{Established.} Derived in the text from stated assumptions, or quoted from the literature with its
-reference.\\
-$^{\dag}$ & \textbf{Result of this book, or conjecture.} A result that we have not found in the literature, a conjecture
-or a hypothesis. Which of them is said each time.\\
+(none) & \textbf{Background or calculation.} Literature, definitions
+and arguments given here. A quoted proposal retains its original status.\\
+$^{\dag}$ & \textbf{Development in this volume.} A calculation,
+interpretation or conjecture, as specified in the text. This mark
+makes no claim of priority.\\
 $^{\ast}$ & \textbf{Numerical coincidence.} An agreement that no equation in this book forces. It carries no evidential
 weight.\\
 \bottomrule
@@ -80,8 +79,9 @@ same way. A reader who wishes to know only what the book claims can read the box
 
 \medskip
 \noindent
-The results of this book are checked by computer algebra or numerically; the scripts are listed in
-Appendix~\ref{app:checks}. Where data are used, they are the DESI DR2 baryon acoustic oscillations, the Pantheon+ supernovae
+Scripts check selected equations, numerical examples and fit summaries
+as listed in Appendix~\ref{app:checks}. The distance fits use DESI DR2
+baryon acoustic oscillations, the Pantheon+ supernovae
 and CMB distance priors, the combination for which $\Lambda$CDM has $\chi^2 = 1422.03$. Differences of $\chi^2$ are quoted
 as such and are not converted into numbers of standard deviations.
 
@@ -93,20 +93,25 @@ potential) and a potential $V(\varphi)$ with $p=-V$; the exchange is $\dot\varep
 
 \medskip
 \noindent
-Two symbols must not be confused. The calligraphic $\mathcal{I}$ is the \emph{trace ratio} of a causal diamond, the ratio of
-the variations of its weighted energy and of its horizon entropy; it is fixed by a theorem of \emph{Book One}~\cite{HertaultTrace}, and on the
-Hubble diamond $\mathcal{I} = (1-3w_{\rm tot})/10$. The plain $I$ is the \emph{entanglement coefficient}, the ratio of an
-entanglement entropy to a horizon entropy; it depends on a cutoff and on the state. That the two are equal is a
-conjecture$^\dag$, the stationarity principle. A second conjecture$^\dag$ of the series, tested against the data
-in~\cite{HertaultClosure}, is that the trace ratio does not decrease; the form used in this book is the restricted one,
-$d\mathcal I_{\rm clock}/dt\ge0$, which bounds the rate at which the potential of the clock may fall. \emph{Book Two} distinguishes two readings of it: in reading~A the coefficient
-follows the trace ratio, and in reading~B it is fixed at its ultraviolet value, $I_{\rm UV}=1$.
+In flat FLRW the trace ratio $\mathcal I=dK/dS_{\rm BH}$ uses the
+weighted energy $K$ and a variation at fixed comoving radius
+as in \emph{Book One}~\cite{HertaultTrace}. Evaluating afterwards at
+physical radius $H^{-1}$ gives $\mathcal I=(1-3w_{\rm tot})/10$
+where defined, with a limiting value in de Sitter. The plain ratio
+$I=S_{\rm ent}/S_{\rm BH}$ depends on the state and regulator.
+Stationarity$^\dag$ would identify an entropy \emph{slope} with
+$\mathcal I$. Reading~A equates the coefficient itself to the trace
+ratio, requiring additional control of its variation. Reading~B
+uses a unit ultraviolet coefficient. The restricted monotonicity
+conjecture$^\dag$ concerns $d\mathcal I_{\rm clock}/dt\ge0$
+(Chapter~\ref{ch:unimod}, see also~\cite{HertaultClosure}).
 
 \medskip
 \noindent
-The quantisation of volume of Chapter~\ref{ch:quanta} has a unit of three-volume $v_q\ell^3$ whose normalisation is not
-settled: $v_q = 4\pi^2/3$ is the constant printed by its authors and $v_q = 2\pi^2$ is the volume of the unit three-sphere.
-Wherever a number depends on the choice, both values are given.
+A volume unit is written $v_q\ell^3$. The form of
+Chapter~\ref{ch:quanta} integrates to $2\pi^2$ on a unit three-sphere.
+We also display the consequences of the printed value $4\pi^2/3$
+as a separate assumption. Entropies use natural logarithms.
 
 \cleardoublepage
 
@@ -116,70 +121,60 @@ Wherever a number depends on the choice, both values are given.
 \markboth{What This Book Adds}{What This Book Adds}
 
 \noindent
-Most of this book assembles and orders results that are published. This page lists what is, to our knowledge, its own
-contribution, with its status and the chapter where it is derived. ``To our knowledge'' means after a search of the
-literature that was targeted and not exhaustive.
+This is a guide to the calculations, including where an assumption
+enters and where a comparison stops.
 
-\subsection*{Results}
-
+\subsection*{Calculations}
 \begin{enumerate}
-\item \textbf{The no-boundary price of the clock's dust} is $B(C)=12\pi^2/\kappa\Lambda-\pi\ell C/2+o(C)$, the slope being the
-Euclidean time from pole to equator; the real universe lies far beyond the static barrier, and the weight sets $C=0$ to
-$10^{-121.5}$ (Chapter~\ref{ch:cfp}).
-\item \textbf{The clock with a potential is non-conservative unimodular gravity} with source $Q=V(\varphi)$, no transverse force
-and no baryon diffusion. A CPL history read this way has a potential that rises until $z=0.783$ and then falls; it satisfies
-the restricted monotonicity bound at its best fit, and violates it at $z=0$ on about a quarter of the posterior
-(Chapter~\ref{ch:unimod}).
-\item \textbf{The time equation of the clock} makes $\Lambda$ an eigenvalue fixed by the state, and gives the dark energy a quantum
-spread of order $1/S_{\rm dS}$ (Chapter~\ref{ch:unimod}).
-\item \textbf{The quantisation of volume contains the two constants of unimodular gravity.} A uniform density of units carried
-by the clock is not conserved in an expanding universe: it needs a source of $3H/v_q$ per unit of volume, which the
-construction does not provide. Independent events of this kind would violate the Bekenstein bound by $10^{74}$
-(Chapter~\ref{ch:quanta}).
-\item \textbf{The fluctuating $\Lambda$ of causal sets fails in seven forms}, including diffusion weighted by the trace, on
-DESI DR2, Pantheon+ and the CMB priors (Chapter~\ref{ch:sorkin}).
-\item \textbf{The measure of the Hubble diamond} predicts $\Omega_\Lambda$ acceptably for $\Lambda>0$, but $95$ to $98\%$ of
-observers see $\Lambda<0$ unless recontraction is excluded (Chapter~\ref{ch:measures}).
-\item \textbf{The source of volume units, de Sitter layers and isometric growth share the rate $dH$}; random networks realise
-reading~B, and no known network realises reading~A (Chapter~\ref{ch:tn}).
-\item \textbf{The dark clock is the observer of Chandrasekaran, Longo, Penington and Witten}: positivity of the dust is the spectrum
-condition that makes the algebra of the static patch type~II$_1$; the equilibrium dust is $10^{-122.5}\rho_\Lambda$; the no-boundary
-weight is the thermofield double of two static patches at $T_{\rm dS}$; $\Delta S/S_{\rm dS}=\rho_{\rm dust}/\rho_\Lambda$ (Chapter~\ref{ch:ds}).
-\item \textbf{The clock's own time as holographic cutoff}, $V=3n^2M_P^2/(\varphi+\varphi_0)^2$, is excluded for $n\sim1$ and tends to
-$\Lambda$CDM ($\varphi_0\gtrsim6t_0$); Li's holographic dark energy is excluded at $\Delta\chi^2=+57.7$ (Chapter~\ref{ch:holo}).
-\item \textbf{Inside a black hole the clock sees a constant interior volume}, $\tfrac{4\pi}{3}r_s^3$, and with a limiting expansion the
-clock ball ends with volume $A/\theta_{\max}$, an area law. One event per unit of four-volume gives a coefficient of order one,
-$0.61$ or $0.27$ of $S_{\rm BH}$ according to the normalisation of the unit, and not $1/4$ (Chapter~\ref{ch:bh}).
-\item \textbf{The volume flux of the clock through a null surface equals the area of the cut per unit clock time}, for every
-unit-gradient clock; through a surface that is not null it is the area times the speed of the cut. The identity is explicit for
-static horizons and for every Kerr--Newman black hole in Doran's time (Chapter~\ref{ch:flux}).
-\item \textbf{Coprime cells.} For cells of Poisson size split uniformly between the two degrees, the fraction of four-volume in
-cells with a coprime pair tends to $6/\pi^2$; it is $4/\pi^2$ for even sizes and $8/\pi^2$ for odd ones, and has no limit at fixed
-size (Chapter~\ref{ch:flux}).
-\item \textbf{The clock core is a remnant} whose capacity purifies the Hawking radiation only if $\theta_{\max}\le4c/\beta\ell_P$, that is
-$2.7\,c/\ell_P$ for thermal radiation (Chapter~\ref{ch:info}).
-\item \textbf{York time and clock time} differ by $\delta/3$ of the age in linear theory and separate at shell crossing
+\item \textbf{Dust and a barrier.} Positive conserved dust obstructs a
+regular real cap. At zero dust the barrier action has one-sided slope
+$-\pi\ell/2$ (Chapter~\ref{ch:cfp}).
+\item \textbf{Energy transfer.} A closed exchange current $dV$ reproduces
+a sector of unimodular diffusion. For the rounded CPL example the
+potential peaks at $z=0.786$ (Chapter~\ref{ch:unimod}).
+\item \textbf{Expanding slices.} Constant physical number density requires
+a net source $3H$ per unit in homogeneous expansion. A smooth map of
+fixed degree on a closed slice cannot supply it (Chapter~\ref{ch:quanta}).
+\item \textbf{Vacuum histories.} The trace-weighted model fits close to
+$\Lambda$CDM. The other scans concern specific prescriptions
+(Chapter~\ref{ch:sorkin}). The Hubble weighting gives about $98\%$
+of its weight to negative $\Lambda$ in the two-sign example
+(Chapter~\ref{ch:measures}).
+\item \textbf{Distances.} Li's model costs $\Delta\chi^2=+57.7$ with
+our distance likelihood. The best sampled shifted clock improves
+$\chi^2$ by less than one (Chapter~\ref{ch:holo}).
+\item \textbf{Shell volumes.} For a large Schwarzschild hole the
+stopping sum approaches $cA/\theta_{\max}$. It compares different
+times. For charged holes the small-charge and large-mass limits
+matter (Chapter~\ref{ch:bh}).
+\item \textbf{Null flux.} A smooth unit-gradient clock gives
+$|dV_{\rm flux}|=c\,dA\,dt$ locally (Chapter~\ref{ch:flux}).
+The corresponding statistical calculation gives a limiting
+coprime volume fraction $6/\pi^2$ for the specified Poisson law.
+\item \textbf{Time slices.} The linear displacement to constant
+mean curvature depends on wavelength. The Einstein--de Sitter
+estimate $|\delta|/3$ of the age is a long-wavelength limit
 (Chapter~\ref{ch:times}).
-\item \textbf{No gravitational-wave echoes}: the clock's core lies $10^{-27}r_s$ from the centre (Chapter~\ref{ch:open}).
 \end{enumerate}
 
-\subsection*{Connections, conjectures and hypotheses$^\dag$}
-
+\subsection*{Connections and hypotheses$^\dag$}
 \begin{enumerate}
-\item The clock is the time of canonical dust, of Husain and Pawłowski, of causal dynamical triangulations and of projectable
-Hořava gravity, where its dust is Mukohyama's dark matter (Chapter~\ref{ch:times}).
-\item The algebra of de Sitter space favours reading~B of the stationarity principle; the Smarr relation of the static patch is
-its geometric counterpart (Chapter~\ref{ch:ds}).
-\item ``No bit without a quantum'': requiring that every bit assigned to a local Hubble ball be carried by a unit of volume fixes
-$\theta_{\max}=4/v_q$ and gives a Schwarzschild core exactly $A/4$ units, for either normalisation. A charged black hole gets
-only $1/3$ to $2/3$ of $S_{\rm BH}$, so the condition is not a general law (Chapter~\ref{ch:bh}).
-\item The counting hypothesis: if the entropy of a cut is a fixed entropy per unit times the number of units crossing in a fixed
-interval $\tau_*$, the area law holds on every null surface with one coefficient, and the Bekenstein--Hawking value is the
-relation $\tau_* = v_q\ell^3/4c\,\ell_P^2$. The hypothesis does not derive the $1/4$ (Chapter~\ref{ch:flux}).
-\item Primitive creation: under four stated assumptions the coprime fraction supplies $\tau_*$ for $v_q=4\pi^2/3$ and
-$\ell=\ell_P$, and not for $v_q=2\pi^2$ (Chapter~\ref{ch:flux}).
-\item The clock's foliation is the one Hořava's mechanism of dimensional reduction requires; the area scaling of black holes is a
-different reduction (Chapter~\ref{ch:dim}).
+\item A network tracking physical volume has the expected logarithmic
+growth rate. The entropy coefficient is still free (Chapter~\ref{ch:tn}).
+\item Positivity of a dust density motivates a possible observer in
+de Sitter space. Constructing the quantum algebra remains open
+(Chapter~\ref{ch:ds}).
+\item At a horizon a counting rule reproduces the entropy coefficient
+if $\sigma\tau_*=v_q\ell^3/(4c\ell_P^2)$. The numerical agreement
+with the coprime fraction uses the printed volume, one nat and
+$\ell=\ell_P$ (Chapter~\ref{ch:flux}).
+\item The information capacity estimate requires a persistent remnant
+and a specified storage density (Chapter~\ref{ch:info}).
+\item Similar foliations need not share a field theory. The exponent
+of a stopping sum and the spectral dimension measure different
+properties (Chapters~\ref{ch:times} and~\ref{ch:dim}).
+\item A modification strictly behind an unchanged event horizon
+cannot by itself send a gravitational echo back out (Chapter~\ref{ch:open}).
 \end{enumerate}
 
 \cleardoublepage
@@ -190,7 +185,7 @@ different reduction (Chapter~\ref{ch:dim}).
 \markboth{Opening Essay}{Opening Essay}
 
 \begin{flushright}\itshape
-``General relativity has no time.\\
+``General relativity has no external clock.\\
 Quantum mechanics cannot do without one.''
 \end{flushright}
 
@@ -198,10 +193,11 @@ Quantum mechanics cannot do without one.''
 
 \section*{The observation}
 
-Quantum mechanics evolves states in a time that is given from outside. General relativity has no such time: any slicing of
-spacetime is as good as any other, and in the canonical theory the Hamiltonian vanishes. The Wheeler--DeWitt equation, the
-attempt to marry them, has no time in it. Every programme that has produced concrete results in quantum gravity has put a time
-back, often a field of dust, often a preferred foliation, sometimes a volume.
+Ordinary quantum mechanics uses an external time parameter. In a
+closed generally covariant system the Hamiltonian is a sum of
+constraints. The Wheeler--DeWitt equation has no explicit external
+time. Some approaches use a dust field, others a foliation or a
+volume variable, and others look for evolution in correlations.
 
 The dark clock of this series is such a field. Its gradient has unit norm, so its value is proper time along its worldlines.
 Its dust behaves like cold dark matter and its potential like dark energy. Books~0 to~II used it as a description of the dark
@@ -209,40 +205,34 @@ sector. This book asks whether it can also be the missing time.
 
 \section*{The questions}
 
-What does the clock change in the oldest problem of Euclidean quantum gravity, the unbounded action of the conformal mode? Is it
-unimodular time? Does it count the quanta of volume? Can it be the observer that the algebra of de Sitter space requires? What does it
-see inside a black hole and at its horizon, and does its slicing help with the information problem? Which programmes already use it, and does it say
-anything about the dimension of spacetime?
+Does the clock alter the Euclidean barrier? Can it serve as an observer
+in de Sitter space? What does it measure inside a black hole, and what
+can survive when the clock itself reaches a caustic?
 
 \section*{What the book achieves}
 
 \begin{itemize}
-\item It identifies the clock with the time of several programmes: canonical dust, CDT, projectable Hořava gravity, non-conservative
-  unimodular gravity.
-\item It supplies de Sitter space with an observer whose positive energy gives a state of maximal entropy, and finds that this favours
-  one of the two readings of the stationarity principle.
-\item Inside black holes, it gives a slicing with constant interior volume and, with a limiting curvature, an area law and a numerical
-  condition for information to be kept.
-\item It shows that the no-boundary state of the clock is the thermofield double of two de Sitter observers.
-\item It proves that the volume the clock carries across any null surface, the horizon of any Kerr--Newman black hole or of de
-  Sitter space, equals the area per unit clock time. The factor $1/4$ of all horizons then becomes one relation between a unit
-  of volume and an interval of clock time, and the book states what the quantisation of volume would have to provide for that
-  relation to hold.
-\item It tests against the data every proposal in which the clock or a related idea fixes the scale of dark energy, and finds
-  that none does.
+\item It locates the common dust action and shows where a comparison
+  with other times is only a comparison of slices.
+\item It tests an observer interpretation by comparing proper and
+  Killing energies in de Sitter space.
+\item It evaluates a black-hole shell count and identifies what a
+  remnant would need to store.
+\item It separates a local flux law on smooth null surfaces from a
+  hypothesis about entropy per crossing.
+\item It confronts selected expansion histories with distance data.
 \end{itemize}
 
 \section*{What it does not do}
 
-It does not construct a theory of quantum gravity. It does not derive the value of $\Lambda$
-or the dimension of spacetime, and it does not derive the factor $1/4$: the principle that carries it to neutral black holes fails
-for charged ones, and the count at the horizon assumes the relation it would need. It does not prove that time is discrete. It
-does not solve the caustic problem of the clock in halos.
+The vacuum density, the number of dimensions and the factor $1/4$
+remain inputs. The book establishes neither a discrete time nor a
+continuation of the dust through caustics.
 
 \section*{How to read this book}
 
 \begin{center}
-\renewcommand{\arraystretch}{1.3}
+\renewcommand{\arraystretch}{1.18}
 \adjustbox{max width=\linewidth}{%
 \begin{tabular}{@{}lp{0.66\textwidth}@{}}
 \toprule
@@ -260,6 +250,6 @@ holographic bounds.\\
 
 \noindent
 \emph{The short route.} This essay, Chapters~\ref{ch:cfp}, \ref{ch:ds}, \ref{ch:flux}, \ref{ch:times} and~\ref{ch:open}.
-\emph{The route of the sceptic.} Chapters~\ref{ch:sorkin}, \ref{ch:measures}, \ref{ch:holo} and~\ref{ch:dim}, where the clock fails.
+\emph{The route of the sceptic.} Chapters~\ref{ch:sorkin}, \ref{ch:measures}, \ref{ch:holo} and~\ref{ch:dim} examine the limits of the proposal.
 
 \cleardoublepage

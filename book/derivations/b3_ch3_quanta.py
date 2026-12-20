@@ -31,7 +31,7 @@ print('   quanta in a Hubble volume today: 10^%.1f'%math.log10(w_H))
 rate=3*H0*tp/vq
 print('   source of units per Planck 4-volume today (3H/v_q in Planck units): %.2e, one per %.1e'%(rate,1/rate))
 print('   with v_q = 2 pi^2 (unit three-sphere): one per %.1e'%(2*math.pi**2/(3*H0*tp)))
-print('   units gained per Hubble volume per Hubble time: 10^%.1f'%math.log10(3*w_H))
+print('   instantaneous production in a Hubble volume times H^-1: 10^%.1f'%math.log10(3*w_H))
 ok(1e-62<rate<1e-61,'a uniform density needs one unit per ~4e61 Planck 4-volumes today')
 # smallest closed universe: 2 pi^2 a^3 = vq  ->  a = (2/3)^{1/3}
 amin=(vq/(2*math.pi**2))**(1/3)

@@ -2,7 +2,7 @@
 % Dark Geometry — Book III — Quantum Geometry
 % Chapter 13: Dimensional Reduction and the Dimension of Spacetime
 % (c) Hugo Hertault 2026, MIT License
-% Markers: none = established, ^\dag = conjecture or result of this book, ^\ast = numerical coincidence.
+% Symbols indicate developments and hypotheses (dagger) or numerical coincidences (star). See front matter.
 % Checks: derivations/b3_ch13_dimension.py.
 % =============================================================================
 
@@ -23,7 +23,7 @@ conditions are coincidences. Two bodies of results nevertheless bear on the ques
 two-dimensional at short distances; and the old arguments of Ehrenfest and his successors show that $3+1$ is special for
 physics at long distances. This chapter reviews both and asks what the clock adds.
 
-\begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
+\begin{tcolorbox}[colback=gray!5,colframe=gray!70!black,coltitle=white,boxrule=0.5pt,
   title={\bfseries Status of this chapter}]
 Sections~\ref{sec:dim-review} and~\ref{sec:dim-why} review published work. The link between the clock's foliation and
 anisotropic scaling (Section~\ref{sec:dim-clock}) is a reading of known results; the distinction between the spectral
@@ -35,21 +35,24 @@ reduction and the area scaling of Chapter~\ref{ch:bh} is a remark of this book$^
 \section{Two dimensions at short distances}\label{sec:dim-review}
 
 The spectral dimension $d_s$ is defined by the return probability $P(s)$ of a random walk after a diffusion time $s$,
-$d_s = -2\,d\ln P/d\ln s$. In flat four-dimensional spacetime it is four. Carlip~\cite{Carlip2017} reviewed the evidence
-that it falls to about two at short distances:
+$d_s=-2\,d\ln P/d\ln s$. A standard Euclidean heat kernel in four
+flat dimensions gives four. The probes below have different
+definitions and regimes~\cite{Carlip2017}.
 \begin{itemize}
 \item in causal dynamical triangulations, Ambjørn, Jurkiewicz and Loll~\cite{AJL2005} measured $d_s = 4.02\pm0.1$ at large
   scales and $1.80\pm0.25$ at small ones;
 \item in asymptotic safety, the anomalous dimension at the fixed point gives $d_s=2$ (Lauscher and
   Reuter~\cite{LauscherReuter2005});
 \item in Hořava--Lifshitz gravity with anisotropic scaling $z=3$, $d_s = 1+3/z = 2$ (Hořava~\cite{Horava2009ds});
-\item in causal sets, several definitions of dimension decrease at short distances~\cite{EichhornMizera2014};
+\item on causal sets, diffusion along links can instead give a rising
+short-scale dimension~\cite{EichhornMizera2014}. A regularised
+continuum nonlocal operator can give a limit of two~\cite{Belenchia2016}.
 \item near spacelike singularities, ``asymptotic silence'' shrinks light cones and decouples neighbouring points, an
   effectively one-plus-one-dimensional behaviour (Carlip~\cite{Carlip2017}).
 \end{itemize}
-The coincidence of the value two across approaches is not understood. One explanation is that two is the dimension in which
-Newton's constant is dimensionless, so that any theory that is renormalizable at short distances must look
-two-dimensional there.
+Newton's constant is dimensionless by canonical counting in two
+spacetime dimensions. This observation does not prove a necessary
+spectral dimension for renormalisability.
 
 % -----------------------------------------------------------------------------
 \section{The clock and anisotropic scaling}\label{sec:dim-clock}
@@ -59,69 +62,73 @@ dispersion $\omega^2 = k^{2z}$ in $D$ space dimensions, the heat kernel gives
 \begin{equation}
 P(s)\propto s^{-1/2}\,s^{-D/2z}, \qquad d_s = 1+\frac Dz,
 \end{equation}
-and power-counting renormalizability requires $z\ge D$. At the threshold $z=D$, $d_s=2$ in every dimension. With a
+and simple power counting for the Lifshitz kinetic term gives
+the threshold $z=D$. There $d_s=2$ in any $D$. For $D=3$ and a
 crossover $\omega^2 = k^2 + k^6/M^4$, the spectral dimension runs from $2.00$ at short diffusion times to $4.00$ at long ones.
 
-Chapter~\ref{ch:times} showed that the infrared limit of projectable Hořava gravity is the clock. The foliation that
-permits anisotropic scaling is the foliation of the clock. This does not mean that the clock predicts $z=3$; the clock is
-an infrared statement, and the ultraviolet terms with six spatial derivatives are additions. It means that if the dark clock
-is physical, the structure needed for the Hořava mechanism of dimensional reduction is already present in the infrared,
-where Lorentz invariance is broken only by the cosmological frame. The well-known difficulty of Hořava gravity, the
-strong coupling of its extra scalar mode, is the infrared problem of the clock seen from the other end: the mode is the
-clock's dust.
-
-In CDT, the time of the foliation is proper time (Chapter~\ref{ch:times}), and the reduction to $d_s\simeq2$ is measured with
-that foliation present. Whether it survives without the foliation is a question CDT has studied with mixed results; with the
-clock, the foliation is physical and the question does not arise.
+The clock supplies a local foliation where smooth. Constructing
+an anisotropic theory would also require a choice of operators
+and couplings~\cite{Ramazanov2016}. The infrared correspondence in
+Chapter~\ref{ch:times} fixes neither $z$ nor the stability of the
+extra mode. In CDT the estimate is obtained on an ensemble with
+its own time prescription. It cannot be transferred to the dust
+theory on the strength of a similar slicing.
 
 \paragraph{Unimodular asymptotic safety.}
-Asymptotic safety without the conformal mode, as in unimodular gravity, was studied by Eichhorn~\cite{Eichhorn2013,Eichhorn2015},
-who found a fixed point as well. The conformally reduced truncation of Reuter and Weyer~\cite{ReuterWeyer2009} shows that much
-of the fixed point comes from the conformal mode itself. Chapters~\ref{ch:cfp} and~\ref{ch:unimod} showed that the clock constrains
-the conformal mode in the same way as unimodular gravity; the fixed point of unimodular asymptotic safety is therefore the relevant
-one for the clock, and its existence is encouraging.
+Fixed-point candidates occur in unimodular truncations~\cite{Eichhorn2013,Eichhorn2015}
+and in a conformally reduced calculation~\cite{ReuterWeyer2009}.
+Fixing the metric determinant and constraining the norm of a scalar
+gradient impose different equations. Inferring a fixed point of the
+clock theory would require an analysis of its own fields and flow.
 
 % -----------------------------------------------------------------------------
 \section{Two different reductions}\label{sec:dim-two}
 
-Chapter~\ref{ch:bh} found that the clock ball of a black hole, compressed to its limiting curvature, has a volume
-proportional to $r_s^2$. The fit over six decades gives the exponent $2.0000$.
+Chapter~\ref{ch:bh} sums shell volumes at their stopping events in a
+Schwarzschild model. At fixed limiting expansion and large $r_s$
+the sum scales as $r_s^2$. A numerical fit over six decades gives
+the exponent $2.0000$ in this regime.
 
-\begin{proposition}[not the same two$^\dag$]\label{prop:dim-two}
-The area scaling of the compressed clock ball is a reduction of the scaling of spatial volume from three to two. The spectral
-reduction is a reduction of the dimension of spacetime from four to two, seen by diffusion. The two coincide in the number two
-but not in what is reduced: a spacetime of spectral dimension two behaves as one time and one space, while the clock ball
-keeps three spatial directions whose volume scales as two.
+\begin{proposition}[Two scaling tests$^\dag$]\label{prop:dim-two}
+The stopping sum compares holes of different radii. Spectral
+dimension compares diffusion times in a given geometry. In the
+example $D=z=3$, $d_s=2$ even though the heat kernel still integrates
+over three independent components of spatial momentum.
 \end{proposition}
 
-It would be tempting to identify them; we do not. A possible link is asymptotic silence: near the limiting curvature the clock
-congruence contracts anisotropically (Kasner-like), and the effective dimension seen by a light signal falls. Computing the
-spectral dimension of the limiting-curvature core of Chamseddine and Mukhanov would decide whether the two reductions are aspects
-of one phenomenon.
+A possible link with asymptotic silence remains speculative. It would
+require a completed geometry and a specified propagation or diffusion
+operator inside it.
 
 % -----------------------------------------------------------------------------
 \section{Why three plus one}\label{sec:dim-why}
 
-Ehrenfest~\cite{Ehrenfest1917} observed that stable planetary orbits under a force $\propto r^{1-D}$ exist only for $D=2,3$; stable
-atoms behave similarly. Tegmark~\cite{Tegmark1997} collected the arguments: with more than one time the equations are not
-predictive; with $D>3$ there are no stable orbits or atoms; with $D<3$ there is no gravitational attraction between distant bodies,
-because gravity has no local degrees of freedom. A graviton in $D+1$ dimensions has $(D+1)(D-2)/2$ polarisations: zero for $D\le2$,
-two for $D=3$. Huygens' principle, sharp propagation of signals, holds in odd $D$ for massless waves. Kelvin's vortex atoms
-belong to the history of the question: knots exist only in three dimensions, but particles are not knots.
+For a central attraction $F_r=-g r^{1-D}$, $g>0$, the second
+derivative of the radial effective potential on a circular orbit
+is proportional to $(4-D)g r^{-D}$. Among $D\ge2$ this gives
+linear radial stability only for $D=2,3$~\cite{Ehrenfest1917}.
+Analogous arguments for atoms and initial value problems depend
+on the dynamics assumed~\cite{Tegmark1997}. A massless graviton
+has $(D+1)(D-2)/2$ local polarisations for $D\ge2$. Zero in $2+1$
+does not imply absence of global gravitational effects. Sharp
+propagation for the ordinary flat massless wave equation holds
+in odd spatial dimension $D\ge3$.
 
-What does the conformal mode add? Nothing that selects a dimension. The trace identity of Book~I holds in every spacetime
-dimension $d$: for a small comoving diamond of size $\ell$ the trace ratio is $\mathcal I = R\ell^2/2(d^2-1)$, which is
-$R\ell^2/30$ for $d=4$. The relation $e^{2\sigma} = \mathcal I$ between the size of the diamond and the ratio is a normalisation
-convention, and its exponent is two in every dimension. An exponent that does depend on the dimension appears when the conformal
+In the flat FLRW construction of Book~I, varying at fixed comoving
+radius gives $\mathcal I=R\ell^2/[2(d^2-1)]$ in spacetime dimension
+$d>2$ under the stated Einstein and matter assumptions. In four
+dimensions this gives $R\ell^2/30$. A convention identifying
+$e^{2\sigma}$ with a positive ratio does not select $d$.
+An exponent that depends on dimension appears when the conformal
 factor relates two metrics, as in the Einstein--Hilbert action of $g = e^{2\sigma}\hat g$ or in the area of an entangling surface:
 it is $d-2$, and it equals two only for $d=4$. Book~II records that agreement as a coincidence of four dimensions$^\ast$. The
-weight of cold matter in a large diamond, $(d+1)/d = 5/4$, is conditional in Book~II and has the same form in every dimension. In
-each case the four is put in, and nothing fails for other values.
+weight $(d+1)/d$ proposed for cold matter equals $5/4$ at $d=4$
+under the extra saturation assumptions of Book~II.
 
 \begin{keyresult}
-\textbf{Verdict.} The clock supplies the foliation that the Hořava mechanism of dimensional reduction needs, and its unimodular-like
-constraint selects the relevant fixed point of asymptotic safety. It does not explain why space has three dimensions: the trace identity holds in every dimension, and every
-appearance of four in the series is an input, not an output.
+\textbf{Verdict.} A clock foliation is compatible with questions about
+anisotropic scaling. Neither the ultraviolet flow nor the number
+of spatial dimensions is fixed by its existence.
 \end{keyresult}
 
 % -----------------------------------------------------------------------------
@@ -129,8 +136,8 @@ appearance of four in the series is an input, not an output.
 
 \begin{itemize}
 \item The spectral dimension of a geometry with the dark clock is not computed.
-\item No use is made of the trace identity in $d\neq4$, where it holds; whether the stationarity principle$^\dag$ of
-  Book~I singles out a dimension is not examined.
+\item Whether the stationarity principle$^\dag$ of Book~I singles out
+a dimension is not examined.
 \item The relation between the area scaling of Chapter~\ref{ch:bh} and asymptotic silence is conjectured, not shown.
 \end{itemize}
 
@@ -144,10 +151,10 @@ what could test it, how it compares with the programmes it borrows from, and whi
 \renewcommand{\arraystretch}{1.2}
 \begin{tabular}{@{}lp{0.62\textwidth}@{}}
 \toprule
-\textbf{Established} & spectral dimension two in CDT, asymptotic safety, Hořava, causal sets; $d_s = 1+D/z$; Ehrenfest,
-Tegmark and graviton counting for $3+1$; unimodular asymptotic safety.\\
-\textbf{This book$^\dag$} & the clock's foliation is the one needed for the Hořava reduction; the area scaling of the clock ball is a
-different reduction from the spectral one.\\
-\textbf{Not explained} & the number of dimensions: the trace identity holds for every $d$, and the four is an input.\\
+\textbf{Background} & probe-dependent spectral dimensions and
+$d_s=1+D/z$ for a particular dispersion.\\
+\textbf{This book$^\dag$} & the shell exponent and the spectral
+dimension answer different questions.\\
+\textbf{Open} & ultraviolet dynamics and the dimension of space.\\
 \bottomrule
 \end{tabular}}

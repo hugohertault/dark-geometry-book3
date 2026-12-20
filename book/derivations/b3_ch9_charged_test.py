@@ -20,18 +20,25 @@ def ratio(M,Q):
         if f(m)>0: a=m
         else: b=m
     rl=(a+b)/2
-    J=mp.quad(lambda r: 1/(-u(r)), [rt if Q>0 else 0, rp])     # int dr0/|u(r0)| over the flat clock ball inside r_+
-    V=4*mp.pi*rl**2*(-u(rl))*J
+    # Keep the initial volume on [rt,rl]. For the shells outside,
+    # integrate dr/|u| analytically using y=sqrt(2 M r-Q^2).
+    def F(r):
+        y=mp.sqrt(2*M*r-Q*Q)
+        return (y**3/3+Q**2*y)/(2*M**2)
+    J=F(rp)-F(rl)
+    V=4*mp.pi*((rl**3-rt**3)/3+rl**2*(-u(rl))*J)
+    assert abs(f(rl))<mp.mpf('1e-22')
+    assert abs(J/mp.quad(lambda r: 1/(-u(r)), [rl, rp])-1)<mp.mpf('1e-20')
     N=V/vq; S=mp.pi*rp**2
     return float(N/S), float(rl), float(rt)
-r0,_,_=ratio(10**6,0); print('   Schwarzschild M=1e6: N/S = %.6f'%r0)
-ok(abs(r0-1)<1e-3,'Schwarzschild: N = S_BH (Proposition bh-nobit)')
+r0,rl0,_=ratio(10**6,0)
+ref=1-.5*(rl0/(2e6))**1.5
+print('   Schwarzschild M=1e6: N/S = %.10f'%r0)
+ok(abs(r0-ref)<1e-13 and r0<1,'Schwarzschild with retained central volume: finite-radius correction')
 for q in (1e-3,0.1,0.5,0.9,0.999):
     r,rl,rt=ratio(10**6,q*10**6)
-    print('   RN M=1e6, Q/M=%.3f : N/S = %.4f   (stop at r=%.4g, turning point r_t=%.4g)'%(q,r,rl,rt))
-# analytic near-turning-point result: N/S = ((2/3) r+^2 + 2Q^2)/(4 M r+)
-for q in (0.1,0.5,0.999):
-    M=1.0; Q=q; rp=M+(M*M-Q*Q)**0.5
-    print('   analytic Q/M=%.3f: %.4f'%(q,((2/3)*rp**2+2*Q*Q)/(4*M*rp)))
-r,_,_=ratio(10**6,0.5*10**6)
-ok(abs(r-1)>0.2,'charged black holes: N differs from S_BH (between 1/3 and 2/3): the principle does not transfer the 1/4 universally')
+    rp=1+mp.sqrt(1-q*q)
+    asym=float((rp**2/3+q*q)/(2*rp))
+    print('   Q/M=%.3f: N/S=%.8f   r_stop=%.8g  r_t=%.8g  fixed-charge asymptote=%.6f'%(q,r,rl,rt,asym))
+    if q>=.1:ok(abs(r-asym)<.0001,'turning-point approximation at Q/M=%.3f'%q)
+    else:ok(r>.99,'small-charge counterexample to an unconditional 2/3 upper bound')

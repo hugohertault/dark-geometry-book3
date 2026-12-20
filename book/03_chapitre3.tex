@@ -2,7 +2,7 @@
 % Dark Geometry — Book III — Quantum Geometry
 % Chapter 3: Quanta of Geometry
 % (c) Hugo Hertault 2026, MIT License
-% Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
+% Symbols indicate developments and hypotheses (dagger) or numerical coincidences (star). See front matter.
 % Checks: derivations/b3_ch3_quanta.py, derivations/b3_ch3_event_dynamics.py.
 % =============================================================================
 
@@ -16,24 +16,22 @@ something has to count them.''
 \bigskip
 
 \noindent
-The two previous chapters treated the clock as given: a constraint on the conformal mode,
-imposed by hand through a Lagrange multiplier. This chapter looks at the one construction we
-know in which the constraint is not imposed but derived from a quantum structure of space. In
-2014 Chamseddine, Connes and Mukhanov wrote a Heisenberg-type relation for geometry itself, and
-found that it quantises the volume and, in Lorentzian signature, forces a field whose gradient
-has unit norm: the mimetic constraint~\cite{CCMprl,CCMjhep}. If this is right, the dark clock is
-not an addition to gravity; it is what the quantisation of volume leaves behind in the continuum.
+The previous chapters started from a unit-gradient clock. Can a
+condition on volume supply it? In 2014 Chamseddine, Connes and
+Mukhanov (CCM) proposed a higher Heisenberg relation for Riemannian
+geometry~\cite{CCMprl,CCMjhep}. Their Lorentzian construction adds
+a scalar and a normalisation of its gradient. We shall ask exactly
+what these ingredients imply for a cosmological clock.
 
-\begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
+\begin{tcolorbox}[colback=gray!5,colframe=gray!70!black,coltitle=white,boxrule=0.5pt,
   title={\bfseries Status of this chapter}]
-Sections~\ref{sec:q-spectral} to~\ref{sec:q-lorentz} review published results, and quote two theorems of the
-series on the pairs of degrees~\cite{HertaultVolumes}. Section~\ref{sec:q-expansion} draws a consequence of the
-Lorentzian construction that we have not found in the literature$^\dag$: where the maps are smooth the slices of
-the clock keep their volume, so that an expanding universe needs a source of volume units which the construction
-does not contain. The rate of that source and its numbers follow from an assumption, a uniform density of units on
-the slices. The comparison of two candidate laws with the holographic bounds (Section~\ref{sec:q-events}) and the
-quantisation of $\Lambda$ for the de Sitter instanton are also ours$^\dag$. Checks:
-\texttt{derivations/b3\_ch3\_quanta.py} and \texttt{b3\_ch3\_event\_dynamics.py}.
+We distinguish the Riemannian volume theorem, the proposed
+Lorentzian extension and claims on pairs of degrees from the
+series~\cite{HertaultVolumes}. Smooth maps preserve the integrated
+volume of a closed slice under the hypotheses below. A local rate
+of creation also needs a comoving density assumption. The comparison
+with horizon entropy assumes storage of a record of events.
+See \texttt{derivations/b3\_ch3\_quanta.py} and \texttt{b3\_ch3\_event\_dynamics.py}.
 \end{tcolorbox}
 
 % -----------------------------------------------------------------------------
@@ -43,10 +41,11 @@ Noncommutative geometry describes a space by a \emph{spectral triple}: an algebr
 of coordinates acting on a Hilbert space $\mathcal H$, and a Dirac operator $D$. For a compact
 spin manifold, $\mathcal A$ is the algebra of smooth functions, $\mathcal H$ the spinors and $D$
 the Dirac operator; distances are recovered from $D$, and Connes proved that a commutative
-spectral triple satisfying a short list of axioms is the triple of a manifold~\cite{Connes2013}.
-The dynamics is the spectral action, a function of the spectrum of $D$ alone, whose expansion
-gives the Einstein--Hilbert action, a cosmological term and, with a finite noncommutative factor,
-the Standard Model coupled to gravity~\cite{ChamseddineConnes1997}. Book~II discussed what this
+spectral triple under his reconstruction hypotheses gives a manifold~\cite{Connes2013}.
+One choice of dynamics is the spectral action. Its asymptotic expansion
+contains gravitational terms and, for appropriate finite data and
+with a fermionic action, gives a description of the Standard
+Model coupled to gravity~\cite{ChamseddineConnes1997}. Book~II discussed what this
 says about the gauge group and about induced gravity.
 
 % -----------------------------------------------------------------------------
@@ -57,34 +56,41 @@ $Y = Y^A\Gamma_A$, with five real fields $Y^A$ and the Clifford generators $\Gam
 dimensions, and impose $Y^2 = 1$, which makes $Y^A$ a map from spacetime to the sphere $S^4$. The
 condition is
 \begin{equation}
-  \big\langle\, Y\,[D,Y]\,[D,Y]\,[D,Y]\,[D,Y]\,\big\rangle = \gamma ,
+  \frac{1}{4!}\big\langle Y[D,Y]^4\big\rangle = \gamma ,
   \label{eq:q-heis}
 \end{equation}
-where $\langle\cdot\rangle$ is a normalised trace and $\gamma$ the chirality, a relation in which
-the commutator $[D,Y]$ plays the role of a momentum~\cite{CCMprl}. Through the index theorem the
-left-hand side computes the degree of the map $Y$, and the relation equates it to the volume.
+in units of the spectral length, with $\langle\cdot\rangle$ the
+normalised Clifford trace, $\kappa=+1$ and a choice of chirality
+and orientation~\cite{CCMprl}. The commutative relation fixes a
+local volume form. Integration gives the degree in units of the
+sphere volume, consistently with the index pairing.
 With a refined, two-sided version built from two maps $Y_\pm$, in which the volume form is the sum of the two
 pulled-back forms and that sum must vanish nowhere, they found:
 \begin{itemize}
-\item the volume of a compact four-manifold is quantised,
+\item the volume of a closed oriented Riemannian spin four-manifold satisfying the relation is quantised,
   $V = \tfrac{8\pi^2}{3}\,w$ in the units of the construction, with $w = \deg Y_+ + \deg Y_-$ an integer and
   $8\pi^2/3$ the volume of the unit four-sphere;
-\item every compact spin four-manifold admits such a pair of maps for every volume of at least
-  five units, so the condition is no restriction on the topology~\cite{CCMjhep};
-\item the manifold is assembled from $w$ unit four-spheres, the ``quanta of geometry'';
+\item for each integer of at least five units there are solutions on
+  a closed connected spin four-manifold~\cite{CCMjhep}.
+\item the description by separate sphere copies applies to
+  the one-sided constraint. A two-map solution can be connected.
 \item imposed by a Lagrange multiplier, the condition turns the cosmological constant into an
   integration constant, exactly as in unimodular gravity (Chapter~\ref{ch:unimod}).
 \end{itemize}
 
-\paragraph{Which pairs of degrees occur.} Two results of the series complete the second
-point~\cite{HertaultVolumes}. On a closed four-manifold that is almost parallelizable, in
-particular on a spin one, every pair of integers $(a,b)$ with $a+b\neq0$ is the pair of degrees of an admissible pair
-of maps. The sum is signed and its sign is the orientation, so every positive integer is a volume, small volumes
-included, and one of the two degrees may be negative. The same holds on some manifolds that are not spin, such as
-$\mathbb{CP}^2\#\overline{\mathbb{CP}}{}^2$. And by Moser's theorem the metric does not choose the pair: for every
-metric of integer volume $m$ and every pair with $a+b = m$, there are maps whose two forms add up exactly to the
-volume form of that metric. Two things follow for this book. The relation fixes the volume form, hence the conformal
-factor in each conformal class, and leaves the class free: the quanta of geometry are quanta of the conformal mode.
+\paragraph{Which pairs of degrees occur.} The stronger existence
+claims used in this series come from~\cite{HertaultVolumes}.
+For a closed connected oriented almost parallelisable four-manifold
+the paper reports admissible pairs of degrees $(a,b)$ for every
+$a+b>0$, including negative individual degrees. A change of
+orientation reverses the total sign. This statement concerns the
+sum of pulled-back forms. It should be distinguished from the
+spin and operator requirements of a spectral triple.
+Given such a pair with positive sum form and a metric with the
+same total volume, Moser's theorem~\cite{Moser1965} gives an
+orientation-preserving diffeomorphism matching the forms.
+This step does not by itself prove existence. A prescribed
+volume form fixes a representative in a given conformal class.
 And the way a volume is shared between the two maps is not a property of the geometry. Any statement about ``the''
 pair of degrees of a region, such as those of Chapter~\ref{ch:flux}, is a statement about the auxiliary maps and
 needs a law that neither the topology nor the metric provides.
@@ -92,35 +98,41 @@ needs a law that neither the topology nor the metric provides.
 % -----------------------------------------------------------------------------
 \section{The Lorentzian version and the clock}\label{sec:q-lorentz}
 
-In Lorentzian signature the four-volume is not compact, and the construction is adapted by
-splitting the five fields into one field $X$ along the real line and four fields $Y^a$ on the
-three-sphere, with $Y^aY^a = 1$. The volume element is required to be the pull-back
+In the Lorentzian proposal one uses a time direction and maps to
+$S^3$. The following ansatz is an extra geometric input. With
+$Y^aY^a=1$, it reads
 \begin{equation}
   \sqrt{-g} = \frac{1}{3!}\,\epsilon^{\mu\nu\kappa\lambda}\epsilon_{abcd}\,
   \partial_\mu X\;Y^a\,\partial_\nu Y^b\,\partial_\kappa Y^c\,\partial_\lambda Y^d ,
 \end{equation}
-and the quantisation of the volume of each slice of constant $X$ requires
+together with the condition, in the $(-,+,+,+)$ convention of this book,
 \begin{equation}
-  g^{\mu\nu}\,\partial_\mu X\,\partial_\nu X = 1
+  g^{\mu\nu}\,\partial_\mu X\,\partial_\nu X = -1 .
   \label{eq:q-mimetic}
 \end{equation}
-in their signature convention. On a compact slice the three-volume is then a multiple of a unit $v_q$, in the
-units of the construction~\cite{CCMprl}. Equation~\eqref{eq:q-mimetic} is the mimetic constraint: $X$ is the clock.
-Its consequence in the field equations is the mimetic dust, which the authors note as the origin
-of mimetic dark matter~\cite{ChamseddineMukhanov2013,Chamseddine2016}.
+To see the role of the second condition, use $X$ as time,
+with lapse $N$. The first equation equates $N\sqrt h$ to the
+spatial pull-back density. The second sets $N=1$, identifying
+that density with $\sqrt h$. Integrality of an integral alone
+cannot impose a pointwise lapse. The CCM proposal implements
+the unit gradient by a multiplier~\cite{CCMprl}. Its dust
+interpretation is the mimetic one~\cite{ChamseddineMukhanov2013,Chamseddine2016}.
 
 \paragraph{Three remarks on the units.} They matter for every number that follows in this book.
 \begin{enumerate}
 \item \emph{The value of $v_q$.} Reference~\cite{CCMprl} states the volume of a slice as $(4\pi^2/3)\,w$, which is half the
   volume of the unit four-sphere. Evaluated directly, the three-form above is the pull-back of the volume form of the unit
   three-sphere, whose volume is $2\pi^2$. The two numbers are related: slicing the unit four-sphere by its fifth
-  coordinate $s$, the volume per unit $s$ is $2\pi^2(1-s^2)$, with mean $4\pi^2/3$ and equatorial value $2\pi^2$, and the
-  limit that leads to the Lorentzian form keeps the equator~\cite{HertaultFlux}. We have not resolved the difference. In
-  what follows $v_q$ is a parameter; numbers are quoted for the printed value $4\pi^2/3$, and for $2\pi^2$ where the
-  conclusion depends on it. The four-dimensional unit, $v_4 = 8\pi^2/3$, is not affected.
-\item \emph{The length.} The units are those of the Dirac operator. The authors describe the quanta as of Planck size
-  while working with $8\pi G = 1$, which leaves open whether the length is $\ell_P$ or $\sqrt{8\pi}\,\ell_P$. We take
-  $\ell_P$ and say where it matters.
+  coordinate $s$, the volume per unit $s$ is $2\pi^2(1-s^2)$, with mean $4\pi^2/3$ and equatorial value $2\pi^2$~\cite{HertaultFlux}. For the displayed three-form there
+  is a direct check. In polar coordinates its integral is
+  $4\pi\int_0^\pi\sin^2\chi\,d\chi=2\pi^2$. Obtaining
+  $4\pi^2/3$ would require a factor $2/3$ or a change of scale.
+  We retain the printed number as a separate model assumption.
+  The unit four-sphere still has $v_4=8\pi^2/3$.
+\item \emph{The length.} In physical units the volumes are
+  $v_q\ell^3$ and $v_4\ell^4$. Identifying the same length
+  $\ell$ in both constructions, and then setting $\ell=\ell_P$,
+  are extra choices. We show also a benchmark $\sqrt{8\pi}\,\ell_P$.
 \item \emph{The integers are global.} A degree is defined for a map of a closed manifold. The integral of the
   pulled-back form over a region with a boundary is not an integer in general: for the identity map of the sphere it
   varies continuously with the region, and a hemisphere gives $1/2$. Moreover a single map $Y$ of a closed connected slice
@@ -130,61 +142,73 @@ of mimetic dark matter~\cite{ChamseddineMukhanov2013,Chamseddine2016}.
 \end{enumerate}
 
 \begin{keyresult}
-\textbf{The quantisation of volume produces the combined theory of Chapter~\ref{ch:unimod}.}
-The Lagrange multiplier of the volume condition makes $\Lambda$ a global integration constant;
-the unit-gradient field $X$ makes the dust energy $\mathcal C(\vec x)$ a local one, with $X$ its
-conjugate time. Unimodular gravity and the dark clock are the two halves of one quantisation
-condition.
+\textbf{Two conditions.} The volume constraint in the proposed
+action allows a constant multiplier on a regular branch. The
+unit-gradient constraint admits a dust contribution with
+initial data $\mathcal C(\vec x)$ when the potential is constant.
+This relates the proposal to Chapter~\ref{ch:unimod}. The
+Riemannian index statement alone supplies neither a dynamical
+clock nor a varying potential.
 \end{keyresult}
 
 % -----------------------------------------------------------------------------
-\section{Expansion needs a source of quanta$^\dag$}\label{sec:q-expansion}
+\section{Expansion needs a source of quanta\texorpdfstring{$^\dag$}{}}\label{sec:q-expansion}
 
-The Lorentzian construction contains a consequence that, to our knowledge, has not been drawn.
+Consider a smooth interval of evolution with compact, boundaryless,
+oriented slices identified by a regular flow and with fixed volume unit.
 
 \paragraph{The volume of a slice cannot change smoothly.} The degree of a map from a compact three-manifold to $S^3$
 is a homotopy invariant. If the maps $Y_\pm$ are smooth on spacetime, their restrictions to the slice $X = $ const vary
 continuously with $X$, and their degrees cannot change. Smooth maps therefore give every slice of the clock the same
-number of units, hence the same volume. Said with a current: the pull-back of a closed form by a smooth map is closed,
-so the current of volume units is conserved. A closed universe that expands cannot be described by smooth maps.
+number of units, hence the same total volume. The pull-back of a
+closed form is closed. Its dual current need not coincide with
+a comoving current. Spatial redistribution is possible, but
+net volume growth on those slices contradicts the assumptions.
 
 \paragraph{What a uniform density requires.} Describe the units, on scales large compared with their size, by a uniform
 density $n_0 = 1/v_q$ per unit proper volume of the slices, carried by the flow $u$ of the clock, $J^a = n_0u^a$. This is
 an assumption about the coarse-grained state, and it has a price that should be made explicit. With
 $\theta = \nabla_au^a$ the expansion of the clock congruence,
 \begin{equation}
-  \nabla_aJ^a = n_0\,\theta :
+  \nabla_aJ^a = n_0\,\theta .
   \label{eq:q-balance}
 \end{equation}
-units must appear at the rate $\theta/v_q$ per unit four-volume, $3H/v_q$ for the comoving clock of a Friedmann
-universe, and disappear where the slices contract. Since the topological current is conserved, the source has to come
-from defects of the maps, from transport through a boundary, or from a different definition of the current. The
-construction does not say which, and we do not derive it.
+In units $\ell=c=1$ the signed source is $\theta/v_q$, or $3H/v_q$ in a Friedmann
+universe. Its sign reverses in contraction. A smooth conserved
+topological current cannot have this local divergence. Singular
+events or a different effective current could alter that conclusion.
+A boundary admits a change of integrated count by transport, but
+transport alone does not give a local source.
 
-\paragraph{One possible mechanism: point events.} A degree changes only where a map fails to be defined. The script shows
+\paragraph{One possible mechanism: point events.} A change of degree on a closed slice requires failure of the continuous homotopy. The script shows
 the mechanism on the circle: the family $Y = \arg(e^{ix} - r)$ has winding $1$ for $r<1$ and $0$ for $r>1$, and the
 change happens at $r = 1$, where the map is undefined at one point. In three dimensions the same event is familiar from
 cosmology: it is the unwinding of a global texture, a point in spacetime where the field leaves the target sphere for an
-instant~\cite{Davis1987,Turok1989}. If the source of~\eqref{eq:q-balance} is of this kind, the expansion of space is a
-sequence of such events, each adding one unit of three-volume.
+instant~\cite{Davis1987,Turok1989}. A unit jump would be the
+simplest event. The topological argument does not fix a jump size,
+its statistics or how a smooth metric could accommodate a discrete jump.
 
 \paragraph{The numbers.} With the density assumed, the script gives, for $v_q = 4\pi^2/3$ and lengths in Planck units:
 \begin{itemize}
-\item a Hubble volume today contains $w\sim10^{182}$ units, and gains as many per Hubble time;
+\item a Hubble volume today contains $w\sim10^{182}$ units.
+  The instantaneous comoving production rate in that volume
+  multiplied by $H^{-1}$ is $3w$. This differs from tracking
+  a moving Hubble boundary,
 \item today the source is one unit per $4\times10^{61}$ Planck four-volumes;
-\item the rate reaches one unit per Planck four-volume only when $H = v_q/3t_P\simeq4/t_P$, at the Planck
-  epoch;
-\item a closed slice cannot be smaller than one unit, $2\pi^2a^3\ge v_q$, that is
+\item the rate would reach one per Planck four-volume at $H=v_q/(3t_P)$,
+  an extrapolation beyond the semiclassical regime,
+\item for a round closed three-sphere, the assumption $w\ge1$ requires
   $a\ge(2/3)^{1/3}\ell_P = 0.87\,\ell_P$.
 \end{itemize}
 With $v_q = 2\pi^2$ the second number becomes $6\times10^{61}$ and the last one $a\ge\ell_P$; the orders of magnitude do
 not change.
 
-\begin{proposition}[Counting space$^\dag$]\label{prop:q-count}
+\begin{proposition}[Counting space under the slice constraint$^\dag$]\label{prop:q-count}
 In the Lorentzian quantisation of volume, a compact slice of constant clock time carries a whole number of units,
-$w = \deg Y_+ + \deg Y_-$, which is constant wherever the maps are smooth. A uniform density of units on the slices of an
-expanding universe requires a source $\theta/v_q$ per unit four-volume, $3H/v_q$ in a Friedmann universe, which the
-construction does not supply.
+$w = \deg Y_+ + \deg Y_-$, constant on a smooth family with
+fixed topology. In units $\ell=c=1$ a constant density carried by
+the clock requires a source $\theta/v_q$, or $3H/v_q$ in FLRW.
+The smooth construction does not supply this source.
 \end{proposition}
 
 \noindent
@@ -195,16 +219,16 @@ three-volume is counted in units and the four-volume between events is continuou
 comparison.
 
 \paragraph{The Euclidean de Sitter instanton.} In the Euclidean construction the total
-four-volume is quantised. For the four-sphere of radius $\ell = \sqrt{3/\Lambda}$, the no-boundary
-geometry of Chapter~\ref{ch:cfp}, this gives $\tfrac{8\pi^2}{3}\ell^4 = \tfrac{8\pi^2}{3}w$, so that
-$\ell^4 = w$ and $\Lambda = 3/\sqrt w$ in the units of the construction. The cosmological constant of
-a Euclidean de Sitter instanton is quantised, with relative spacing $1/(2w)$, of order $10^{-244}$
-for the observed value. The consequence is elementary and has no observable effect. It shows that in this
+four-volume is quantised. On a \emph{full} round four-sphere
+of radius $L=\sqrt{3/\Lambda}$ one has $L^4=w\ell^4$, hence
+$\Lambda\ell^2=3/\sqrt w$. The argument needs a closed manifold.
+It does not quantise a cap with an arbitrary boundary.
+The relative spacing is asymptotically $1/(2w)$, of order $10^{-244}$ for $\ell=\ell_P$ and the observed value. The consequence is elementary and has no observable effect. It shows that in this
 framework the inverse square-root dependence of $\Lambda$ on a number of Planck volumes is built into
 the geometry of the instanton. It is not Sorkin's relation, which concerns fluctuations and not the mean.
 
 % -----------------------------------------------------------------------------
-\section{What could fix the events?$^\dag$}\label{sec:q-events}
+\section{What could fix the events?\texorpdfstring{$^\dag$}{}}\label{sec:q-events}
 
 Suppose the source is made of point events. The construction says how many units must appear, not when. Two candidate
 laws can be tested against the holographic bounds.
@@ -212,28 +236,38 @@ laws can be tested against the holographic bounds.
 \paragraph{Every four-dimensional unit an event.} In the spirit of causal sets, suppose that each unit of four-volume,
 $v_4=8\pi^2/3$, hosts one event, which creates or annihilates a unit of three-volume with probabilities $p_\pm$. The net
 rate is then $(p_+-p_-)/v_4 = \theta/v_q$, so that the expansion is bounded, $|\theta|\le v_q/v_4$, which is $1/2$ for the
-printed $v_q$ and $3/4$ for $2\pi^2$: this is the rule used in Proposition~\ref{prop:bh-quanta}. But if the choices are
-independent, the record of events carries an entropy of order one per four-dimensional unit. Inside a solar-mass black
-hole the clock ball sweeps a four-volume $\tfrac{8\pi}{27}r_s^4$, which holds $10^{151.4}$ such bits against
-$S_{\rm BH}=10^{77}$; in one Hubble four-volume of de Sitter space, $10^{242}$ bits against $S_{\rm dS}=10^{122.5}$.
+printed $v_q$ and $3/4$ for $2\pi^2$. This is the rule used in
+Proposition~\ref{prop:bh-quanta}. Independent signs of probability
+$p$ and $1-p$ carry $-p\ln p-(1-p)\ln(1-p)$ nats per event.
+This approaches $\ln 2$ for small bias.
 
-\paragraph{Minimal events.} Suppose instead that events occur only where the expansion requires them, all of one sign.
-The record is then deterministic and carries no entropy, but nothing bounds the rate, and the limiting expansion is not
-fixed.
+\paragraph{A record and a state.} The Schwarzschild clock ball,
+followed shell by shell to small radius, sweeps approximately
+$(8\pi/27)r_s^4$. A record retaining every nearly unbiased sign
+would have about $10^{151.4}$ nats for a solar mass, compared
+with $S_{\rm BH}\sim10^{77}$. A similar comparison over $H^{-4}$
+in de Sitter gives roughly $10^{242}$ versus $10^{123}$ nats.
+These are entropies of histories and capacities assigned to a
+region, respectively. A bound on simultaneous storage is not a
+bound on the total number of past events.
 
-\begin{proposition}[the events must be holographic$^\dag$]\label{prop:q-events}
-A law of independent events, one per unit of four-volume, bounds the expansion at $\theta_{\max}=v_q/v_4$ but violates
-the Bekenstein bound by a factor $10^{74}$ in a solar-mass black hole and the de Sitter bound by $10^{120}$ per Hubble
-four-volume. A deterministic law respects the bounds but does not fix $\theta_{\max}$. A law that does both must
-correlate the events so that their record scales as an area, not as a four-volume: in a black hole, at most a fraction
-$27v_4/8r_s^2\sim10^{-75}$ of them can be independent.
+\paragraph{Minimal events.} Choosing all signs alike fixes the
+sign record. Specifying when and where the events occur may still
+carry entropy. This prescription alone gives no maximum rate.
+
+\begin{proposition}[Conditional storage bound$^\dag$]\label{prop:q-events}
+If a fraction $f$ of the $(8\pi/27)r_s^4/v_4$ trials must be stored
+simultaneously as independent fair bits in a system of capacity
+$\pi r_s^2$ nats, then
+$f\le 27v_4/(8r_s^2\ln 2)$. This follows by multiplying the number
+of stored trials by $\ln 2$.
 \end{proposition}
-
-The same remark applies to the units themselves: the $10^{182}$ units of a Hubble volume
-(Section~\ref{sec:q-expansion}) are far more than $S_{\rm dS}$, so they count volume, not states. The missing law of the
-source is therefore not a local stochastic rule. Chapter~\ref{ch:bh} tries a holographic one, ``no bit without a
-quantum'', which gives neutral black holes exactly $S_{\rm BH}$ units and fails for charged ones
-(Propositions~\ref{prop:bh-nobit} and~\ref{prop:bh-rn}). Checks: \texttt{derivations/b3\_ch3\_event\_dynamics.py}.
+There is no such inference for unrecorded trials. A large count of
+units does not by itself count independent states.
+Chapter~\ref{ch:bh} tests an additional storage assumption
+for neutral and charged holes
+(Propositions~\ref{prop:bh-nobit} and~\ref{prop:bh-rn}).
+See \texttt{b3\_ch3\_event\_dynamics.py}.
 
 % -----------------------------------------------------------------------------
 \section{What this does not do}\label{sec:q-limits}
@@ -241,44 +275,42 @@ quantum'', which gives neutral black holes exactly $S_{\rm BH}$ units and fails 
 \begin{itemize}
 \item \textbf{No origin for the source.} The continuum action of the construction has no term that
   says when a map unwinds, and its topological current is conserved. The rate $\theta/v_q$ is what a uniform density
-  requires, not something the construction predicts. Section~\ref{sec:q-events} shows that a law for it cannot be a
-  local stochastic rule.
-\item \textbf{Normalisation.} The three-dimensional unit is $4\pi^2/3$ or $2\pi^2$, and the length is $\ell_P$ or
-  $\sqrt{8\pi}\,\ell_P$. The numbers of this chapter are good to factors of order one; those of
-  Chapters~\ref{ch:bh} and~\ref{ch:flux}, which are coefficients, depend on the choice and say so.
-\item \textbf{No local integers.} The degrees belong to closed slices. To attach integers to cells one must add boundary
-  conditions, for instance maps that are constant on the boundary of each cell, and check that they are compatible with a
-  volume form that vanishes nowhere. This is not done.
+  requires. Section~\ref{sec:q-events} constrains storage under
+  a capacity assumption.
+\item \textbf{Normalisation.} The written form gives $2\pi^2$.
+  Results using the printed $4\pi^2/3$ are conditional.
+  The physical spectral length remains unspecified.
+\item \textbf{No local integers.} Collapsing the boundary of a
+  cell can define a degree. If both smooth maps are constant
+  on that boundary, both volume pull-backs vanish there. A regular
+  matching prescription would have to address this obstruction.
 \item \textbf{The dust is not counted.} The dust energy $\mathcal C(\vec x)$ of the clock is an
   integration function of the construction, unrelated to the number of units. Nothing here fixes
   the amount of dark matter.
-\item \textbf{Open universes.} For a non-compact slice the degree is defined only for maps
-  that are constant at infinity; the statements apply to compact regions bounded in this way.
+\item \textbf{Open universes.} On noncompact slices the relevant
+  degree and boundary behaviour must be specified separately.
 \end{itemize}
 
 % -----------------------------------------------------------------------------
 \section{Where this leads}\label{sec:q-next}
 
-The quantisation of volume replaces the continuum of space by a count, and the clock is the time on
-which the count is made. Causal set theory starts from the same idea, a spacetime made of discrete
-elements whose number is the four-volume, and derives from it a fluctuating cosmological constant.
-Chapter~\ref{ch:sorkin} confronts it with the data and with the clock.
+Causal set theory also uses a count, now of spacetime elements.
+Chapter~\ref{ch:sorkin} examines a proposed stochastic law for
+$\Lambda$ motivated by this picture.
 
 \headedtable{\section*{Summary}}{%
 \renewcommand{\arraystretch}{1.2}
 \begin{tabular}{@{}lp{0.62\textwidth}@{}}
 \toprule
-\textbf{Established} & spectral triples and the spectral action; the higher Heisenberg relation
-and the quantisation of volume; in Lorentzian signature, the unit-gradient field $X$, that is the
-mimetic constraint, and $\Lambda$ as an integration constant; every pair of degrees with $a+b\neq0$ is
-realised, for every metric of the corresponding volume~\cite{HertaultVolumes}.\\
-\textbf{Clarified} & the construction contains both integration constants of
-Chapter~\ref{ch:unimod}: $\Lambda$ (global) and the dust $\mathcal C(\vec x)$ (local); the three-dimensional
-unit is $4\pi^2/3$ as printed or $2\pi^2$ for the unit three-sphere; the integers are global.\\
-\textbf{This book$^\dag$} & smooth maps keep the volume of every slice of the clock fixed; a uniform density of
-units on expanding slices needs a source $3H/v_q$, one unit per $4\times10^{61}$ Planck four-volumes today,
-possibly point events like texture unwinding; minimal closed slice $a = 0.87\,\ell_P$;
-$\Lambda = 3/\sqrt w$ for the Euclidean instanton; independent events violate the holographic bounds.\\
-\textbf{Open} & the origin and the law of the source; integers for cells with a boundary.\\
+\textbf{Established} & spectral triples, the Riemannian volume
+relation and degree invariance under homotopy.\\
+\textbf{Series} & additional existence results for admissible pairs
+as reported in~\cite{HertaultVolumes}.\\
+\textbf{Model} & a unit timelike gradient and a spatial pull-back
+constraint. A fixed proper density advected by an expanding flow requires a source.\\
+\textbf{Conditional} & a storage bound for retained event records,
+and a spacing of $\Lambda$ for complete round four-spheres.\\
+\textbf{Open} & physical length, boundary conditions and dynamics
+of a source compatible with expansion.\\
 \bottomrule
 \end{tabular}}

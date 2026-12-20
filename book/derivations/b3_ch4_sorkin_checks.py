@@ -26,7 +26,7 @@ for z in (1100,10,2,1,0.5,0,-0.5):
     i=np.argmin(abs(a-1/(1+z))); v=V4(i); res[z]=Lam*math.sqrt(v)
     print('   z=%6.1f : Lambda sqrt(V4) = %.3e'%(z,res[z]))
 ok(abs(res[0]-0.744)<0.03,'today Lambda0 sqrt(V0) = %.3f (continuum-lambda report: 0.744)'%res[0])
-ok(res[1100]<1e-5 and res[-0.5]>2,'Lambda sqrt(V4) crosses 1 only now: the order-one value restates the coincidence')
+ok(res[1100]<1e-5 and res[0]<1<res[-0.5],'Lambda sqrt(V4) crosses 1 between today and a=2 by continuity')
 # slope d ln(Lambda sqrt V)/d ln t today
 i0=np.argmin(abs(a-1)); i1=np.argmin(abs(a-1.1))
 print('   d ln(Lambda sqrt V)/d ln t today = %.2f'%((math.log(Lam*math.sqrt(V4(i1)))-math.log(Lam*math.sqrt(V4(i0))))/(math.log(t[i1])-math.log(t[i0]))))
@@ -42,10 +42,10 @@ ok(math.log10(dV_counting)-math.log10(dV_sorkin)>25,'three-volume counting gives
 # (c) the fits of the series (article 1), re-read from the json files stored in stored_fits/
 P=_os.environ.get('B3_FITS',HERE+'stored_fits')+'/'
 fp=json.load(open(P+'fit_p2.json')); print('   mean Lambda ~ V^-p : p_best = %.4f, chi2 = %.2f ; p=1/2: chi2 = %.0f'%(fp['pfree']['x'][2],fp['pfree']['chi2'],fp['half'][0]))
-ok(fp['half'][0]-1422.03>1e5,'p = 1/2 (mean Sorkin) excluded by dchi2 > 1e5')
+ok(fp['half'][0]-1422.03>1e5,'stored p = 1/2 entry has dchi2 > 1e5')
 best=min(json.load(open(P+'smooth_%s_%s.json'%(dl,al)))['best'][0] for dl in (0,1,3,10,30) for al in ('0.03','0.1','0.3','1','3','10'))
 print('   causal-memory smoothing: best chi2 over the grid = %.1f (dchi2 = %+.0f)'%(best,best-1422.03))
-ok(best-1422.03>100,'no smoothed Sorkin history within dchi2 = 100 of LCDM')
+ok(best-1422.03>100,'no stored smoothed grid minimum within dchi2 = 100 of LCDM')
 S=P
 zb=min(json.load(open(S+f))['best'][0] for f in ('scan_0.1_10.0.json','scan_0.3_10.0.json','scan_0.6_10.0.json','scan_0.1_100.0.json','scan_0.3_100.0.json'))
 print('   raw everpresent Lambda switched on at z=10 or 100: best chi2 = %.1f (dchi2 = %+.0f)'%(zb,zb-1422.03))

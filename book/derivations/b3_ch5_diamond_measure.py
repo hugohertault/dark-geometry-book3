@@ -36,6 +36,10 @@ def history(s):
     eta=np.concatenate([[0],np.cumsum(0.5*(1/(a[1:]*H[1:])+1/(a[:-1]*H[:-1]))*dl)])+2/(a[0]*H[0])
     return t,a,D,s*OL/E2,eta,1/(a*H)
 t0,a0_,D0,_,_,_=history(1.0); Dnow=np.interp(13.8,t0,D0)
+def trapweights(x):
+    w=np.gradient(x)
+    w[[0,-1]]*=.5
+    return w
 def run(weight,Mth=1e12,delay=3.0,dc=1.686):
     sg0=sigM(Mth); ss=np.logspace(-2.5,2.5,200); lns=np.log(ss)
     tgrid=np.linspace(0.05,400,8000)
@@ -43,7 +47,7 @@ def run(weight,Mth=1e12,delay=3.0,dc=1.686):
     for s in ss:
         t,a,D,OLz,eta,rH=history(s)
         Dg=np.interp(tgrid,t,D); OLg=np.interp(tgrid,t,OLz); etag=np.interp(tgrid,t,eta); rHg=np.interp(tgrid,t,rH)
-        F=erfc(dc/(np.sqrt(2)*sg0*Dg/Dnow)); dF=np.gradient(F,tgrid)
+        F=erfc(dc/(np.sqrt(2)*sg0*Dg/Dnow)); dF=np.gradient(np.maximum.accumulate(F),tgrid)
         sfr=np.interp(tgrid-delay,tgrid,dF,left=0)          # entropy production per comoving volume ~ star formation, delayed
         if weight=='diamond':
             eta_end=eta[-1]+1/(a[-1]*H0*math.sqrt(s*OL)) # remaining conformal time to the future boundary (de Sitter tail)
@@ -57,23 +61,24 @@ def run(weight,Mth=1e12,delay=3.0,dc=1.686):
     W=np.array(W); Wn=W/np.trapezoid(W,lns)
     cdf=np.concatenate([[0],np.cumsum(0.5*(Wn[1:]+Wn[:-1])*np.diff(lns))])
     Plt1=np.interp(0,lns,cdf); smed=np.exp(np.interp(0.5,cdf,lns))
-    OLall=np.concatenate(OLs); Wt=np.concatenate([ri*np.gradient(lns)[i] for i,ri in enumerate(R)])
+    OLall=np.concatenate(OLs); Wt=np.concatenate([ri*trapweights(tgrid)*trapweights(lns)[i] for i,ri in enumerate(R)])
     o=np.argsort(OLall); c=np.cumsum(Wt[o]); c/=c[-1]
     return dict(weight=weight,Mth=Mth,delay=delay,P_s_lt_1=float(Plt1),s_median=float(smed),
                 OmL_median=float(np.interp(0.5,c,OLall[o])),OmL_16_84=[float(x) for x in np.interp([0.16,0.84],c,OLall[o])],
                 P_OmL_lt_069=float(np.interp(0.69,OLall[o],c)))
-out=[]
-for weight in ('comoving','diamond','hubble'):
-    for Mth in (1e11,1e12):
-        r=run(weight,Mth); out.append(r)
-        print('%-9s M>%.0e : P(rhoL<obs)=%.3f  s_med=%.2f  Omega_L observed median=%.2f [%.2f,%.2f]  P(Omega_L<0.69)=%.2f'%(weight,Mth,r['P_s_lt_1'],r['s_median'],r['OmL_median'],*r['OmL_16_84'],r['P_OmL_lt_069']))
-json.dump(out,open(HERE+'b3_ch5_diamond_measure.json','w'),indent=1)
-for dl in (0.0,5.0):
-    r=run('hubble',1e12,delay=dl); out.append(r)
-    print('hubble    M>1e12 delay=%.0f Gyr : P(rhoL<obs)=%.3f  s_med=%.2f  Omega_L median=%.2f  P(Omega_L<0.69)=%.2f'%(dl,r['P_s_lt_1'],r['s_median'],r['OmL_median'],r['P_OmL_lt_069']))
-json.dump(out,open(HERE+'b3_ch5_diamond_measure.json','w'),indent=1)
-typ=lambda P: 0.16<=P<=0.84
-for r in out:
-    if r['weight']=='comoving': ok(not typ(r['P_OmL_lt_069']),'comoving count (Weinberg-type): Omega_L=0.69 atypical (P=%.2f)'%r['P_OmL_lt_069'])
-    if r['weight']=='hubble': ok(typ(r['P_s_lt_1']) and typ(r['P_OmL_lt_069']),'Hubble-sphere (Hubble diamond) weighting: Lambda and Omega_L both typical (P=%.2f, %.2f)'%(r['P_s_lt_1'],r['P_OmL_lt_069']))
-    if r['weight']=='diamond': ok(typ(r['P_s_lt_1']),'causal diamond: Lambda typical (P=%.2f); Omega_L at P=%.2f'%(r['P_s_lt_1'],r['P_OmL_lt_069']))
+if __name__=='__main__':
+    out=[]
+    for weight in ('comoving','diamond','hubble'):
+        for Mth in (1e11,1e12):
+            r=run(weight,Mth); out.append(r)
+            print('%-9s M>%.0e : P(rhoL<obs)=%.3f  s_med=%.2f  Omega_L observed median=%.2f [%.2f,%.2f]  P(Omega_L<0.69)=%.2f'%(weight,Mth,r['P_s_lt_1'],r['s_median'],r['OmL_median'],*r['OmL_16_84'],r['P_OmL_lt_069']))
+    json.dump(out,open(HERE+'b3_ch5_diamond_measure.json','w'),indent=1)
+    for dl in (0.0,5.0):
+        r=run('hubble',1e12,delay=dl); out.append(r)
+        print('hubble    M>1e12 delay=%.0f Gyr : P(rhoL<obs)=%.3f  s_med=%.2f  Omega_L median=%.2f  P(Omega_L<0.69)=%.2f'%(dl,r['P_s_lt_1'],r['s_median'],r['OmL_median'],r['P_OmL_lt_069']))
+    json.dump(out,open(HERE+'b3_ch5_diamond_measure.json','w'),indent=1)
+    typ=lambda P: 0.16<=P<=0.84
+    for r in out:
+        if r['weight']=='comoving': ok(not typ(r['P_OmL_lt_069']),'comoving count (Weinberg-type): Omega_L=0.69 atypical (P=%.2f)'%r['P_OmL_lt_069'])
+        if r['weight']=='hubble': ok(typ(r['P_s_lt_1']) and typ(r['P_OmL_lt_069']),'instantaneous Hubble-sphere weighting: Lambda and Omega_L both typical (P=%.2f, %.2f)'%(r['P_s_lt_1'],r['P_OmL_lt_069']))
+        if r['weight']=='diamond': ok(typ(r['P_s_lt_1']),'causal diamond: Lambda typical (P=%.2f); Omega_L at P=%.2f'%(r['P_s_lt_1'],r['P_OmL_lt_069']))

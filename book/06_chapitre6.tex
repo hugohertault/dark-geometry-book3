@@ -2,11 +2,11 @@
 % Dark Geometry — Book III — Quantum Geometry
 % Chapter 6: Tensor Networks and Holography
 % (c) Hugo Hertault 2026, MIT License
-% Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
+% Symbols indicate developments and hypotheses (dagger) or numerical coincidences (star). See front matter.
 % Checks: derivations/b3_ch6_networks.py.
 % =============================================================================
 
-\part{Spacetime and Entanglement}
+\cleardoublepage\part{Spacetime and Entanglement}
 \partintro{The stationarity principle of Book~I would read the trace ratio of a causal diamond as a
 fraction of entanglement entropy. This part asks what the programme of building spacetime from entanglement
 says about it: tensor networks, the de Sitter horizon and the observers who measure it, and the bounds that
@@ -30,7 +30,7 @@ extreme cases show why. The second is what a network says about an expanding uni
 developments, the de Sitter network and the isometric growth of the cosmological Hilbert space, connect
 directly to the counting of Chapter~\ref{ch:quanta}.
 
-\begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
+\begin{tcolorbox}[colback=gray!5,colframe=gray!70!black,coltitle=white,boxrule=0.5pt,
   title={\bfseries Status of this chapter}]
 Sections~\ref{sec:tn-review} and~\ref{sec:tn-ds} review published work. The two benchmarks of
 Section~\ref{sec:tn-correct} are elementary checks. The correspondence of Section~\ref{sec:tn-clock}
@@ -50,81 +50,86 @@ ansatz (MERA) adds a direction of scale: layers of disentanglers and isometries 
 reproduce the logarithmic entanglement of critical systems, and form a discretised hyperbolic
 geometry~\cite{Vidal2007}. Swingle proposed reading this geometry as the bulk of AdS/CFT~\cite{Swingle2012}.
 
-Three results made the reading precise. Bulk reconstruction in AdS/CFT is a quantum error-correcting
-code~\cite{ADH2015}. Holographic codes built from perfect tensors realise it exactly, with the
-Ryu--Takayanagi formula as a property of the code~\cite{HaPPY2015}. Random tensor networks of large bond
-dimension satisfy the Ryu--Takayanagi formula with its quantum corrections~\cite{Hayden2016}. The slogan
-ER\,=\,EPR, that entangled black holes are connected by a wormhole, belongs to the same
-circle of ideas~\cite{MaldacenaSusskind2013}.
+Bulk reconstruction admits a quantum error correction interpretation~\cite{ADH2015}.
+Perfect tensor codes give exact identities for appropriate cuts and
+states~\cite{HaPPY2015}. Certain large-bond random ensembles reproduce
+a minimal-cut law with bulk contributions~\cite{Hayden2016}.
+ER\,=\,EPR is a related conjecture~\cite{MaldacenaSusskind2013}.
 
 The limits are equally clear. A MERA has the right large-scale geometry, but its structure below the
 curvature scale does not match a local bulk, so the analogy is not a derivation~\cite{Bao2015}. The networks
-describe the entanglement of a given state; the Einstein equations come from the first law of entanglement
-(Book~I), not from the network.
+encode particular states. Recovering gravitational equations from
+entanglement requires additional dynamical and geometric assumptions.
 
 % -----------------------------------------------------------------------------
 \section{How far from saturation is a network?}\label{sec:tn-correct}
 
 Call $I = S/(|\gamma|\ln\chi)$ the entanglement coefficient of a cut: the entropy of the region divided by the
-bound set by the bonds that the cut severs. It is the network version of the coefficient
-$I = S_{\rm ent}/S_{\rm BH}$ of Books~I and~II. Two cases bracket what networks can do.
+bound set by that cut. We use this ratio as an analogy for
+$S_{\rm ent}/S_{\rm BH}$ without a physical identification.
 
-\paragraph{A critical MERA is far from saturation, and not universally.} For a binary MERA of a critical chain,
-$S = (c/3)\ln L$ while a cut severs about $2\log_2L$ bonds, so that
+\paragraph{An illustrative critical chain.} On a long interval in the
+ground state of an infinite critical chain, use the leading conformal
+result $S=(c/3)\ln L+O(1)$ in lattice units. For a binary MERA cut
+severing about $2\log_2L$ bonds,
 \begin{equation}
-  I_{\rm MERA} = \frac{S}{|\gamma|\ln\chi} = \frac{c\,\ln2}{6\ln\chi},
+ I_{\rm MERA}\simeq \frac{c\,\ln2}{6\ln\chi},
 \end{equation}
-which depends on the central charge and the bond dimension: $0.08$ for the Ising chain with $\chi = 2$,
-$0.04$ for a free boson with $\chi = 16$. The coefficient is small, and it is a property of the state and of the
-truncation. No fixed fraction, such as $(d-1)/d$ in $d$ dimensions, comes out of the geometry of the network.
+giving about $0.083$ for the Ising chain with $\chi=2$ and $0.042$
+for a free boson with $\chi=16$. A different cut or architecture
+changes the coefficient. One can even enlarge a bond with unused
+dimensions, leaving the state and its entropy unchanged.
 
-\paragraph{Random networks saturate.} At the other extreme, a random tensor network of large bond dimension
-saturates its bound. For a region of Hilbert-space dimension $d_A$ inside a larger complement $d_B$, Page's
-formula~\cite{Page1993} gives $I = 1 - d_A/(2d_B\ln d_A) + \ldots$; the script checks it on random states
-($I = 0.97$--$0.99$ for small systems) and finds $1-I\sim10^{-5}$--$10^{-7}$ for cuts of ten bonds.
+\paragraph{A random-state benchmark.} For a Haar-random pure state
+on a bipartite space of dimensions $m\le n$, Page's mean
+entropy~\cite{Page1993} obeys
+$\langle S\rangle/\ln m\simeq1-m/(2n\ln m)$ at large $m,n$.
+Sampling small states gives $0.97$--$0.99$.
+Inserting $m=\chi^{10}$ and $n=m^2$ gives deficits of about
+$7.0\times10^{-5}$ and $7.7\times10^{-7}$ for $\chi=2,3$.
+These are estimates for bipartitions. The script does not contract
+a random tensor network.
 
 % -----------------------------------------------------------------------------
 \section{De Sitter as a network, and the growing Hilbert space}\label{sec:tn-ds}
 
 Bao, Cao, Carroll, Chatwin-Davies, Hunter-Jones, Pollack and Remmen read a MERA the other way up: the layers
 are slices of de Sitter space, later slices are deeper layers, and each layer roughly doubles the spatial
-volume~\cite{BaoDS2017}. The descending map is a quantum channel that drives a static patch to a fixed point,
-a network version of cosmic no-hair, and consistency with the de Sitter entropy requires each site to carry a
-Hilbert space of dimension $\sim e^{S_{\rm dS}}$ in the strong form of complementarity.
+volume in a one-dimensional binary construction~\cite{BaoDS2017}.
+Under mixing assumptions a descending quantum channel approaches
+a fixed state in the static patch. Strong complementarity imposes
+additional conditions on the horizon degrees of freedom.
 
-Cotler and Strominger drew the general lesson: in an expanding universe the Hilbert space grows, so time
-evolution can be isometric without being unitary~\cite{CotlerStrominger2022}. Inner products are preserved
-while new degrees of freedom, redshifted below the cutoff by the expansion, are added. In their de Sitter
-example the evolution is a quantum error-correcting code, the counterpart of the code of AdS bulk
+Cotler and Strominger propose isometric evolution into a larger
+effective Hilbert space~\cite{CotlerStrominger2022}. Inner products
+are preserved although the map need not be onto. This invites a
+comparison with the code of AdS bulk
 reconstruction.
 
 % -----------------------------------------------------------------------------
 \section{The clock as the layer label\texorpdfstring{$^\dag$}{}}\label{sec:tn-clock}
 
-Put these results next to Chapter~\ref{ch:quanta}. There, the quantisation of volume made the slices of the
-clock carry a whole number of units, and a uniform density of units on expanding slices required a source at the
-rate $3H$ per unit. In a de Sitter network the same counting is done by the isometries: a $k$-ary network in $d$
-dimensions multiplies the sites by $k^d$ per layer, with layers a time $\ln k/H$ apart, so that the rate of new
-sites per site is $dH$, which is $3H$ in three dimensions, independently of $k$.
+Suppose a network tracks physical volume at fixed site density.
+A layer increasing each length by $k$ multiplies the site
+count $N$ by $k^d$ in $d$ spatial dimensions. At constant $H$ the
+spacing is $\ln k/H$. Thus $\Delta\ln N/\Delta t=dH$, while the
+finite fractional increase per step is $k^d-1$.
 
 \begin{keyresult}
-\textbf{One picture in three languages$^\dag$.} The source of volume units of the quantisation of volume, the
-isometries of a de Sitter network and the non-unitary but isometric growth of the cosmological Hilbert space
-describe the same process, at the same rate $dH$ per degree of freedom. In each, something must label the
-step. In the dark clock it is the clock: its slices are the layers, and its time is the time at which new
-units are encoded.
+\textbf{A layer label$^\dag$.} The clock can label these layers.
+The rate $3H$ in three dimensions follows from tracking physical
+volume. Site count, Hilbert-space dimension and number of volume
+quanta are different quantities. A common logarithmic rate does
+not identify their microscopic dynamics.
 \end{keyresult}
 
 \noindent
-The statement is structural, not a derivation; but it tells us what a network for the clock should look
-like, if the stationarity principle of Book~I holds on the Hubble diamond (reading~A of Book~II). That
-principle$^\dag$ asks the entanglement coefficient to equal the trace ratio,
-$I = \mathcal I = (1-3w_{\rm tot})/10$, which varies between $0$ in the radiation era and $0.4$ in de Sitter
-space. A MERA of a critical state has a coefficient that is small and depends on $c$ and $\chi$. A random
-network saturates; it is the network version of reading~B of Book~II, in which induced gravity fixes the
-ultraviolet coefficient at $I_{\rm UV} = 1$. Reading~A asks for something in between: a network that encodes
-the content of the universe in its departure from saturation. None is known, and Book~II gives a reason to
-doubt that one exists, since a coefficient fixed by the regulator of the fields cannot follow $w_{\rm tot}$.
+Reading~A of Book~II would require an appropriate entropy
+\emph{slope} to follow $\mathcal I=(1-3w_{\rm tot})/10$, from zero in
+radiation to $0.4$ in de Sitter. For a varying coefficient, the slope
+is $I+S_{\rm BH}\,dI/dS_{\rm BH}$ when that derivative exists.
+Near-saturation of a bond cut offers an analogy to reading~B, in
+which $I_{\rm UV}=1$. It supplies no physical entropy normalisation.
 
 % -----------------------------------------------------------------------------
 \section{What this does not do}\label{sec:tn-limits}
@@ -141,21 +146,18 @@ doubt that one exists, since a coefficient fixed by the regulator of the fields 
 % -----------------------------------------------------------------------------
 \section{Where this leads}\label{sec:tn-next}
 
-The de Sitter network needs one more ingredient that the clock supplies naturally: an observer. Recent work on
-the algebra of observables of de Sitter space finds that the entropy of the static patch is well defined only
-once an observer with a clock is included. Chapter~\ref{ch:ds} asks whether that clock can be the dark clock.
+Chapter~\ref{ch:ds} asks whether our cosmological clock could serve
+as the reference system of a specific algebraic construction.
 
 \headedtable{\section*{Summary}}{%
 \renewcommand{\arraystretch}{1.2}
 \begin{tabular}{@{}lp{0.62\textwidth}@{}}
 \toprule
-\textbf{Established} & tensor networks and the Ryu--Takayanagi bound; MERA; holographic codes; random
-networks; ER\,=\,EPR; the limits of MERA as a bulk; de Sitter as a network; isometric cosmological
-evolution.\\
-\textbf{Elementary} & no universal entanglement coefficient: $I_{\rm MERA} = c\ln2/6\ln\chi$ for a critical
-chain; random networks saturate, $I\to1$.\\
-\textbf{This book$^\dag$} & the source of volume units, de Sitter isometries and isometric encoding share the rate
-$dH$, with the clock as the layer label; random networks realise Book~II's reading~B; reading~A would need a
-network between the two, and none is known.\\
+\textbf{Background} & bond bounds, holographic codes and proposals
+for de Sitter networks.\\
+\textbf{Elementary} & an architecture-dependent MERA estimate and
+Page's random-state benchmark.\\
+\textbf{This book$^\dag$} & the shared logarithmic rate $dH$ at fixed
+density. Neither reading of the entropy is established.\\
 \bottomrule
 \end{tabular}}

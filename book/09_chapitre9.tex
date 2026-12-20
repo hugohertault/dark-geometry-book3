@@ -2,11 +2,11 @@
 % Dark Geometry — Book III — Quantum Geometry
 % Chapter 9: Black Hole Interiors with a Clock
 % (c) Hugo Hertault 2026, MIT License
-% Markers: none = established, ^\dag = conjecture or new result of this book, ^\ast = numerical coincidence.
+% Symbols indicate developments and hypotheses (dagger) or numerical coincidences (star). See front matter.
 % Checks: derivations/b3_ch9_bh_clock.py, b3_ch9_thetamax_quanta.py, b3_ch9_no_bit_without_quantum.py, b3_ch9_charged_test.py.
 % =============================================================================
 
-\part{Black Holes}
+\cleardoublepage\part{Black Holes}
 \partintro{A black hole is the place where a clock falls into a horizon and comes out nowhere. This part
 follows the dark clock inside: what its slices look like, how much volume they contain, what a limiting
 curvature does to them, and whether the slicing it defines helps with the information problem.}
@@ -21,20 +21,21 @@ The clock says which one.''
 \bigskip
 
 \noindent
-Inside a black hole the radial coordinate becomes timelike, and the question ``how big is the interior''
+Inside the Schwarzschild horizon the radial coordinate becomes timelike, and the question about interior size
 depends on how one slices it. Christodoulou and Rovelli showed that the largest spacelike volume inside the
 horizon grows linearly with time; Susskind proposed that this growth measures the computational complexity
-of the black hole's quantum state. The dark clock defines its own slicing, everywhere and without choice.
+of the black hole's quantum state. A choice of regular clock data selects a slicing until caustics form.
 This chapter computes what the clock sees inside a Schwarzschild black hole, and what happens to the
 interior if the expansion of the clock is bounded, as in the non-singular black holes of Chamseddine and
 Mukhanov.
 
-\begin{tcolorbox}[colback=gray!5,colframe=gray!50,boxrule=0.5pt,
+\begin{tcolorbox}[colback=gray!5,colframe=gray!70!black,coltitle=white,boxrule=0.5pt,
   title={\bfseries Status of this chapter}]
-Section~\ref{sec:bh-review} reviews published work. That the clock of Schwarzschild is the Painlev\'e--Gullstrand
-time is known in mimetic gravity; its consequences for the interior volume (Section~\ref{sec:bh-volume}) and the
-final volume of the clock ball under a limiting curvature (Section~\ref{sec:bh-limit}) are results of this
-book$^\dag$. The principle of Section~\ref{sec:bh-quanta} is a conjecture$^\dag$, and the text shows where it fails.
+Section~\ref{sec:bh-review} reviews published work. Flat
+Painlev\'e--Gullstrand slices give a familiar volume. The sum
+over stopped shells in Section~\ref{sec:bh-limit} uses an additional
+prescription. Section~\ref{sec:bh-quanta} tests a conjectural
+capacity rule and gives its charged counterexample.
 Checks: \texttt{derivations/b3\_ch9\_bh\_clock.py} and the three scripts named in that section.
 \end{tcolorbox}
 
@@ -58,20 +59,22 @@ Susskind~\cite{StanfordSusskind2014} identified the growth of a similar maximal 
 complexity of the dual state (``complexity\,=\,volume'').
 
 \paragraph{Mimetic black holes.}
-In mimetic gravity Schwarzschild is a solution with zero dust energy, and the clock field is the free-fall
-time. Chamseddine and Mukhanov~\cite{ChamseddineMukhanov2017BH} added to the action a function of
-$\Box\varphi$, which is the expansion $\theta$ of the clock congruence, so as to bound it, $|\theta|\le\theta_{\max}$.
-The same mechanism resolves cosmological singularities~\cite{ChamseddineMukhanov2017cosmo}. In the black
-hole the singularity is replaced by a region of limiting curvature. A difficulty of mimetic gravity is that the
-geodesics of the clock can cross and form caustics~\cite{BabichevRamazanov2017}; inside a black hole they meet at
-$r=0$ unless something stops them.
+For vanishing dust and vanishing potential, Schwarzschild
+admits a free-fall clock. Chamseddine and
+Mukhanov~\cite{ChamseddineMukhanov2017BH,ChamseddineMukhanov2017cosmo}
+studied extensions involving $\Box\varphi=-\theta$ with
+$u_a=-\nabla_a\varphi$ in our convention. A bound on the scalar
+expansion alone gives no bound on every curvature invariant.
+A geodesic clock may also develop caustics~\cite{BabichevRamazanov2017}.
 
 % -----------------------------------------------------------------------------
 \section{The clock is free-fall time}\label{sec:bh-pg}
 
 \begin{proposition}\label{prop:bh-pg}
-On the Schwarzschild metric the Painlev\'e--Gullstrand time $T$ satisfies $g^{\mu\nu}\partial_\mu T\partial_\nu T
-= -1$. With zero dust energy, $\varphi = T$ is an exact solution of the clock. Its slices are flat, its
+In units $c=1$ the Schwarzschild Painlev\'e--Gullstrand time $T$
+obeys $g^{\mu\nu}\partial_\mu T\partial_\nu T=-1$.
+With zero dust and $V=0$, $\varphi=T$ solves the minimal clock
+equations. Restoring $c$ for rates, its slices are flat, its
 congruence is that of Lemaître, and its expansion is
 \begin{equation}
 \theta = \nabla_\mu u^\mu = -\frac32\sqrt{\frac{r_s}{r^3}}\,c .
@@ -79,9 +82,10 @@ congruence is that of Lemaître, and its expansion is
 \end{proposition}
 
 The clock reaches $r=0$ a proper time $\tau = \tfrac23 r_s/c$ after crossing the horizon: $6.6\times10^{-5}$~s
-for ten solar masses, $28$~s for Sgr~A*, $12$~hours for M87*. Every clock slice extends from infinity to $r=0$:
-the slicing of the clock touches the singularity at all times, because at any clock time some worldlines are
-arriving there. This is the caustic of mimetic gravity in its most extreme form.
+for ten solar masses, $28$~s for Sgr~A* and $12$~hours for
+M87* using their masses in the Schwarzschild model. Here $r=0$
+is a curvature singularity and is excluded from the manifold.
+The slices approach it at every clock time in this stationary geometry.
 
 % -----------------------------------------------------------------------------
 \section{The clock does not see the interior grow}\label{sec:bh-volume}
@@ -94,9 +98,10 @@ the same at every clock time.
 
 \begin{proposition}[constant interior$^\dag$]\label{prop:bh-const}
 In the slicing of the dark clock the interior volume of a Schwarzschild black hole is constant, equal to the
-flat value $\tfrac{4\pi}{3}r_s^3$. Its ratio to the Christodoulou--Rovelli volume is
-$V_{\rm CR}/V_{\rm clock} = \tfrac{9\sqrt3}{16}\,ct/r_s$, which reaches $7\times10^{15}$ for Sgr~A* after ten
-billion years.
+flat value $\tfrac{4\pi}{3}r_s^3$. At late advanced time $v$
+the comparison is $V_{\rm CR}/V_{\rm clock}\simeq
+(9\sqrt3/16)\,cv/r_s$. Using the mass of Sgr~A* gives
+about $7\times10^{15}$ at ten billion years.
 \end{proposition}
 
 The growth of the interior is therefore not a property of the black hole alone; it is a property of the
@@ -106,61 +111,69 @@ slicing. The proposition does not refute that conjecture, which is formulated on
 asymptotically anti-de Sitter space; it shows that the two natural notions of time inside a black hole give
 results that differ by sixteen orders of magnitude.
 
-Volume does flow, however. The clock congruence contracts: matter that falls in is carried by the
-worldlines, whose comoving volume shrinks as $r^{3/2}$. The constant volume of the clock slice is a balance
-between worldlines entering at the horizon and worldlines ending at $r=0$.
+The comoving elements shrink as $r^{3/2}$. The inward
+volume flux at the horizon is $cA$. In the stationary interior
+$\int_0^{r_s}\theta\,4\pi r^2dr=-cA$, while the radial
+flux tends to zero at the singular end. Contraction balances
+the influx.
 
 % -----------------------------------------------------------------------------
-\section{A limiting curvature turns volume into area}\label{sec:bh-limit}
+\section{An area scaling for stopped shells}\label{sec:bh-limit}
 
-Bound the expansion as Chamseddine and Mukhanov do, $|\theta|\le\theta_{\max}$. Each worldline then stops
-contracting at
+Use the classical expansion to define a threshold radius.
+With $\theta_{\max}$ measured in inverse seconds it is
 \begin{equation}
-r_{\min} = \left(\frac{9\,r_s}{4\,\theta_{\max}^2}\right)^{1/3},
+r_{\min} = \left(\frac{9\,c^2 r_s}{4\,\theta_{\max}^2}\right)^{1/3},
 \end{equation}
-which is $1.2\times10^{-22}$~m for a solar mass and $\theta_{\max} = c/\ell_P$, as they found.
-Follow every worldline that is inside the horizon on one clock slice, a flat ball of volume
-$\tfrac{4\pi}{3}r_s^3$, until it reaches its limiting curvature. A shell at radius $r$ has volume
-$4\pi r^2dr$ on the slice and $4\pi r^2dr\,(r_{\min}/r)^{3/2}$ at the limit.
+about $1.2\times10^{-22}$~m for one solar mass at
+$\theta_{\max}=c/\ell_P$. Assume $r_{\min}<r_s$. Assign to a
+shell initially at $r\ge r_{\min}$ the proper volume it carries
+when it reaches the threshold. Retain the initial volume of the
+inner region. The prescription is therefore
+\[
+ V_{\rm final}=\frac{4\pi}{3}r_{\min}^3+
+ 4\pi r_{\min}^{3/2}\int_{r_{\min}}^{r_s}r^{1/2}\,dr .
+\]
 
-\begin{proposition}[the clock ball ends as an area$^\dag$]\label{prop:bh-area}
-The total volume of the clock ball of a Schwarzschild black hole, each worldline taken at its limiting
-curvature, is
+\begin{proposition}[stopped shell sum$^\dag$]\label{prop:bh-area}
+For this prescription, evaluating the integral gives
 \begin{equation}
-V_{\rm final} = \frac{A}{\theta_{\max}}\left[1 - \frac12\left(\frac{r_{\min}}{r_s}\right)^{3/2}\right]
-\;\longrightarrow\; \frac{A}{\theta_{\max}}, \qquad A = 4\pi r_s^2 .
+V_{\rm final}=\frac{c A}{\theta_{\max}}
+\left[1-\frac12\left(\frac{r_{\min}}{r_s}\right)^{3/2}\right],
+\qquad A=4\pi r_s^2 .
 \end{equation}
-With $\theta_{\max} = c/\ell_P$, the final volume contains $A/\ell_P^2 = 4S_{\rm BH}$ Planck volumes:
+At $\theta_{\max}=c/\ell_P$ the leading term is $4S_{\rm BH}$ Planck volumes,
 $10^{77.6}$ for a solar mass, $10^{90.9}$ for Sgr~A*.
 \end{proposition}
 
 \begin{keyresult}
-\textbf{An area law from a clock$^\dag$.} A three-dimensional ball, compressed along the worldlines of the
-dark clock until their expansion reaches a fixed limit, ends with a volume proportional to the area of the
-horizon, not to its volume. The scaling is exact and independent of the details: each shell contributes
-$r^{1/2}dr$ at its limit, and $\int_0^{r_s}r^{1/2}dr\propto r_s^{3/2}$ combines with $r_{\min}^{3/2}\propto
-r_s^{1/2}$ to give $r_s^2$. If the limiting curvature is Planckian and each Planck volume carries one unit of
-information, the information content of the interior scales as the Bekenstein--Hawking entropy.
+\textbf{Why area appears$^\dag$.} The radial integral is of
+order $r_s^{3/2}$ and the compression factor contributes
+$r_{\min}^{3/2}\propto r_s^{1/2}$ at fixed threshold. Together
+they give $r_s^2$. The relative correction is
+$3c/(4\theta_{\max}r_s)$. The leading coefficient belongs
+to this specific free-fall model.
 \end{keyresult}
 
 Four reservations are necessary.
 \begin{enumerate}
-\item \emph{The coefficient is conventional.} $V_{\rm final}=A/\theta_{\max}$ is exact, but the number of Planck
-  volumes it contains is $4S_{\rm BH}$ only for $\theta_{\max}=c/\ell_P$. Choosing $\theta_{\max} = 4c/\ell_P$
-  would give $S_{\rm BH}$ exactly; nothing here fixes this factor, and we do not claim the factor $1/4$.
-\item \emph{It is not a slice.} The worldlines reach the limit at different clock times; $V_{\rm final}$ is the
-  volume of the ``last surface'' of the congruence, not of a slice $\varphi=$ const.
+\item \emph{The coefficient depends on the threshold.} A choice
+  $\theta_{\max}=4c/\ell_P$ gives $S_{\rm BH}$ Planck volumes
+  only at leading order.
+\item \emph{The sum uses several times.} It adds rest-frame
+  volume elements at their individual stopping times. They are
+  not the induced volume element of a common final slice.
 \item \emph{The flow is that of general relativity until the limit.} In the model of Chamseddine and Mukhanov
   the modification acts before $\theta_{\max}$ is reached; the power $r^{3/2}$ holds only far from it.
-\item \emph{Why the horizon ball.} The ball is chosen at one clock time. Matter that falls in later adds its
-  own volume to the limiting region, which grows; but it grows by the volume of what falls in, at the rate
-  $A/\theta_{\max}$ per unit of the ball's flat volume $\tfrac{4\pi}{3}r_s^3$, not linearly in time.
+\item \emph{Selection of worldlines.} The initial ball excludes
+  later infall. Accumulating successive cohorts would require a
+  time window and a rule for their subsequent dynamics.
 \end{enumerate}
 
-The result complements Chapter~\ref{ch:quanta}. There the volume of space was counted in quanta that are
-created as the universe expands. Here a black hole compresses the clock's volume until each worldline is
-stopped, and the quanta left in the stopped region scale as the area. A count of quanta of geometry that
-is extensive in the volume becomes holographic once the clock is stopped by a limiting curvature.
+We next ask whether the count of Chapter~\ref{ch:quanta} can
+set the threshold. From here through the charged example we use
+Planck units and keep only the leading large-hole term unless
+the finite-size correction is shown.
 
 % -----------------------------------------------------------------------------
 \section{Can the quanta fix the limit?}\label{sec:bh-quanta}
@@ -169,112 +182,137 @@ Proposition~\ref{prop:bh-area} leaves $\theta_{\max}$ free. Chapter~\ref{ch:quan
 congruence whose expansion is $\theta$ needs a source (or, when $\theta<0$, a sink) of units of three-volume $v_q$,
 at the rate $|\theta|/v_q$ per unit four-volume, in the units of the construction of Chamseddine, Connes and
 Mukhanov, where the unit of four-volume is $v_4 = 8\pi^2/3$. If the source is made of point events, a limiting
-expansion follows from any rule that bounds their density. The most natural rule, at most one event per unit of
-four-volume, gives
+expansion follows from a rule bounding the net number of unit jumps. A cap of one per unit of
+four-volume gives
 \begin{equation}
-\theta_{\max} = \frac{v_q}{v_4}, \qquad V_{\rm final} = \frac{v_4}{v_q}\,A,\qquad
-N_{\rm quanta} = \frac{V_{\rm final}}{v_q} = \frac{4\,v_4}{v_q^2}\,S_{\rm BH}.
+\theta_{\max}=\frac{v_q}{v_4}, \qquad V_{\rm final}\simeq\frac{v_4}{v_q}A,\qquad
+N_{\rm quanta}=\frac{V_{\rm final}}{v_q}\simeq\frac{4v_4}{v_q^2}S_{\rm BH}.
 \end{equation}
 With the value $v_q = 4\pi^2/3$ printed in the literature, $\theta_{\max} = 1/2$ and
-$N_{\rm quanta} = (6/\pi^2)\,S_{\rm BH}$. With the volume $2\pi^2$ of the unit three-sphere, $\theta_{\max} = 3/4$ and
-$N_{\rm quanta} = (8/3\pi^2)\,S_{\rm BH}\simeq0.27\,S_{\rm BH}$ (Chapter~\ref{ch:quanta} explains the two values).
+$N_{\rm quanta}\simeq (6/\pi^2)\,S_{\rm BH}$. With the volume $2\pi^2$ of the unit three-sphere, $\theta_{\max} = 3/4$ and
+$N_{\rm quanta}\simeq [8/(3\pi^2)]\,S_{\rm BH}\simeq0.27\,S_{\rm BH}$ (Chapter~\ref{ch:quanta} explains the two values).
 
-\begin{proposition}[the quanta give an order-one coefficient, not $1/4$$^\dag$]\label{prop:bh-quanta}
-With one event per unit of four-volume, the compressed clock ball of a black hole contains
+\begin{proposition}[leading coefficient for a rate cap$^\dag$]\label{prop:bh-quanta}
+With one net unit jump per four-volume unit at saturation, the leading Schwarzschild shell sum gives
 $(4v_4/v_q^2)\,S_{\rm BH}$ quanta of geometry: $0.61\,S_{\rm BH}$ for $v_q = 4\pi^2/3$ and $0.27\,S_{\rm BH}$ for
 $v_q = 2\pi^2$. The coefficient also depends on the rule: for the first normalisation, one event per Planck
 four-volume gives $0.023\,S_{\rm BH}$, and one event per unit of three-volume per Planck time $0.30\,S_{\rm BH}$.
-Exactly $S_{\rm BH}$ would require one event per $\pi^2/6$ units of four-volume$^\ast$.
+For the printed normalisation the leading count matches
+$S_{\rm BH}$ at one net event per $\pi^2/6$ four-volume units$^\ast$.
 \end{proposition}
 
-The area law is robust; with a local counting rule its coefficient is not derived. A derivation needs a law for the
-source itself, which the construction of Chamseddine, Connes and Mukhanov does not contain, and
-Section~\ref{sec:q-events} shows that such a law must be holographic.
+A rate law remains an input. Section~\ref{sec:q-events}
+constrains particular stored records.
 
-\paragraph{No bit without a quantum$^\dag$.} Here is a holographic law with no free parameter. Around every point, the clock
-congruence defines a local Hubble ball of radius $R=3/|\theta|$. Assign to its boundary the entropy $A/4=\pi R^2$ that
-horizon thermodynamics assigns to the apparent horizon of a Friedmann universe, and postulate
-that \emph{every bit of that boundary is carried by a quantum of geometry}: the ball contains at least as many quanta
-as its boundary has bits,
+\paragraph{No bit without a quantum$^\dag$.} Keep the name
+of the proposal, but specify its units. Entropy here is measured
+in \emph{nats}. One bit represents $\ln 2$ nats. We associate
+to a nonzero expansion a Euclidean reference ball of radius
+$R=3/|\theta|$. It need not be a physical horizon or a locally
+flat region at this scale. Assign its boundary $A/4$ nats and
+postulate capacity of one nat per unit of volume. Requiring
+enough capacity gives
 \begin{equation}
 \frac{\tfrac{4\pi}{3}R^3}{v_q}\;\ge\;\pi R^2
 \quad\Longleftrightarrow\quad |\theta|\le\theta_{\max}=\frac{4}{v_q},
 \end{equation}
 which is $3/\pi^2$ for $v_q = 4\pi^2/3$ and $2/\pi^2$ for $v_q = 2\pi^2$.
-Today the Hubble ball holds $10^{60}$ times more quanta than bits, and the inequality is far from saturated; it saturates at a
+Today a cosmological Hubble ball has about $10^{60}$ units
+per assigned nat. The inequality saturates at a
 radius $R_*=3v_q/4$, about ten Planck lengths. The comparison of a bulk count with a horizon count recalls Padmanabhan's
 holographic equipartition~\cite{Padmanabhan2012}, which drives the expansion by the difference between them; the principle
-here is an inequality between quanta and bits, and only fixes where the clock must stop.
+here bounds a rate. Saturation is a further assumption.
 
-\begin{proposition}[the $1/4$ is transferred from cosmological to black hole horizons$^\dag$]\label{prop:bh-nobit}
-Under the principle above, the clock ball of a Schwarzschild black hole, compressed to $\theta_{\max}=4/v_q$, contains
-exactly
+\begin{proposition}[conditional leading coefficient$^\dag$]\label{prop:bh-nobit}
+At saturation, $\theta_{\max}=4/v_q$. The Schwarzschild prescription gives
 \begin{equation}
-N_{\rm quanta} = \frac{A}{\theta_{\max}v_q} = \frac A4 = S_{\rm BH}
+N_{\rm quanta}=\frac A4\left[1-\frac12
+ \left(\frac{r_{\min}}{r_s}\right)^{3/2}\right]\sim S_{\rm BH}.
 \end{equation}
-quanta of geometry, whatever the value of $v_q$. The reason is geometric: a Hubble ball and a compressed core both have
-volume per unit area $1/\theta$, so the ratio of quanta to area at the limit is the same, $1/\theta_{\max}v_q = 1/4$.
+The leading coefficient is independent of $v_q$. The two
+volume-to-area ratios are both $1/\theta_{\max}$ at leading
+order under this choice of radius.
 \end{proposition}
 
-What this does and does not do must be said plainly. The factor $1/4$ is not derived from nothing: it enters through the
-entropy assigned to the boundary of the local Hubble ball, as in the thermodynamics of cosmological horizons. That
-boundary is a null surface only in de Sitter space (Chapter~\ref{ch:flux}), so the assignment is itself part of the
-postulate. What is derived is that the same factor then appears for neutral black holes, through the clock, with no
-adjustable parameter and independently of the normalisation of the unit, and that the limiting expansion is fixed. Three
-consequences can be checked, here for $v_q = 4\pi^2/3$:
+This transfers an assumed $1/4$ from a reference sphere.
+Even the cosmological Hubble sphere is generically non-null.
+Its relative speed is $|q|$ in units of light speed, so it is
+null at $q=\pm1$, including radiation and de Sitter
+(Chapter~\ref{ch:flux}). For $v_q=4\pi^2/3$ the consequences are
 \begin{itemize}
-\item at the limit the density of events is $\theta_{\max}v_4/v_q = 6/\pi^2$ per unit of four-volume, the rule that
-  Proposition~\ref{prop:bh-quanta} found necessary for $S_{\rm BH}$, which is then a consequence of the principle and no
-  longer a separate coincidence;
-\item the core can purify the Hawking radiation only if it carries the correlations of Parikh and Wilczek ($\beta=1$,
-  Chapter~\ref{ch:info}); thermal radiation ($\beta=1.48$) would leave it short;
+\item the limiting net event density is $4v_4/v_q^2=6/\pi^2$
+  per unit of four-volume,
+\item the assigned leading capacity is $S_{\rm BH}$ nats.
+  Whether this suffices depends on the fine-grained entropy
+  to be purified (Chapter~\ref{ch:info}),
 \item with the effective Friedmann equation of mimetic limiting curvature, $H^2=\tfrac{8\pi}{3}\rho(1-\rho/\rho_m)$, the maximal
-  expansion $H_{\max}=\theta_{\max}/3=1/\pi^2$ gives a bounce density $\rho_m=3/2\pi^5\simeq4.9\times10^{-3}\rho_P$, about $80$ times
+  expansion $H_{\max}=\theta_{\max}/3=1/\pi^2$ gives
+  $\rho_m=3/(2\pi^5)\simeq4.9\times10^{-3}\rho_P$, about $80$ times
   below the critical density of loop quantum cosmology ($0.41\,\rho_P$ for the usual Barbero--Immirzi parameter), and a
-  solar-mass black hole stops its clock at $r_{\min}=2.7\times10^{-22}$~m.
+  solar-mass example has threshold radius $2.7\times10^{-22}$~m.
 \end{itemize}
-With $v_q = 2\pi^2$ the limiting expansion is lower by a factor $2/3$, the event density is $8/3\pi^2$ and the bounce
-density $2/3\pi^5$. The length unit of the construction relative to $\ell_P$ is a convention of the spectral action
-(Chapter~\ref{ch:quanta}); a different one would rescale $\theta_{\max}$ but not the equality $N=S_{\rm BH}$, which uses
-the same units on both sides.
+With $v_q=2\pi^2$ the expansion limit is two thirds as large,
+the net event density is $8/(3\pi^2)$ and the bounce density in
+that effective equation is $2\rho_P/(3\pi^5)$. These numbers use
+$\ell=\ell_P$ and the stated capacity convention.
 
-\paragraph{The test of charged black holes.} A principle that carries the $1/4$ to black holes must do so for all of them. In a
-Reissner--Nordström black hole the clock is again a Painlevé--Gullstrand time with flat slices, but its geodesics no longer reach
-$r=0$: they turn at $r_t=Q^2/2M$, where the congruence forms a caustic and $|\theta|$ diverges, so every shell reaches
-$\theta_{\max}$ just outside $r_t$. Repeating the computation (exactly, and analytically near $r_t$) gives
+\paragraph{The test of charged black holes.} Consider an ideal
+stationary Reissner--Nordstr\"om metric and neutral geodesics of
+energy one. For $0<|Q|\le M$ and a hole large enough that the stop is inside the outer horizon, the real flat slicing ends at $r_t=Q^2/(2M)$.
+The inward speed $U=\sqrt{2Mr-Q^2}/r$ vanishes there and
+$|\theta|=(3Mr-Q^2)/(r^2\sqrt{2Mr-Q^2})$ diverges.
+Let $r_l$ solve $|\theta|=\theta_{\max}$ and
+$r_+=M+\sqrt{M^2-Q^2}$. Apply the same inner-volume
+convention on $[r_t,r_l]$. The shell sum is
+\[
+ 4\pi\left[\frac{r_l^3-r_t^3}{3}
+ +r_l^2U(r_l)\int_{r_l}^{r_+}\frac{dr}{U(r)}\right].
+\]
+An antiderivative is $(y^3/3+Q^2y)/(2M^2)$ with
+$y=\sqrt{2Mr-Q^2}$. For fixed nonzero $|Q|/M$ and large $M$
+one has $r_l/r_t\to1$ and $r_l^2 U(r_l)\sim M/\theta_{\max}$.
+At saturation the leading ratio is
 \begin{equation}
-\frac{N_{\rm quanta}}{S_{\rm BH}} = \frac{\tfrac23 r_+^2+2Q^2}{4Mr_+}\qquad (r_t\gg r_{\min}),
+\frac{N_{\rm quanta}}{S_{\rm BH}}\simeq
+ \frac{\tfrac23 r_+^2+2Q^2}{4Mr_+}.
 \end{equation}
-which runs from $1/3$ for a small charge to $0.65$ near extremality, instead of $1$. The Schwarzschild value is recovered only when
-$r_t$ is smaller than the Schwarzschild stopping radius, that is for $Q/M\lesssim M^{-1/3}$ in Planck units.
+At fixed threshold the transition occurs for $|Q|/M$ of
+order $M^{-1/3}$, when $r_t$ becomes comparable to the
+Schwarzschild threshold radius.
 
 \begin{proposition}[the transfer is not universal$^\dag$]\label{prop:bh-rn}
-Under ``no bit without a quantum'', the core of a charged black hole holds between $1/3$ and $2/3$ of $S_{\rm BH}$ quanta. The
-equality $N=S_{\rm BH}$ of Proposition~\ref{prop:bh-nobit} is a property of the Schwarzschild flow, not a law.
+For fixed $0<|Q|/M\le1$ the large-$M$ limit above lies between
+$1/3$ and $2/3$. Indeed $Q^2=r_+(2M-r_+)$ gives $1-r_+/(3M)$.
+This limit is nonuniform near $Q=0$.
 \end{proposition}
 
-Astrophysical black holes carry charges far below $M^{-1/3}$ (about $10^{-13}$ for a solar mass), so for them the Schwarzschild
-result stands. But a principle that fails for a charged hole cannot be the origin of the $1/4$. Either the clock must stop
-differently where its congruence turns (at the caustic rather than at a limiting expansion), or the quanta are not the carriers of
-black hole entropy. We record the principle as a conjecture that survives for neutral black holes and fails as a general law.
+At $M=10^6$ and $|Q|/M=0.001$ the shell sum gives
+$0.99909$, outside that interval. At ratios $0.1,0.5,0.999$
+it gives $0.33503,0.37799,0.65176$. Thus the prescription is
+sensitive to the flow. This test uses the ideal continuation
+through the inner horizon, ignoring its dynamical instability.
 Checks: \texttt{derivations/b3\_ch9\_charged\_test.py}.
 
-Counted in quanta, the rule of one event per unit of four-volume also
-gives a core too small to purify even correlated radiation ($0.61\,S_0<S_0$, or $0.27\,S_0$), so that the remnant of
-Chapter~\ref{ch:info} would need more than one unit of information per quantum. Checks: \texttt{derivations/b3\_ch9\_thetamax\_quanta.py} and \texttt{derivations/b3\_ch9\_no\_bit\_without\_quantum.py}.
+See also \texttt{b3\_ch9\_thetamax\_quanta.py} and
+\texttt{b3\_ch9\_no\_bit\_without\_quantum.py}.
 
 Chapter~\ref{ch:flux} takes up the question from the other end: it counts the units where all black holes are alike, at the
 horizon.
 
 % -----------------------------------------------------------------------------
-\section{The clock dust does not feed black holes}\label{sec:bh-accretion}
+\section{Accretion as a separate question}\label{sec:bh-accretion}
 
 If the dust density is not zero, the clock dust falls in. For a fluid of density $\rho$ and pressure $p$
 at infinity, Babichev, Dokuchaev and Eroshenko~\cite{Babichev2004} found an accretion rate proportional to
-$M^2(\rho+p)$. For the clock, $\rho+p = \varepsilon$: the dust accretes, the potential $V$ does not, as a
-cosmological constant should not. The growth time of a ten-solar-mass black hole by accretion of clock dust is
-$3\times10^{26}$~years at the dark matter density of the solar neighbourhood and $10^{32}$~years at the cosmic
-mean. Black holes are not a probe of the clock through its accretion.
+$M^2(\rho+p)$ in a stationary model. Locally the potential
+part of the clock has $\rho+p=0$. A flowing dust component
+can carry energy. Assuming a capture rate
+$16\pi G^2 M^2\rho/c^3$ for mass density $\rho$ gives
+times of order $3\times10^{26}$ and $10^{32}$ years at the
+adopted local and cosmic densities for ten solar masses.
+Pressureless matter has no ordinary sonic point selecting this
+coefficient. Velocities, initial data and the environment enter
+a physical accretion calculation.
 
 % -----------------------------------------------------------------------------
 \section{What is not done}\label{sec:bh-notdone}
@@ -284,18 +322,17 @@ mean. Black holes are not a probe of the clock through its accretion.
   relativity up to the limit.
 \item Rotating black holes are treated only through the horizon flux of Chapter~\ref{ch:flux}; their interiors are not
   studied.
-\item The relation to the counting of interior modes of Christodoulou and Rovelli, which also yields an entropy
-  of order $S_{\rm BH}$, is not studied.
+\item No microscopic relation between volume and the number of
+  distinguishable internal states has been derived.
 \end{itemize}
 
 % -----------------------------------------------------------------------------
 \section{Where this leads}\label{sec:bh-next}
 
-The clock slicing of a black hole is flat, constant in volume, and reaches the singularity. Chapter~\ref{ch:flux} counts the
-volume that crosses the horizon and finds that the area law on every horizon is equivalent to one relation between the unit of
-volume and an interval of clock time. Chapter~\ref{ch:info} asks what
-this slicing implies for the information problem: whether evaporation, described in the time of the clock,
-follows the Page curve, and where the information goes when the clock is stopped.
+The chosen Schwarzschild slicing has constant interior volume.
+Chapter~\ref{ch:flux} counts crossings at the horizon.
+Chapter~\ref{ch:info} asks what the interior estimate could
+mean for quantum information.
 
 \headedtable{\section*{Summary}}{%
 \renewcommand{\arraystretch}{1.2}
@@ -303,12 +340,10 @@ follows the Page curve, and where the information goes when the clock is stopped
 \toprule
 \textbf{Established} & Painlev\'e--Gullstrand and Lemaître coordinates; the maximal volume of Christodoulou and
 Rovelli; complexity\,=\,volume; mimetic non-singular black holes; caustics; accretion of fluids.\\
-\textbf{This book$^\dag$} & the clock's interior volume is constant, $\tfrac{4\pi}{3}r_s^3$, $10^{16}$ times smaller than
-the maximal volume for Sgr~A*; with a limiting expansion, the clock ball ends with volume $A/\theta_{\max}$,
-an area law; one event per unit of four-volume gives $0.61$ or $0.27$ of $S_{\rm BH}$, according to the normalisation
-of the unit; the clock dust accretes, its potential does not.\\
-\textbf{Conjecture$^\dag$} & ``no bit without a quantum'' fixes $\theta_{\max}=4/v_q$ and gives exactly $S_{\rm BH}$ quanta in
-a Schwarzschild core, for either normalisation; it fails for charged holes ($1/3$ to $2/3$ of $S_{\rm BH}$), so it is not
-the origin of the $1/4$.\\
+\textbf{Computed} & fixed Schwarzschild clock volume and leading
+stopped-shell sum $cA/\theta_{\max}$.\\
+\textbf{Conjecture$^\dag$} & saturation at one nat per unit
+transfers the leading coefficient for Schwarzschild. The charged
+example shows the limit is not universal.\\
 \bottomrule
 \end{tabular}}

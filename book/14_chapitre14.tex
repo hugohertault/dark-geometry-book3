@@ -2,11 +2,11 @@
 % Dark Geometry — Book III — Quantum Geometry
 % Chapter 14: Tests, Comparisons and Open Questions
 % (c) Hugo Hertault 2026, MIT License
-% Markers: none = established, ^\dag = conjecture or result of this book, ^\ast = numerical coincidence.
+% Symbols indicate developments and hypotheses (dagger) or numerical coincidences (star). See front matter.
 % Checks: derivations/b3_ch14_tests.py.
 % =============================================================================
 
-\part{Perspectives}
+\cleardoublepage\part{Perspectives}
 \partintro{What has been learned, what could test it, and what remains to be done.}
 
 \chapter{Tests, Comparisons and Open Questions}\label{ch:open}
@@ -18,12 +18,12 @@
 \bigskip
 
 \noindent
-This volume set out to ask whether the dark clock of the series, a constrained conformal mode whose dust behaves as cold
-dark matter and whose potential as dark energy, has a place in quantum gravity. The answer, chapter by chapter, is definite:
-the clock is already the time of several programmes, it supplies the observer that de Sitter space needs, it relates the
-area of every horizon to a flux of its own volume, and it turns some qualitative scenarios into numbers. It also failed every
-test in which it was asked to fix a scale. This chapter collects the verdicts, the handles by which observation could reach
-them, and the open questions.
+The dark clock can be compared with several time variables in
+quantum gravity. The closest match is the action of irrotational
+dust. The clearest geometric statement concerns the volume crossing
+a null surface. The difficult step is to turn that flux into a
+physical count of states. This chapter separates the tests we can
+make now from the assumptions still needed.
 
 % -----------------------------------------------------------------------------
 \headedtable{\section{What the book established\label{sec:open-verdicts}}}{%
@@ -32,19 +32,19 @@ them, and the open questions.
 \toprule
 \textbf{Ch.} & \textbf{Positive result} & \textbf{Negative result or limit}\\
 \midrule
-\ref{ch:cfp} & the clock's dust has a no-boundary price $\pi\ell C/2$; no barrier for the real universe & $C=0$ to $10^{-121.5}$: dust must be primordial or created\\
-\ref{ch:unimod} & the clock with a potential is non-conservative unimodular gravity; a CPL history read as a clock satisfies the restricted monotonicity bound at its best fit & the bound is violated at $z=0$ on a quarter of the posterior\\
-\ref{ch:quanta} & the quantisation of volume contains the two constants of Ch.~\ref{ch:unimod} & a uniform density of units needs a source, $3H/v_q$ per unit; $v_q$ and $\ell$ are open\\
-\ref{ch:sorkin} & -- & the fluctuating $\Lambda$ of causal sets, in seven forms: excluded or unpredictive\\
-\ref{ch:measures} & Weinberg's argument in the clock's time & the diamond measure fails with both signs of $\Lambda$\\
-\ref{ch:tn} & the source of units, de Sitter layers and isometric growth share the rate $dH$ & no known network realises reading~A\\
-\ref{ch:ds} & the clock is the observer of the static patch; $\varepsilon\ge0$ gives type II$_1$; $\Delta S/S_{\rm dS}=\rho_{\rm dust}/\rho_\Lambda$; no-boundary $=$ thermofield double of two patches & favours reading~B over~A\\
-\ref{ch:holo} & -- & holographic dark energy excluded ($+57.7$); the clock cutoff becomes $\Lambda$CDM\\
-\ref{ch:bh} & interior volume constant; $V=A/\theta_{\max}$ with a limiting expansion & ``no bit without a quantum'' fails for charged holes\\
-\ref{ch:flux} & volume flux through every null surface $=$ area per unit clock time, for every clock & the $1/4$ is one relation, assumed and not derived; the coprime fraction fits one normalisation only\\
-\ref{ch:info} & remnant core; purity needs $\theta_{\max}\le2.7\,c/\ell_P$ & islands or remnant undecided\\
-\ref{ch:times} & the clock is the time of four programmes & caustics at shell crossing\\
-\ref{ch:dim} & the clock's foliation is Hořava's & $3+1$ not explained\\
+\ref{ch:cfp} & $B'(0^+)=-\pi\ell/2$ & conserved dust obstructs a real cap\\
+\ref{ch:unimod} & local exchange map $Q=V$ & quantum spreads depend on state\\
+\ref{ch:quanta} & fixed density requires $3H$ per unit & source and physical scale open\\
+\ref{ch:sorkin} & trace-weighted fit near $\Lambda$CDM & stored scans cover selected models\\
+\ref{ch:measures} & weights for three regions & strong sign and prior dependence\\
+\ref{ch:tn} & logarithmic site growth $dH$ & no entropy coefficient fixed\\
+\ref{ch:ds} & linear horizon response & no observer algebra constructed\\
+\ref{ch:holo} & Li fit $\Delta\chi^2=+57.7$ & distance likelihood only\\
+\ref{ch:bh} & leading shell sum $cA/\theta_{\max}$ & charge and order of limits matter\\
+\ref{ch:flux} & local null flux $c\,dA$ per time & entropy conversion postulated\\
+\ref{ch:info} & conditional capacity bound & no remnant dynamics\\
+\ref{ch:times} & common dust action & clock fails at caustics\\
+\ref{ch:dim} & explicit diffusion example & $3+1$ remains an input\\
 \bottomrule
 \end{tabular}}
 
@@ -52,132 +52,143 @@ them, and the open questions.
 \section{Observational handles}\label{sec:open-tests}
 
 \paragraph{The expansion history.}
-The only direct contact with data is through the potential of the clock. Chapter~\ref{ch:unimod} read a CPL history as a
-potential that rises until $z = 0.783$ and then falls, leaving the dust $39\%$ above its reference today.
-Chapter~\ref{ch:holo} showed that a potential decreasing monotonically in clock time is quintessence-like and cannot produce
-a crossing of $w=-1$ by the effective dark energy. If such a crossing is confirmed by later data, the clock requires a
-potential that is not monotonic in $\varphi$, and the restricted monotonicity conjecture of Book~I must be checked along it:
-Chapter~\ref{ch:unimod} found its bound satisfied at the best fit and violated at $z = 0$ on about a quarter of the posterior.
-The conjecture is falsifiable there, since it excludes a total equation of state that rises.
+The CPL reconstruction of Chapter~\ref{ch:unimod} reaches a maximum
+of $V$ at $z\simeq0.786$ and puts today's clock dust $39\%$ above the
+reference. In the shifted inverse-square model of Chapter~\ref{ch:holo},
+a decreasing potential and zero initial excess over the reference dust
+give $w_{\rm eff}\ge-1$ for positive effective density. Evidence of a
+crossing would challenge this combination of assumptions. The restricted
+monotonicity conjecture constrains the clock share of the trace, which
+is distinct from a bound on the total equation of state.
 
 \paragraph{Gravitational waves.}
-The minimal clock, $-\lambda(g^{\mu\nu}\partial_\mu\varphi\partial_\nu\varphi+1)-V(\varphi)$, does not couple to curvature, so
-gravitational waves travel at exactly the speed of light and the bound from GW170817~\cite{GW170817},
-$-3\times10^{-15}<c_T/c-1<7\times10^{-16}$, is satisfied identically. Extensions with higher derivatives of $\varphi$, such as the
-limiting-curvature term of Chamseddine and Mukhanov, must be checked separately.
+With the Einstein kinetic term the minimal scalar action contains
+no derivatives of the metric. It leaves the principal part of the
+linear tensor equation unchanged, giving $c_T=c$ on FLRW.
+This agrees with the GW170817 interval
+$-3\times10^{-15}<c_T/c-1<7\times10^{-16}$ under the emission-time
+assumptions of~\cite{GW170817}. Higher-derivative extensions require
+their own calculation.
 
 \paragraph{Echoes.}
-Structure at a Planckian proper distance outside a horizon would produce echoes in the ringdown after a delay
-$\Delta t\simeq(4GM/c^3)\ln(M/M_P)$: $0.11$~s for the remnant of GW150914~\cite{ADA2017}. The limiting-curvature core of the clock
-lies at $r_{\min}\sim10^{-27}r_s$, deep inside the horizon and causally disconnected from it.
+For comparison with echo models~\cite{ADA2017}, assume a
+Schwarzschild exterior, a reflecting surface one Planck proper
+length outside $r_s$ on a static slice, and a barrier at $3r_s/2$.
+Near the horizon the proper distance is $2\sqrt{r_s\delta r}$ to
+leading order. Thus $\delta r\simeq\ell_P^2/(4r_s)$. With
+$r_*(r)=r+r_s\ln(r/r_s-1)$ the round-trip delay is
+\[
+ \Delta t=\frac{2}{c}\left[r_*(3r_s/2)-r_*(r_s+\delta r)\right]
+ \simeq \frac{8GM}{c^3}\ln(r_s/\ell_P)
+\]
+to leading logarithmic order. At $62M_\odot$ the tortoise-coordinate
+estimate is $0.227$~s, an illustration without spin or redshift.
+A coordinate gap $\ell_P$ would give a different answer.
 
-\begin{proposition}[no echoes$^\dag$]\label{prop:open-echo}
-The dark clock, with or without a limiting curvature, predicts no gravitational-wave echoes from astrophysical black holes. A
-detection of echoes would exclude the limiting-curvature completion of Chapter~\ref{ch:bh} as the only modification of the black
-hole interior.
+\begin{proposition}[An interior modification$^\dag$]\label{prop:open-echo}
+If the event horizon and retarded exterior dynamics are unchanged,
+a modification confined strictly inside it cannot by itself return
+an echo to a distant observer. The stopping prescription provides
+no exterior reflector. Other causal completions require a new analysis.
 \end{proposition}
 
 \paragraph{Lorentz violation.}
-If the clock is the infrared limit of projectable Hořava gravity, the frame of the clock is a preferred frame. Its effects on
-matter are suppressed if matter does not couple to it directly, as in Books~I and~II, where the clock couples only through gravity.
-The constraints on Einstein--aether and khronometric theories, which are severe for the aether's kinetic terms, do not apply to a
-clock without them.
+A preferred background and explicit Lorentz-breaking couplings have
+different observable consequences. Applying bounds from aether or
+khronometric theories requires matching their actions, mode speeds
+and couplings to the extension under study.
 
 % -----------------------------------------------------------------------------
 \section{Comparison with the programmes}\label{sec:open-compare}
 
-The clock borrows from every programme it meets and contradicts none of their established results. It differs from them in one
-respect: it claims that the time they use is a physical field, visible in cosmology as the dark sector. For canonical dust and
-CDT this is a reinterpretation; for Hořava gravity it is Mukohyama's observation, taken seriously; for unimodular gravity it is the
-non-conservative version with a definite source; for the algebraic approach to de Sitter space it supplies the observer with the
-correct spectrum. The programmes that the clock does not touch are those without a time: Euclidean asymptotic safety, holography in
-anti-de Sitter space, string theory. In these the clock enters, if at all, as an infrared modification.
+In canonical gravity the comparison can be made directly at the level
+of the single dust action. In CDT it concerns a foliation. In the
+exchange model it concerns the field equations for a specific current.
+In de Sitter space the observer is a proposed quantum interpretation.
+These comparisons do not establish a shared Hilbert space or dynamics.
 
 % -----------------------------------------------------------------------------
 \section{Open questions}\label{sec:open-questions}
 
 \begin{enumerate}
-\item \emph{Recontraction.} Can the restricted monotonicity conjecture of Book~I hold in a recontracting universe? If
-  not, and if the conjecture is true, the diamond measure of Chapter~\ref{ch:measures} excludes $\Lambda<0$ and may survive.
+\item \emph{Recontraction.} What happens to the restricted bound near
+turnaround, where a Hubble radius diverges? Any implication for the
+weights of Chapter~\ref{ch:measures} needs an explicit selection rule.
 \item \emph{Gluing patches.} Do the type~II$_1$ algebras of overlapping static patches with a common clock glue into an algebra of
   the whole spacetime (Chapter~\ref{ch:ds})?
-\item \emph{Homogeneous dust in a patch.} The factor of two between $\pi\ell$ and $2\pi\ell$ is the second patch
-  (Proposition~\ref{prop:ds-tfd}); for homogeneous dust the Killing and proper energies differ by $4/3\pi$. What is the reduced
-  state of homogeneous dust (Chapter~\ref{ch:ds})?
-\item \emph{What is the coefficient?} The trace ratio $\mathcal I$ is a theorem. If the coefficient $I$ that the stationarity
-  principle$^\dag$ equates to it is a ratio of generalised entropies, the algebra of the static patch imposes reading~B. If it
-  is not, what is it (Chapter~\ref{ch:ds})?
-\item \emph{The interval $\tau_*$.} The area law on every null surface is the relation
-  $\sigma\tau_* = v_q\ell^3/4c\,\ell_P^2$ (Chapter~\ref{ch:flux}). Is there a dynamics that fixes the entropy per unit and
-  the interval without using $G$? It would have to settle the normalisation of the unit of three-volume, $4\pi^2/3$ or $2\pi^2$,
-  and the length $\ell$.
+\item \emph{Homogeneous dust in a patch.} Can a reduced state reproduce the
+thermal exponent of Proposition~\ref{prop:ds-twotemp} while accounting for
+the hemispheric Killing-to-proper energy factor of Proposition~\ref{prop:ds-tfd}, $4/(3\pi)$?
+\item \emph{What is the coefficient?} Can an entropy difference or a
+derivative in a specified state be matched to the trace ratio without
+choosing an arbitrary entropy zero?
+\item \emph{The interval $\tau_*$.} Matching a horizon entropy density
+requires $\sigma\tau_*=v_q\ell^3/(4c\ell_P^2)$
+(Chapter~\ref{ch:flux}). Can dynamics determine the entropy per
+unit, the interval and the physical volume scale independently?
 \item \emph{Cells and pairs.} Do cells with a boundary carry integer pairs of degrees, and does any operator of the spectral
   construction distinguish two pairs that share a volume form (Chapter~\ref{ch:flux})? Without both, the hypothesis of
   primitive creation has no geometric basis.
-\item \emph{No bit without a quantum.} The condition of Proposition~\ref{prop:bh-nobit} gives a Schwarzschild core exactly
-  $S_{\rm BH}$ units and fails for charged black holes (Proposition~\ref{prop:bh-rn}). Is there a rule for where the clock
-  stops that holds for both?
-\item \emph{Caustics.} Which completion of the clock survives shell crossing in halos and inside black holes
-  (Chapter~\ref{ch:times})? Book~IV examines one candidate, the cosmological time, which continues the clock as a weak
-  solution.
-\item \emph{Quantum clock.} How is the energy of the clock, conjugate to $\varphi$, quantised without giving the clock quanta of its
-  own (Chapters~\ref{ch:unimod} and~\ref{ch:ds})?
-\item \emph{Strong coupling.} Is the strong-coupling problem of Hořava's scalar mode the caustic problem of the clock's dust
-  (Chapter~\ref{ch:dim})?
+\item \emph{One nat per unit.} Can a single local stopping rule reproduce
+the leading Schwarzschild count and survive the charged test of
+Proposition~\ref{prop:bh-rn}?
+\item \emph{Caustics.} Can a weak time function beyond shell crossing
+also represent a physical flow of dust?
+\item \emph{Quantum clock.} What physical Hilbert space and domain
+realise the proposed clock energy?
+\item \emph{Strong coupling.} How would the scalar interactions of a
+specific extension behave near a caustic?
 \item \emph{The scale.} Nothing in this volume fixes $\rho_\Lambda$. Is there any construction in which the clock does?
 \end{enumerate}
 
 % -----------------------------------------------------------------------------
 \section{Research projects}\label{sec:open-projects}
 
-The open questions become research projects when each is given a method and a criterion of success. Six are within reach.
+The following questions describe tests for future work.
 
-\paragraph{1. The normalisation of the unit of volume.} Decide, from the three-dimensional form of the quantisation condition,
-whether the unit of three-volume is $4\pi^2/3$ or $2\pi^2$ in units of $\ell^3$, and what the spectral action fixes for
-$\ell/\ell_P$. \emph{Method:} repeat the derivation of Chamseddine, Connes and Mukhanov on a slice, with the conventions of
-the four-dimensional case. \emph{Success:} one column of the table of Chapter~\ref{ch:flux} is removed; if it is the first,
-the coincidence with $\zeta(2)$ goes with it.
+\paragraph{1. The physical unit of volume.} The displayed three-form
+integrates to $2\pi^2$ on the unit sphere. To recover the printed
+$4\pi^2/3$ one needs an independently justified modification of the
+normalisation or scale. A physical prediction would also require
+$\ell/\ell_P$. Choosing the coefficient to match a coprime density
+would use the proposed result as an input.
 
-\paragraph{2. Pairs of degrees in the spectral construction.} Decide whether any spectral datum distinguishes pairs of degrees
-that share a volume form, such as $(1,3)$ and $(2,2)$ on the four-sphere. \emph{Method:} compare the Dirac operators built from
-the two pairs. \emph{Success:} a datum that sees the common divisor would give the second hypothesis of
-Chapter~\ref{ch:flux} a geometric meaning; its absence removes it.
+\paragraph{2. Pairs of degrees.} For two admissible pairs with the
+same total, look for a spectral observable that distinguishes their
+common divisors. The sum of the pulled-back forms alone loses this
+information. A failure of one observable would leave others open.
 
-\paragraph{3. The algebra of many observers.} Construct the crossed-product algebra of two or more static patches sharing the dark
-clock, and the reduced state of homogeneous dust (Proposition~\ref{prop:ds-tfd}). \emph{Success:} a type~II$_1$ algebra of the whole
-de Sitter space with a common clock, and the Killing-to-proper factor $4/3\pi$ explained or removed.
+\paragraph{3. The algebra of many observers.} First construct one
+quantum clock with the required spectrum, observables and state.
+Then examine compatibility of the algebras on overlaps.
 
-\paragraph{4. Monotonicity in recontraction.} Follow the restricted bound of Book~I through the turnaround and the crunch of
-universes with $\Lambda<0$. \emph{Success:} if the bound cannot hold there, the conjecture excludes these universes and the
-diamond measure of Chapter~\ref{ch:measures} may predict $\Omega_\Lambda$; if it can, that measure is excluded.
+\paragraph{4. Monotonicity in recontraction.} Study the clock share
+away from and through a turnaround with an explicit prescription
+for the region. Test observer weighting separately.
 
 \paragraph{5. A caustic-free clock.} Find the completion of the clock that survives shell crossing in halos and at the turning
 point of charged black holes, following Babichev and Ramazanov. \emph{Success:} a clock defined inside galaxies, with its cold dark
 matter phenomenology intact.
 
-\paragraph{6. The bounce.} Compute the cosmological bounce of the clock with a limiting expansion, and its imprint on primordial
-spectra. \emph{Success:} a prediction distinguishable from loop quantum cosmology, whose critical density is far above
-the values $3/2\pi^5$ or $2/3\pi^5$ of $\rho_P$ suggested in Chapter~\ref{ch:bh}.
-
-\noindent Projects~1 and~2 decide whether the counting model of Chapter~\ref{ch:flux} can be more than a compatibility between
-constants; project~4 needs only the tools of Chapter~\ref{ch:measures}; project~3 is a problem for specialists of operator
-algebras.
+\paragraph{6. The bounce.} A density scale inferred from a proposed
+cutoff is no substitute for a solution through the bounce. A comparison
+with loop quantum cosmology would require a specified action, control
+of perturbations and an observable spectrum.
 
 \begin{keyresult}
-\textbf{The clock and quantum gravity.} The dark clock is not a theory of quantum gravity. It is a candidate for the time that such a
-theory needs, already used under other names by several programmes, with three distinctive statements: that this time has a positive
-energy, which gives de Sitter space a state of maximal entropy; that it is visible as the dark sector; and that it carries across
-every null surface, the horizon of any black hole or of de Sitter space, a volume equal to the area per unit of its time. The first
-is conditional on the algebra of the clock, the second is tested in Books~0 to~II, the third is proved. What none of them supplies is
-a scale: neither $\rho_\Lambda$ nor the coefficient $1/4$ is derived in this volume.
+\textbf{The clock and quantum gravity.} A smooth unit-gradient clock
+defines a local geometric flux across null surfaces. Its interpretation
+as a quantum observer, its proposed dark-sector role and the entropy
+per crossing all require further input. Neither the vacuum density
+nor the coefficient $1/4$ is derived in this volume.
 \end{keyresult}
 
 \headedtable{\section*{Summary}}{%
 \renewcommand{\arraystretch}{1.2}
 \begin{tabular}{@{}lp{0.62\textwidth}@{}}
 \toprule
-\textbf{Tests} & expansion history (a potential that is not monotonic if a crossing of $w=-1$ is confirmed; the restricted
-monotonicity bound along it); $c_T=c$ exactly; no echoes$^\dag$.\\
+\textbf{Tests} & background distances, luminal tensors in the
+minimal model and the causal condition for echoes.\\
 \textbf{Open} & recontraction; gluing; homogeneous dust; the meaning of the coefficient; the interval $\tau_*$ and the
 normalisation of the unit; cells and pairs; a rule for charged holes; caustics; quantum clock; strong coupling; the scale.\\
 \bottomrule

@@ -2,27 +2,23 @@
 
 This repository holds the fourth volume of the **Dark Geometry** series by Hugo Hertault: *Quantum Geometry. The Clock and Quantum Gravity*.
 
-General relativity has no preferred time, and every programme that produces concrete results in quantum gravity puts one back, often a field of dust or a preferred foliation. The dark clock of the series is such a field: a scalar with a unit gradient, $g^{\mu\nu}\partial_\mu\varphi\,\partial_\nu\varphi=-1$, whose dust behaves as cold dark matter and whose potential behaves as dark energy. The book asks what becomes of it in quantum gravity. It follows the clock through the conformal factor problem, unimodular gravity, the quantisation of volume of Chamseddine, Connes and Mukhanov, causal sets, measures on $\Lambda$, tensor networks, the algebra of de Sitter space, holographic bounds, black hole interiors and horizons, the information problem, the times of canonical gravity and dimensional reduction.
+A scalar field with a unit timelike gradient defines a local clock. The book compares its dust action with other choices of time in quantum gravity, tests selected cosmological histories against distance data, and derives a local volume flux through a smooth null surface: per unit clock time, the volume crossing a cut equals its area times the speed of light. A separate counting proposal relates this flux to horizon entropy. It needs a choice of elementary volume, an entropy per crossing and an interval. The arithmetic agreement with the density of coprime pairs depends on those inputs. Neither a discrete time nor the coefficient of the area law is derived.
 
-The clock turns out to be the time that several programmes already use and the observer that the static patch of de Sitter space needs. Inside a black hole its slices keep a constant volume. Across every null surface it carries a volume equal to the area of the cut per unit of its time, which is a theorem. It fixes no scale: the fluctuating $\Lambda$ of causal sets, holographic dark energy and the clock's own time as a cutoff all fail against the data.
-
-The series rests on one theorem of *Book One*, the trace identity, and on two conjectures: the stationarity principle and the monotonic growth of the trace ratio. This volume adds two hypotheses of its own on the counting of units of volume across horizons. It separates what is computed from what is guessed:
+The series rests on one theorem of *Book One*, the trace identity, and on two conjectures, stationarity and monotonicity. This volume adds two hypotheses of its own on the counting of units of volume across horizons, and keeps them apart from the geometry:
 
 * `*` marks a numerical coincidence, kept because it is suggestive, not because it is derived;
-* `†` marks a result of this book that was not found in the literature, a conjecture or a hypothesis; the text says which.
-
-The book does not construct a theory of quantum gravity. It does not derive the cosmological constant, the factor 1/4 of horizon entropy or the dimension of spacetime, it does not show that time is discrete, and it does not solve the caustic problem of the clock. It says so.
+* `†` marks a calculation, an interpretation or a hypothesis developed in this volume; the text says which.
 
 ## Contents
 
 | Path | What it is |
 |---|---|
-| `Dark_Geometry_Book3.pdf` | The compiled book (6 × 9 in, colour, 157 pages) |
+| `Dark_Geometry_Book3.pdf` | The compiled book (6 × 9 in, colour, 142 pages) |
 | `book/main.tex` | LaTeX master file |
 | `book/*.tex` | Front matter, fourteen chapters in six parts, the epilogue, the appendix and the bibliography |
-| `book/derivations/` | Python scripts that check the algebra (SymPy) and redo the numbers quoted in the text; the appendix of the book lists them chapter by chapter |
-| `book/derivations/likelihood/` | The likelihood used by the fits (DESI DR2 BAO, Pantheon+, CMB distance priors) |
-| `book/derivations/stored_fits/`, `book/derivations/*.json` | Stored results of the longer fits, read by the scripts |
+| `book/derivations/` | Python scripts that check selected arguments and numerical examples; the appendix of the book lists them chapter by chapter |
+| `book/derivations/likelihood/` | The distance likelihood used by the fits (DESI DR2 BAO, Pantheon+, compressed CMB distance priors) |
+| `book/derivations/stored_fits/`, `book/derivations/*.json` | Stored summaries of the stochastic scans of the series and results of the five longer calculations |
 | `cover/` | KDP paperback full cover (LaTeX and PDF), Kindle front cover (JPEG), back-cover text and Zenodo description |
 
 ## Building the book
@@ -37,21 +33,25 @@ The bibliography is written by hand (`thebibliography`), so no BibTeX run is nee
 ## Running the checks
 
 ```sh
-pip install numpy scipy sympy mpmath
+pip install -r requirements.txt
 cd book/derivations
-sh fetch_data.sh                 # public DESI DR2 and Pantheon+ files, needed by the fits only
 python3 b3_ch10_horizon_flux.py  # and the other b3_*.py scripts
 ```
 
-Each script prints the quantities quoted in its chapter and marks each check `PASS` or `FAIL`. The scripts of Chapters 4, 5, 8 and 14 that fit or re-read the cosmological data need the files downloaded by `fetch_data.sh`; the others need nothing. The fits take a few minutes.
+Each script prints the quantities quoted in its chapter and marks each check `PASS` or `FAIL`. Twenty-one scripts need nothing else. The five longer calculations (`b3_ch4_trace_diffusion.py`, `b3_ch5_diamond_measure.py`, `b3_ch5_negative_lambda.py`, `b3_ch8_holographic.py`, `b3_ch8_clock_cutoff.py`) need the public data:
 
-The chapters on the flux of volume and on the pairs of degrees follow three papers of the series, which contain the proofs and their own checks:
+```sh
+sh fetch_data.sh   # DESI DR2 and Pantheon+ files, checked against data.sha256
+```
+
+An existing directory holding the four data files can be passed through the environment variable `B3_DATA`. The public data are not part of this repository and remain subject to the terms of their providers. The fits use a distance likelihood with compressed CMB priors and a fixed physical baryon density; it is not a full CMB fit. The stored summaries of the stochastic scans are read, not regenerated.
+
+## Papers of the series used in this volume
 
 * *Volume flux across null hypersurfaces and a counting model for horizon entropy* ([doi:10.5281/zenodo.25091129](https://doi.org/10.5281/zenodo.25091129));
 * *Every positive integer is a volume: small volumes and negative degrees in the volume quantisation of Chamseddine, Connes and Mukhanov* ([doi:10.5281/zenodo.25094021](https://doi.org/10.5281/zenodo.25094021));
-* *Coprime pairs of topological degrees: the density 6/π² without decorrelation* ([doi:10.5281/zenodo.25092929](https://doi.org/10.5281/zenodo.25092929)).
-
-The likelihood and the fits of the fluctuating $\Lambda$ are those of *The dark clock* ([doi:10.5281/zenodo.24877864](https://doi.org/10.5281/zenodo.24877864)).
+* *Coprime pairs of topological degrees: the density 6/π² without decorrelation* ([doi:10.5281/zenodo.25092929](https://doi.org/10.5281/zenodo.25092929));
+* *The dark clock* ([doi:10.5281/zenodo.24877864](https://doi.org/10.5281/zenodo.24877864)), for the likelihood and the stochastic scans.
 
 ## Links
 
