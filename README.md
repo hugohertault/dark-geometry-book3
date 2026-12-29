@@ -58,6 +58,7 @@ An existing directory holding the four data files can be passed through the envi
 ## Links
 
 * This book on Zenodo: [doi:10.5281/zenodo.25734257](https://doi.org/10.5281/zenodo.25734257)
+* Paperback edition: ISBN 9798158375958
 * Author: [github.com/hugohertault](https://github.com/hugohertault)
 * The Dark Geometry series on Zenodo: [zenodo.org/communities/dark_geometry](https://zenodo.org/communities/dark_geometry)
 
