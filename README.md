@@ -22,6 +22,8 @@ The series rests on one theorem of *Book One*, the trace identity, and on two co
 | `book/derivations/likelihood/` | The distance likelihood used by the fits (DESI DR2 BAO, Pantheon+, compressed CMB distance priors) |
 | `book/derivations/stored_fits/`, `book/derivations/*.json` | Stored summaries of the stochastic scans of the series and results of the five longer calculations |
 | `cover/` | KDP paperback full cover (LaTeX and PDF), Kindle front cover (JPEG), back-cover text and Zenodo description |
+| `kdp/` | Paperback files for black-and-white printing on white paper: greyscale interior and full cover with the matching spine |
+| `ebook/` | EPUB edition with MathML equations, Kindle cover and the scripts in `ebook/build/` that produce the EPUB from the LaTeX sources (pandoc) |
 
 ## Building the book
 
