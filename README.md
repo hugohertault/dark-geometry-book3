@@ -1,5 +1,7 @@
 # Dark Geometry, Book Three: Quantum Geometry
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25734257.svg)](https://doi.org/10.5281/zenodo.25734257)
+
 This repository holds the fourth volume of the **Dark Geometry** series by Hugo Hertault: *Quantum Geometry. The Clock and Quantum Gravity*.
 
 A scalar field with a unit timelike gradient defines a local clock. The book compares its dust action with other choices of time in quantum gravity, tests selected cosmological histories against distance data, and derives a local volume flux through a smooth null surface: per unit clock time, the volume crossing a cut equals its area times the speed of light. A separate counting proposal relates this flux to horizon entropy. It needs a choice of elementary volume, an entropy per crossing and an interval. The arithmetic agreement with the density of coprime pairs depends on those inputs. Neither a discrete time nor the coefficient of the area law is derived.
@@ -55,6 +57,7 @@ An existing directory holding the four data files can be passed through the envi
 
 ## Links
 
+* This book on Zenodo: [doi:10.5281/zenodo.25734257](https://doi.org/10.5281/zenodo.25734257)
 * Author: [github.com/hugohertault](https://github.com/hugohertault)
 * The Dark Geometry series on Zenodo: [zenodo.org/communities/dark_geometry](https://zenodo.org/communities/dark_geometry)
 
